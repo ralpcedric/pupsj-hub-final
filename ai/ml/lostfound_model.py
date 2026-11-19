@@ -18,17 +18,20 @@ STOPWORDS = {
 }
 COLORS = {
     "black", "white", "gray", "grey", "silver", "gold", "blue", "red", "green",
-    "yellow", "orange", "pink", "purple", "brown", "beige", "maroon",
+    "yellow", "orange", "pink", "purple", "brown", "beige", "maroon", "teal",
+    "cyan", "aqua", "turquoise", "navy", "violet", "lavender", "khaki", "clear",
 }
 BRANDS = {
     "nike", "adidas", "puma", "jansport", "apple", "samsung", "huawei", "oppo",
     "vivo", "realme", "asus", "acer", "dell", "hp", "lenovo", "aquaflask",
-    "hydroflask", "tiger", "tupperware",
+    "hydroflask", "tiger", "tupperware", "starbucks", "coach", "casio",
 }
 ITEM_TYPES = {
-    "tumbler", "bottle", "wallet", "paper", "document", "folder", "envelope",
-    "notebook", "id", "card", "umbrella", "flashdrive", "usb", "phone", "charger",
-    "bag", "backpack", "pencilcase", "eyeglasses", "keys", "key", "jacket",
+    "tumbler", "bottle", "wallet", "watch", "clock", "paper", "document", "folder",
+    "envelope", "notebook", "id", "card", "umbrella", "flashdrive", "usb", "phone",
+    "smartphone", "charger", "adapter", "powerbank", "mouse", "keyboard", "bag",
+    "backpack", "pencilcase", "eyeglasses", "glasses", "keys", "key", "jacket",
+    "calculator", "headphones", "earphones", "earbuds", "airpods", "laptop", "tablet",
 }
 
 

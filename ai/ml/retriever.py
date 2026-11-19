@@ -324,7 +324,10 @@ class SemanticRetriever:
 
         try:
             from sentence_transformers import SentenceTransformer
-            inst.model = SentenceTransformer(inst.model_name)
+            try:
+                inst.model = SentenceTransformer(inst.model_name, model_kwargs={"local_files_only": True})
+            except Exception:
+                inst.model = SentenceTransformer(inst.model_name)
             return inst
         except Exception as e:
             print(

@@ -2,18 +2,23 @@
   "name": "pupsj-hub",
   "version": "1.0.0",
   "description": "PUPSJ HUB - PUP San Juan Campus Progressive Web Application",
-  "main": "src/server.js",
+  "main": "BACKEND/server.js",
   "scripts": {
     "prestart": "node -e \"const k=require('kill-port');const appPort=Number(process.env.PORT||3000);let aiPort=8001;try{aiPort=Number(new URL(process.env.AI_SIDECAR_URL||'http://localhost:8001').port||8001)}catch{}Promise.all([k(appPort),k(aiPort)]).catch(()=>{})\"",
     "predev": "node -e \"const k=require('kill-port');const appPort=Number(process.env.PORT||3000);let aiPort=8001;try{aiPort=Number(new URL(process.env.AI_SIDECAR_URL||'http://localhost:8001').port||8001)}catch{}Promise.all([k(appPort),k(aiPort)]).catch(()=>{})\"",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "start": "concurrently -n \"server,ai\" -c \"cyan,yellow\" \"node src/server.js\" \"node scripts/start-ai.js\"",
-    "dev": "concurrently -n \"server,ai\" -c \"cyan,yellow\" \"tsx watch src/server.js\" \"node scripts/start-ai.js --reload\"",
+    "start": "concurrently -n \"server,ai\" -c \"cyan,yellow\" \"node BACKEND/server.js\" \"node scripts/start-ai.js\"",
+    "start:web": "node BACKEND/server.js",
+    "start:ai": "node scripts/start-ai.js",
+    "dev": "concurrently -n \"server,ai\" -c \"cyan,yellow\" \"tsx watch BACKEND/server.js\" \"node scripts/start-ai.js --reload\"",
     "seed": "node seed.js",
+    "backup": "node scripts/backup-db.js",
+    "prewarm:chatbot": "node scripts/prewarm-chatbot.js",
     "setup:ai": "node scripts/setup-ai.js",
-    "server": "tsx src/server.js",
-    "ai": "node scripts/start-ai.js --reload"
+    "server": "tsx BACKEND/server.js",
+    "ai": "node scripts/start-ai.js --reload",
+    "test:chatbot": "node BACKEND/tests/run_chatbot_eval.js"
   },
   "keywords": [
     "pupsj",
@@ -37,7 +42,7 @@
     "morgan": "^1.10.1",
     "multer": "^2.1.1",
     "mysql2": "^3.24.5",
-    "nodemailer": "^8.0.7",
+    "nodemailer": "^10.5.0",
     "uuid": "^11.1.1"
   },
   "devDependencies": {
@@ -54,7 +59,6 @@
     "@types/pg": "^8.20.0",
     "concurrently": "^9.2.1",
     "kill-port": "^2.0.1",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3"
+    "tsx": "^4.21.0"
   }
 }

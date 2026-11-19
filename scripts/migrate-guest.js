@@ -1,4 +1,4 @@
-const pool = require('../src/config/database');
+const pool = require('../BACKEND/config/database');
 
 async function runMigration() {
   const client = await pool.getConnection();

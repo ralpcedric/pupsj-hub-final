@@ -285,8 +285,27 @@ CREATE TABLE chatbot_logs (
     user_id CHAR(36) NULL,
     user_message TEXT NOT NULL,
     bot_response TEXT NOT NULL,
+    feedback TINYINT NULL DEFAULT NULL,
+    feedback_comment VARCHAR(500) NULL DEFAULT NULL,
+    intent VARCHAR(64) NULL DEFAULT NULL,
+    source_tier VARCHAR(64) NULL DEFAULT NULL,
+    response_time_ms INT NULL DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_cbl_user_created (user_id, created_at),
     CONSTRAINT fk_cbl_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+DROP TABLE IF EXISTS chatbot_answer_cache;
+CREATE TABLE chatbot_answer_cache (
+    cache_key CHAR(64) PRIMARY KEY,
+    normalized_question VARCHAR(500) NOT NULL,
+    language VARCHAR(16) NOT NULL DEFAULT 'en',
+    response LONGTEXT NOT NULL,
+    source_tier VARCHAR(64) NOT NULL DEFAULT 'ai_gemini',
+    hit_count INT NOT NULL DEFAULT 1,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    expires_at DATETIME NOT NULL,
+    INDEX idx_cac_expires (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS handbook_chunks;
@@ -389,13 +408,23 @@ CREATE TABLE section_schedule_embeds (
     CONSTRAINT fk_sse_faculty FOREIGN KEY (faculty_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ────────────────────────────────────────────
--- 13. SYSTEM SETTINGS TABLE
--- ────────────────────────────────────────────
 DROP TABLE IF EXISTS system_settings;
 CREATE TABLE system_settings (
     `key` VARCHAR(255) PRIMARY KEY,
     `value` TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ────────────────────────────────────────────
+-- 13b. ACADEMIC PROGRAMS TABLE
+-- ────────────────────────────────────────────
+DROP TABLE IF EXISTS academic_programs;
+CREATE TABLE academic_programs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(40) NOT NULL UNIQUE,
+    name VARCHAR(150) NULL,
+    is_active BOOLEAN DEFAULT TRUE,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -629,5 +658,34 @@ CREATE INDEX idx_queue_appointments_office_time ON queue_appointments(office_id,
 -- ────────────────────────────────────────────
 INSERT IGNORE INTO system_settings (`key`, `value`) VALUES ('active_term', 'FIRST_SEMESTER');
 INSERT IGNORE INTO system_settings (`key`, `value`) VALUES ('active_year', '2025-2026');
+INSERT IGNORE INTO system_settings (`key`, `value`) VALUES ('academic_programs', '["BSHM","BSFM","BSIT","DIT","BSEDUC","BSAFM","BSPYSCH"]');
+
+INSERT IGNORE INTO academic_programs (code, name, is_active) VALUES
+  ('BSHM', 'Bachelor of Science in Hospitality Management', true),
+  ('BSFM', 'Bachelor of Science in Financial Management', true),
+  ('BSIT', 'Bachelor of Science in Information Technology', true),
+  ('DIT', 'Diploma in Information Technology', true),
+  ('BSEDUC', 'Bachelor of Secondary Education', true),
+  ('BSAFM', 'Bachelor of Science in Applied Financial Management', true),
+  ('BSPYSCH', 'Bachelor of Science in Psychology', true);
+
+
+-- ────────────────────────────────────────────
+-- 20. SECURITY AUDIT LOGS
+-- ────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS security_audit_logs (
+  id         CHAR(36)     PRIMARY KEY,
+  event_type VARCHAR(50)  NOT NULL,
+  severity   VARCHAR(20)  DEFAULT 'warning',
+  ip_address VARCHAR(45)  NOT NULL,
+  path       VARCHAR(255) NULL,
+  details    TEXT         NULL,
+  user_id    CHAR(36)     NULL,
+  user_agent VARCHAR(255) NULL,
+  created_at DATETIME     DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_audit_created (created_at DESC),
+  INDEX idx_audit_ip (ip_address),
+  INDEX idx_audit_type (event_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -1,0 +1,191 @@
+{
+  "campus": "PUP San Juan Campus",
+  "source": "PUP San Juan Official Campus Directory (Current Designations)",
+  "historicalSupported": false,
+  "historicalNote": "Historical year-by-year records in PUPSJ HUB are only available for Campus Directors (2008–Present). Other campus officials only have current directory designations.",
+  "officials": [
+    {
+      "id": "campus_director",
+      "role": "Campus Director",
+      "name": "Dr. Cecilia Reyes Alagon",
+      "rank": "Associate Professor IV",
+      "sinceYear": 2024,
+      "officeId": "director_office",
+      "officeName": "Director's Office (Ground Floor / 1F, East Wing)",
+      "aliases": [
+        "campus director",
+        "director of pup san juan",
+        "director of pupsj",
+        "director",
+        "alagon",
+        "cecilia alagon",
+        "cecilia reyes alagon"
+      ]
+    },
+    {
+      "id": "academic_head",
+      "role": "Head of Academic Programs",
+      "name": "Alfred M. Pagalilawan",
+      "rank": "Associate Professor II",
+      "sinceYear": null,
+      "officeId": "guidance",
+      "officeName": "Academic Head Office (Ground Floor / 1F)",
+      "aliases": [
+        "academic head",
+        "head of academic programs",
+        "acad head",
+        "pagalilawan",
+        "alfred pagalilawan"
+      ]
+    },
+    {
+      "id": "osas_head",
+      "role": "Head, Office of Student Affairs and Services (OSAS)",
+      "name": "Peter Glenn J. Biason",
+      "rank": "Assistant Professor I",
+      "sinceYear": null,
+      "officeId": "reception",
+      "officeName": "OSAS / Office of Student Affairs (Ground Floor / 1F)",
+      "aliases": [
+        "osas head",
+        "osa head",
+        "oss head",
+        "head of student affairs",
+        "head of student services",
+        "student affairs head",
+        "biason",
+        "peter glenn biason",
+        "peter biason"
+      ]
+    },
+    {
+      "id": "campus_registrar",
+      "role": "Campus Registrar",
+      "name": "Giscelle Iveth J. Samonte",
+      "rank": "Instructor I",
+      "sinceYear": null,
+      "officeId": "records",
+      "officeName": "Records Room / Registrar's Office (Ground Floor / 1F)",
+      "aliases": [
+        "registrar",
+        "campus registrar",
+        "head registrar",
+        "samonte",
+        "giscelle samonte",
+        "giscelle iveth samonte"
+      ]
+    },
+    {
+      "id": "qa_ojt",
+      "role": "Head, Quality Assurance & OJT Coordinator",
+      "name": "Maria Carina P. Corpuz",
+      "rank": "Instructor III",
+      "sinceYear": null,
+      "officeId": "faculty_room",
+      "officeName": "Faculty Room (Ground Floor / 1F)",
+      "aliases": [
+        "ojt coordinator",
+        "quality assurance head",
+        "qa coordinator",
+        "corpuz",
+        "maria carina corpuz"
+      ]
+    },
+    {
+      "id": "cashier_officer",
+      "role": "Collecting & Disbursing Officer",
+      "name": "Rizza Valdez-De Vera",
+      "rank": "Assistant Professor II",
+      "sinceYear": null,
+      "officeId": "cashier",
+      "officeName": "Cashier's Office (Ground Floor / 1F)",
+      "aliases": [
+        "collecting and disbursing officer",
+        "disbursing officer",
+        "collecting officer",
+        "cashier head",
+        "valdez-de vera",
+        "rizza valdez"
+      ]
+    },
+    {
+      "id": "admissions_head",
+      "role": "Head, Admissions Office & Scholarship/Financial Assistance",
+      "name": "Mecmack A. Nartea",
+      "rank": "Associate Professor I",
+      "sinceYear": null,
+      "officeId": "oss",
+      "officeName": "Office of Student Services / Admissions (Ground Floor / 1F)",
+      "aliases": [
+        "admissions head",
+        "head of admissions",
+        "scholarship head",
+        "financial assistance head",
+        "nartea",
+        "mecmack nartea"
+      ]
+    },
+    {
+      "id": "guidance_counselor",
+      "role": "Guidance Counselor & GAD Focal Person",
+      "name": "Anna Madonna M. Arellano",
+      "rank": "Assistant Professor II",
+      "sinceYear": null,
+      "officeId": "computer_office",
+      "officeName": "Guidance Office (Second Floor / 2F)",
+      "aliases": [
+        "guidance counselor",
+        "guidance head",
+        "gad focal person",
+        "arellano",
+        "anna madonna arellano"
+      ]
+    },
+    {
+      "id": "cultural_affairs",
+      "role": "Head, Cultural Affairs Office",
+      "name": "Jane L. Mendoza",
+      "rank": "Instructor I",
+      "sinceYear": null,
+      "officeId": "faculty_room",
+      "officeName": "Faculty Room (Ground Floor / 1F)",
+      "aliases": [
+        "cultural affairs head",
+        "head of cultural affairs",
+        "mendoza",
+        "jane mendoza"
+      ]
+    },
+    {
+      "id": "research_focal",
+      "role": "Research Focal Person",
+      "name": "Ian J. Saguindan",
+      "rank": "Instructor I",
+      "sinceYear": null,
+      "officeId": "faculty_room",
+      "officeName": "Faculty Room (Ground Floor / 1F)",
+      "aliases": [
+        "research focal person",
+        "research head",
+        "research coordinator",
+        "saguindan",
+        "ian saguindan"
+      ]
+    },
+    {
+      "id": "extension_coordinator",
+      "role": "Extension Coordinator",
+      "name": "Ronette M. Espiritu",
+      "rank": "Instructor II",
+      "sinceYear": null,
+      "officeId": "faculty_room",
+      "officeName": "Faculty Room (Ground Floor / 1F)",
+      "aliases": [
+        "extension coordinator",
+        "extension head",
+        "espiritu",
+        "ronette espiritu"
+      ]
+    }
+  ]
+}

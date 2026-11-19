@@ -66,32 +66,21 @@ SESSION_SECRET=change_this_to_another_random_string
 
 ### Step 5: Run the Database Setup
 
-This creates all tables and inserts optional default administrator and template data:
+This creates all tables. In development (`NODE_ENV=development`), it also inserts sample data and demo accounts for local testing; in production (`NODE_ENV=production`), set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` in `.env` so no weak default accounts are created:
 
 ```bash
 npm run seed
 ```
 
-You should see:
-```
-✅ Schema created
-✅ Seed data inserted
-
-📋 Default Login Credentials:
-   Admin:   admin@pupsj.edu.ph / admin123
-   Faculty: faculty@pupsj.edu.ph / faculty123
-   Student: student@pupsj.edu.ph / student123
-```
-
 ### Step 6: Start the Server
 
 ```bash
-npm start
-```
-
-Or for development (auto-restart on changes):
-```bash
+# Development (Node + AI sidecar with auto-reload)
 npm run dev
+
+# Production (run separately under systemd / PM2)
+npm run start:web
+npm run start:ai
 ```
 
 ### Step 7: Open in Browser
@@ -100,13 +89,15 @@ Go to: **http://localhost:3000**
 
 ---
 
-## Default Accounts
+## Development Demo Accounts
 
-| Role    | Email                    | Password    |
-|---------|--------------------------|-------------|
-| Admin   | admin@pupsj.edu.ph       | admin123    |
-| Faculty | faculty@pupsj.edu.ph     | faculty123  |
-| Student | student@pupsj.edu.ph     | student123  |
+When seeded in `NODE_ENV=development` (never use these in production):
+
+| Role    | Email                    | Purpose |
+|---------|--------------------------|---------|
+| Admin   | admin@pupsj.edu.ph       | Local admin testing |
+| Faculty | faculty@pupsj.edu.ph     | Local faculty testing |
+| Student | student@pupsj.edu.ph     | Local student testing |
 
 ---
 

@@ -1,0 +1,5764 @@
+{
+  "viewBox": {
+    "width": 920,
+    "height": 590
+  },
+  "startNodeId": "start_1f",
+  "assemblyTriangle": {
+    "points": "460,398 386,522 534,522",
+    "labelPt": {
+      "x": 460,
+      "y": 478
+    },
+    "title": "EMERGENCY ASSEMBLY POINT",
+    "subtitle": "PUP San Juan Campus Grounds"
+  },
+  "floors": {
+    "1": {
+      "floor": 1,
+      "label": "1F",
+      "name": "Ground Floor (1F)",
+      "subtitle": "Administration, Services, Library & Clinic",
+      "shellPoints": "460,74 197,337 301.6,441.7 428.9,314.4 491.1,314.4 618.4,441.7 723,337",
+      "shellPoly": [
+        {
+          "x": 460,
+          "y": 74
+        },
+        {
+          "x": 197,
+          "y": 337
+        },
+        {
+          "x": 301.6,
+          "y": 441.7
+        },
+        {
+          "x": 428.9,
+          "y": 314.4
+        },
+        {
+          "x": 491.1,
+          "y": 314.4
+        },
+        {
+          "x": 618.4,
+          "y": 441.7
+        },
+        {
+          "x": 723,
+          "y": 337
+        }
+      ],
+      "corridors": [
+        {
+          "points": "465.7,147.5 269.1,344.1 291.7,366.7 488.3,170.2"
+        },
+        {
+          "points": "428.9,107.9 409.1,127.7 450.1,168.8 469.9,149"
+        },
+        {
+          "points": "366.7,170.2 348.3,188.6 389.3,229.6 407.7,211.2"
+        },
+        {
+          "points": "471.3,164.5 682,375.2 659.4,397.9 448.7,187.1"
+        },
+        {
+          "points": "422,266 498,266 491,313 429,313"
+        }
+      ],
+      "shafts": [
+        {
+          "id": "stairs_north_1f",
+          "kind": "stairs",
+          "shaft": "stairs_north",
+          "name": "North Apex Stairs",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 455.8,
+              "y": 81.1
+            },
+            {
+              "x": 430.3,
+              "y": 106.5
+            },
+            {
+              "x": 448.7,
+              "y": 124.9
+            },
+            {
+              "x": 474.1,
+              "y": 99.5
+            }
+          ],
+          "points": "455.8,81.1 430.3,106.5 448.7,124.9 474.1,99.5",
+          "nodeId": "f1_stairs_north",
+          "centerPt": {
+            "x": 452.2,
+            "y": 103
+          }
+        },
+        {
+          "id": "elevator_1f",
+          "kind": "elevator",
+          "shaft": "elevator",
+          "name": "Elevator",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 491.1,
+              "y": 107.9
+            },
+            {
+              "x": 510.9,
+              "y": 127.7
+            },
+            {
+              "x": 491.1,
+              "y": 147.5
+            },
+            {
+              "x": 471.3,
+              "y": 127.7
+            }
+          ],
+          "points": "491.1,107.9 510.9,127.7 491.1,147.5 471.3,127.7",
+          "nodeId": "f1_elevator",
+          "centerPt": {
+            "x": 491.1,
+            "y": 127.7
+          }
+        },
+        {
+          "id": "stairs_east_1f",
+          "kind": "stairs",
+          "shaft": "stairs_east",
+          "name": "East Wing Stairs",
+          "wing": "East Wing",
+          "poly": [
+            {
+              "x": 697.6,
+              "y": 314.4
+            },
+            {
+              "x": 720.2,
+              "y": 337
+            },
+            {
+              "x": 687.7,
+              "y": 369.6
+            },
+            {
+              "x": 665.1,
+              "y": 346.9
+            }
+          ],
+          "points": "697.6,314.4 720.2,337 687.7,369.6 665.1,346.9",
+          "nodeId": "f1_stairs_east",
+          "centerPt": {
+            "x": 692.7,
+            "y": 342
+          }
+        },
+        {
+          "id": "stairs_west_1f",
+          "kind": "stairs",
+          "shaft": "stairs_west",
+          "name": "West Wing Stairs",
+          "wing": "West Wing",
+          "poly": [
+            {
+              "x": 232.3,
+              "y": 304.5
+            },
+            {
+              "x": 199.8,
+              "y": 337
+            },
+            {
+              "x": 233.7,
+              "y": 371
+            },
+            {
+              "x": 266.3,
+              "y": 338.5
+            }
+          ],
+          "points": "232.3,304.5 199.8,337 233.7,371 266.3,338.5",
+          "nodeId": "f1_stairs_west",
+          "centerPt": {
+            "x": 233,
+            "y": 337.8
+          }
+        }
+      ],
+      "rooms": [
+        {
+          "id": "lobby_1f",
+          "name": "1F Main Lobby",
+          "code": "LOBBY",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "Center",
+          "category": "common",
+          "isOpenSpace": true,
+          "icon": "fa-compass",
+          "desc": "Main entrance foyer connecting Library, Restrooms, OSAS / Office of Student Affairs, and East Hallway.",
+          "points": "422,266 498,266 491,313 429,313",
+          "poly": [
+            {
+              "x": 422,
+              "y": 266
+            },
+            {
+              "x": 498,
+              "y": 266
+            },
+            {
+              "x": 491,
+              "y": 313
+            },
+            {
+              "x": 429,
+              "y": 313
+            }
+          ],
+          "centerPt": {
+            "x": 460,
+            "y": 282
+          },
+          "labelPt": {
+            "x": 460,
+            "y": 280
+          },
+          "beaconPt": {
+            "x": 460,
+            "y": 296
+          },
+          "doorPt": {
+            "x": 460,
+            "y": 306
+          },
+          "corridorNodeId": "f1_lobby",
+          "keywords": [
+            "lobby",
+            "main lobby",
+            "1f lobby",
+            "ground floor lobby",
+            "entrance",
+            "foyer"
+          ]
+        },
+        {
+          "id": "hallway_1f",
+          "name": "1F East Hallway",
+          "code": "HALLWAY",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "common",
+          "isOpenSpace": true,
+          "icon": "fa-route",
+          "desc": "Main Ground Floor East corridor connecting offices from OSAS / Office of Student Affairs to Exit.",
+          "points": "523.6,219.7 655.2,351.2 633.9,372.4 502.4,240.9",
+          "poly": [
+            {
+              "x": 523.6,
+              "y": 219.7
+            },
+            {
+              "x": 655.2,
+              "y": 351.2
+            },
+            {
+              "x": 633.9,
+              "y": 372.4
+            },
+            {
+              "x": 502.4,
+              "y": 240.9
+            }
+          ],
+          "centerPt": {
+            "x": 578.8,
+            "y": 296.1
+          },
+          "labelPt": {
+            "x": 578.8,
+            "y": 296.1
+          },
+          "beaconPt": {
+            "x": 578.8,
+            "y": 310.1
+          },
+          "doorPt": {
+            "x": 519.4,
+            "y": 235.2
+          },
+          "corridorNodeId": "f1_e_entry",
+          "keywords": [
+            "hallway",
+            "1f hallway",
+            "corridor",
+            "ground floor hallway",
+            "east hallway"
+          ]
+        },
+        {
+          "id": "cr_1f_male",
+          "name": "1F Male Restroom",
+          "code": "MALE C.R.",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "Center Lobby",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Ground floor Male Comfort Room facing the Main Lobby.",
+          "points": "459,214 426,247 426,263 459,263",
+          "poly": [
+            {
+              "x": 459,
+              "y": 214
+            },
+            {
+              "x": 426,
+              "y": 247
+            },
+            {
+              "x": 426,
+              "y": 263
+            },
+            {
+              "x": 459,
+              "y": 263
+            }
+          ],
+          "centerPt": {
+            "x": 446,
+            "y": 246
+          },
+          "labelPt": {
+            "x": 446,
+            "y": 246
+          },
+          "beaconPt": {
+            "x": 444.4,
+            "y": 255.4
+          },
+          "doorPt": {
+            "x": 443,
+            "y": 263
+          },
+          "corridorNodeId": "f1_lobby_cr_w",
+          "keywords": [
+            "male cr",
+            "1f cr",
+            "cr",
+            "restroom",
+            "comfort room",
+            "toilet",
+            "banyo",
+            "male restroom"
+          ]
+        },
+        {
+          "id": "cr_1f_female",
+          "name": "1F Female Restroom",
+          "code": "FEMALE C.R.",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "Center Lobby",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Ground floor Female Comfort Room facing the Main Lobby.",
+          "points": "461,214 494,247 494,263 461,263",
+          "poly": [
+            {
+              "x": 461,
+              "y": 214
+            },
+            {
+              "x": 494,
+              "y": 247
+            },
+            {
+              "x": 494,
+              "y": 263
+            },
+            {
+              "x": 461,
+              "y": 263
+            }
+          ],
+          "centerPt": {
+            "x": 474,
+            "y": 246
+          },
+          "labelPt": {
+            "x": 474,
+            "y": 246
+          },
+          "beaconPt": {
+            "x": 475.7,
+            "y": 255.4
+          },
+          "doorPt": {
+            "x": 477,
+            "y": 263
+          },
+          "corridorNodeId": "f1_lobby_cr_e",
+          "keywords": [
+            "female cr",
+            "ladies cr",
+            "women cr",
+            "restroom",
+            "comfort room",
+            "female restroom"
+          ]
+        },
+        {
+          "id": "student_assembly",
+          "name": "Student Assembly Office",
+          "code": "STUDENT ASSEMBLY",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-users",
+          "desc": "Student Council, academic organizations, and student assembly office.",
+          "points": "407.7,129.2 368.1,168.8 404.8,205.5 444.4,165.9",
+          "poly": [
+            {
+              "x": 407.7,
+              "y": 129.2
+            },
+            {
+              "x": 368.1,
+              "y": 168.8
+            },
+            {
+              "x": 404.8,
+              "y": 205.5
+            },
+            {
+              "x": 444.4,
+              "y": 165.9
+            }
+          ],
+          "centerPt": {
+            "x": 406.3,
+            "y": 167.4
+          },
+          "labelPt": {
+            "x": 406.3,
+            "y": 167.4
+          },
+          "beaconPt": {
+            "x": 416.4,
+            "y": 177.5
+          },
+          "doorPt": {
+            "x": 424.6,
+            "y": 185.7
+          },
+          "corridorNodeId": "f1_w_assembly",
+          "keywords": [
+            "student assembly",
+            "student council",
+            "sc",
+            "skm",
+            "org office",
+            "organizations"
+          ]
+        },
+        {
+          "id": "clinic",
+          "name": "Campus Clinic",
+          "code": "CLINIC",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-kit-medical",
+          "desc": "Medical and dental health clinic for students and staff.",
+          "points": "346.9,190 304.4,232.4 341.2,269.2 383.6,226.7",
+          "poly": [
+            {
+              "x": 346.9,
+              "y": 190
+            },
+            {
+              "x": 304.4,
+              "y": 232.4
+            },
+            {
+              "x": 341.2,
+              "y": 269.2
+            },
+            {
+              "x": 383.6,
+              "y": 226.7
+            }
+          ],
+          "centerPt": {
+            "x": 344,
+            "y": 229.6
+          },
+          "labelPt": {
+            "x": 344,
+            "y": 229.6
+          },
+          "beaconPt": {
+            "x": 354.1,
+            "y": 239.7
+          },
+          "doorPt": {
+            "x": 362.4,
+            "y": 247.9
+          },
+          "corridorNodeId": "f1_w_clinic",
+          "keywords": [
+            "clinic",
+            "medical",
+            "nurse",
+            "doctor",
+            "health",
+            "first aid"
+          ]
+        },
+        {
+          "id": "security",
+          "name": "Security Room",
+          "code": "SECURITY RM",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-shield-halved",
+          "desc": "Campus security post, lost & found logbook, and CCTV office.",
+          "points": "303,233.8 271.9,264.9 308.7,301.7 339.8,270.6",
+          "poly": [
+            {
+              "x": 303,
+              "y": 233.8
+            },
+            {
+              "x": 271.9,
+              "y": 264.9
+            },
+            {
+              "x": 308.7,
+              "y": 301.7
+            },
+            {
+              "x": 339.8,
+              "y": 270.6
+            }
+          ],
+          "centerPt": {
+            "x": 305.8,
+            "y": 267.8
+          },
+          "labelPt": {
+            "x": 305.8,
+            "y": 267.8
+          },
+          "beaconPt": {
+            "x": 315.9,
+            "y": 277.9
+          },
+          "doorPt": {
+            "x": 324.2,
+            "y": 286.1
+          },
+          "corridorNodeId": "f1_w_security",
+          "keywords": [
+            "security",
+            "guard",
+            "security room",
+            "cctv"
+          ]
+        },
+        {
+          "id": "maintenance",
+          "name": "Maintenance Room",
+          "code": "MAINTENANCE RM",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-wrench",
+          "desc": "Facilities maintenance and utility room beside West Stairs.",
+          "points": "270.5,266.3 235.1,301.7 271.9,338.5 307.3,303.1",
+          "poly": [
+            {
+              "x": 270.5,
+              "y": 266.3
+            },
+            {
+              "x": 235.1,
+              "y": 301.7
+            },
+            {
+              "x": 271.9,
+              "y": 338.5
+            },
+            {
+              "x": 307.3,
+              "y": 303.1
+            }
+          ],
+          "centerPt": {
+            "x": 271.2,
+            "y": 302.4
+          },
+          "labelPt": {
+            "x": 271.2,
+            "y": 302.4
+          },
+          "beaconPt": {
+            "x": 281.3,
+            "y": 312.5
+          },
+          "doorPt": {
+            "x": 289.6,
+            "y": 320.8
+          },
+          "corridorNodeId": "f1_w_maint",
+          "keywords": [
+            "maintenance",
+            "utility",
+            "janitor",
+            "repair"
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Campus Library",
+          "code": "LIBRARY",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-book-open",
+          "desc": "PUP San Juan Campus Library, study hall, and computer research section.",
+          "points": "397.8,263.5 297.4,363.9 337,403.5 437.4,303.1",
+          "poly": [
+            {
+              "x": 397.8,
+              "y": 263.5
+            },
+            {
+              "x": 297.4,
+              "y": 363.9
+            },
+            {
+              "x": 337,
+              "y": 403.5
+            },
+            {
+              "x": 437.4,
+              "y": 303.1
+            }
+          ],
+          "centerPt": {
+            "x": 367.4,
+            "y": 333.5
+          },
+          "labelPt": {
+            "x": 367.4,
+            "y": 333.5
+          },
+          "beaconPt": {
+            "x": 395,
+            "y": 305.9
+          },
+          "doorPt": {
+            "x": 417.6,
+            "y": 283.3
+          },
+          "corridorNodeId": "f1_w_lobby_entry",
+          "keywords": [
+            "library",
+            "silid aklatan",
+            "books",
+            "reading",
+            "study"
+          ]
+        },
+        {
+          "id": "waiting_west",
+          "name": "Waiting Area (West)",
+          "code": "WAITING AREA",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "West Wing (Left)",
+          "category": "common",
+          "isOpenSpace": false,
+          "icon": "fa-chair",
+          "desc": "Ground floor West waiting area near the Library and West Stairs.",
+          "points": "296,368.2 263.4,400.7 301.6,438.9 334.1,406.3",
+          "poly": [
+            {
+              "x": 296,
+              "y": 368.2
+            },
+            {
+              "x": 263.4,
+              "y": 400.7
+            },
+            {
+              "x": 301.6,
+              "y": 438.9
+            },
+            {
+              "x": 334.1,
+              "y": 406.3
+            }
+          ],
+          "centerPt": {
+            "x": 298.8,
+            "y": 403.5
+          },
+          "labelPt": {
+            "x": 298.8,
+            "y": 403.5
+          },
+          "beaconPt": {
+            "x": 291.8,
+            "y": 389.5
+          },
+          "doorPt": {
+            "x": 286.1,
+            "y": 378.1
+          },
+          "corridorNodeId": "f1_stairs_west",
+          "keywords": [
+            "waiting area",
+            "west waiting",
+            "lounge",
+            "bench"
+          ]
+        },
+        {
+          "id": "faculty_room",
+          "name": "Faculty Room",
+          "code": "FACULTY ROOM",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard-user",
+          "desc": "Main faculty lounge and consultation desks near North Stairs and Elevator.",
+          "points": "512.3,129.2 554.8,171.6 518,208.4 475.6,165.9",
+          "poly": [
+            {
+              "x": 512.3,
+              "y": 129.2
+            },
+            {
+              "x": 554.8,
+              "y": 171.6
+            },
+            {
+              "x": 518,
+              "y": 208.4
+            },
+            {
+              "x": 475.6,
+              "y": 165.9
+            }
+          ],
+          "centerPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "labelPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "beaconPt": {
+            "x": 505.1,
+            "y": 178.9
+          },
+          "doorPt": {
+            "x": 496.8,
+            "y": 187.1
+          },
+          "corridorNodeId": "f1_e_faculty",
+          "keywords": [
+            "faculty",
+            "faculty room",
+            "teachers",
+            "professors",
+            "instructors"
+          ]
+        },
+        {
+          "id": "pantry_1f",
+          "name": "Pantry (1F)",
+          "code": "PANTRY",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-mug-hot",
+          "desc": "Faculty & staff pantry along the East Hallway beside the Faculty C.R.",
+          "points": "544.9,198.5 570.3,223.9 551.9,242.3 526.5,216.8",
+          "poly": [
+            {
+              "x": 544.9,
+              "y": 198.5
+            },
+            {
+              "x": 570.3,
+              "y": 223.9
+            },
+            {
+              "x": 551.9,
+              "y": 242.3
+            },
+            {
+              "x": 526.5,
+              "y": 216.8
+            }
+          ],
+          "centerPt": {
+            "x": 548.4,
+            "y": 220.4
+          },
+          "labelPt": {
+            "x": 548.4,
+            "y": 220.4
+          },
+          "beaconPt": {
+            "x": 543.3,
+            "y": 225.5
+          },
+          "doorPt": {
+            "x": 539.2,
+            "y": 229.6
+          },
+          "corridorNodeId": "f1_e_pantry",
+          "keywords": [
+            "pantry",
+            "kitchen",
+            "break room"
+          ]
+        },
+        {
+          "id": "faculty_cr_1f",
+          "name": "1F Faculty Restrooms (C.R.)",
+          "code": "FACULTY C.R.",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Set of 4 faculty & staff comfort rooms behind the Pantry.",
+          "points": "557.6,174.4 588.7,205.5 571.7,222.5 540.6,191.4",
+          "poly": [
+            {
+              "x": 557.6,
+              "y": 174.4
+            },
+            {
+              "x": 588.7,
+              "y": 205.5
+            },
+            {
+              "x": 571.7,
+              "y": 222.5
+            },
+            {
+              "x": 540.6,
+              "y": 191.4
+            }
+          ],
+          "centerPt": {
+            "x": 564.7,
+            "y": 198.5
+          },
+          "labelPt": {
+            "x": 564.7,
+            "y": 198.5
+          },
+          "beaconPt": {
+            "x": 553,
+            "y": 196.1
+          },
+          "doorPt": {
+            "x": 543.4,
+            "y": 194.2
+          },
+          "corridorNodeId": "f1_e_pantry_alcove",
+          "keywords": [
+            "faculty cr",
+            "staff cr",
+            "faculty restroom",
+            "pantry cr"
+          ]
+        },
+        {
+          "id": "oss",
+          "name": "Office of Student Services (OSS)",
+          "code": "O.S.S.",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-id-card",
+          "desc": "Office of Student Services — student IDs, scholarships, clearance & affairs.",
+          "points": "590.1,206.9 626.9,243.7 590.1,280.5 553.3,243.7",
+          "poly": [
+            {
+              "x": 590.1,
+              "y": 206.9
+            },
+            {
+              "x": 626.9,
+              "y": 243.7
+            },
+            {
+              "x": 590.1,
+              "y": 280.5
+            },
+            {
+              "x": 553.3,
+              "y": 243.7
+            }
+          ],
+          "centerPt": {
+            "x": 590.1,
+            "y": 243.7
+          },
+          "labelPt": {
+            "x": 590.1,
+            "y": 243.7
+          },
+          "beaconPt": {
+            "x": 580,
+            "y": 253.8
+          },
+          "doorPt": {
+            "x": 571.7,
+            "y": 262.1
+          },
+          "corridorNodeId": "f1_e_oss",
+          "keywords": [
+            "oss",
+            "student services",
+            "office of student services",
+            "scholarship",
+            "id"
+          ]
+        },
+        {
+          "id": "oss_head",
+          "name": "OSS Head's Office",
+          "code": "OSS HEAD'S OFFICE",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-user-tie",
+          "desc": "Office of the Head of Student Services beside Records Room.",
+          "points": "629.7,246.5 658,274.8 641,291.8 612.7,263.5",
+          "poly": [
+            {
+              "x": 629.7,
+              "y": 246.5
+            },
+            {
+              "x": 658,
+              "y": 274.8
+            },
+            {
+              "x": 641,
+              "y": 291.8
+            },
+            {
+              "x": 612.7,
+              "y": 263.5
+            }
+          ],
+          "centerPt": {
+            "x": 635.4,
+            "y": 269.2
+          },
+          "labelPt": {
+            "x": 635.4,
+            "y": 269.2
+          },
+          "beaconPt": {
+            "x": 624.1,
+            "y": 267.2
+          },
+          "doorPt": {
+            "x": 614.9,
+            "y": 265.6
+          },
+          "corridorNodeId": "f1_e_records_alcove",
+          "keywords": [
+            "oss head",
+            "head of student services"
+          ]
+        },
+        {
+          "id": "records",
+          "name": "Records Room",
+          "code": "RECORDS RM",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-folder-open",
+          "desc": "Student records, TOR, COR, certificates, and registrar transactions.",
+          "points": "617,270.6 639.6,293.2 621.2,311.6 598.6,289",
+          "poly": [
+            {
+              "x": 617,
+              "y": 270.6
+            },
+            {
+              "x": 639.6,
+              "y": 293.2
+            },
+            {
+              "x": 621.2,
+              "y": 311.6
+            },
+            {
+              "x": 598.6,
+              "y": 289
+            }
+          ],
+          "centerPt": {
+            "x": 619.1,
+            "y": 291.1
+          },
+          "labelPt": {
+            "x": 619.1,
+            "y": 291.1
+          },
+          "beaconPt": {
+            "x": 614,
+            "y": 296.2
+          },
+          "doorPt": {
+            "x": 609.9,
+            "y": 300.3
+          },
+          "corridorNodeId": "f1_e_records",
+          "keywords": [
+            "records",
+            "registrar",
+            "tor",
+            "cor",
+            "transcript",
+            "diploma",
+            "admission",
+            "credentials"
+          ]
+        },
+        {
+          "id": "director_office",
+          "name": "Director's Office",
+          "code": "DIRECTOR'S OFFICE",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-building-user",
+          "desc": "Office of the Campus Director near the East Stairs.",
+          "points": "659.4,276.2 694.8,311.6 658,348.4 622.6,313",
+          "poly": [
+            {
+              "x": 659.4,
+              "y": 276.2
+            },
+            {
+              "x": 694.8,
+              "y": 311.6
+            },
+            {
+              "x": 658,
+              "y": 348.4
+            },
+            {
+              "x": 622.6,
+              "y": 313
+            }
+          ],
+          "centerPt": {
+            "x": 658.7,
+            "y": 312.3
+          },
+          "labelPt": {
+            "x": 658.7,
+            "y": 312.3
+          },
+          "beaconPt": {
+            "x": 648.6,
+            "y": 322.4
+          },
+          "doorPt": {
+            "x": 640.3,
+            "y": 330.7
+          },
+          "corridorNodeId": "f1_e_director",
+          "keywords": [
+            "director",
+            "campus director",
+            "branch director",
+            "admin office"
+          ]
+        },
+        {
+          "id": "reception",
+          "name": "OSAS / Office of Student Affairs",
+          "code": "OSAS OFFICE",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-users-cog",
+          "desc": "Office of Student Affairs & Services (OSAS) desk and student assistance office right off the Main Lobby.",
+          "points": "510.9,255 539.2,283.3 501,321.5 472.7,293.2",
+          "poly": [
+            {
+              "x": 510.9,
+              "y": 255
+            },
+            {
+              "x": 539.2,
+              "y": 283.3
+            },
+            {
+              "x": 501,
+              "y": 321.5
+            },
+            {
+              "x": 472.7,
+              "y": 293.2
+            }
+          ],
+          "centerPt": {
+            "x": 506,
+            "y": 288.3
+          },
+          "labelPt": {
+            "x": 506,
+            "y": 288.3
+          },
+          "beaconPt": {
+            "x": 516.5,
+            "y": 277.8
+          },
+          "doorPt": {
+            "x": 525.1,
+            "y": 269.2
+          },
+          "corridorNodeId": "f1_e_reception",
+          "keywords": [
+            "osas",
+            "office of student affairs",
+            "student affairs",
+            "osa"
+          ]
+        },
+        {
+          "id": "cashier",
+          "name": "Cashier's Office",
+          "code": "CASHIER'S OFFICE",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-cash-register",
+          "desc": "Tuition, miscellaneous fees, and official payment window.",
+          "points": "540.6,284.7 574.6,318.7 536.4,356.8 502.4,322.9",
+          "poly": [
+            {
+              "x": 540.6,
+              "y": 284.7
+            },
+            {
+              "x": 574.6,
+              "y": 318.7
+            },
+            {
+              "x": 536.4,
+              "y": 356.8
+            },
+            {
+              "x": 502.4,
+              "y": 322.9
+            }
+          ],
+          "centerPt": {
+            "x": 538.5,
+            "y": 320.8
+          },
+          "labelPt": {
+            "x": 538.5,
+            "y": 320.8
+          },
+          "beaconPt": {
+            "x": 549,
+            "y": 310.3
+          },
+          "doorPt": {
+            "x": 557.6,
+            "y": 301.7
+          },
+          "corridorNodeId": "f1_e_cashier",
+          "keywords": [
+            "cashier",
+            "payment",
+            "accounting",
+            "tuition",
+            "pay"
+          ]
+        },
+        {
+          "id": "conference_room",
+          "name": "Conference Room",
+          "code": "CONFERENCE ROOM",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-people-group",
+          "desc": "Main building administrative conference and meeting room.",
+          "points": "576,320.1 611.3,355.4 573.1,393.6 537.8,358.3",
+          "poly": [
+            {
+              "x": 576,
+              "y": 320.1
+            },
+            {
+              "x": 611.3,
+              "y": 355.4
+            },
+            {
+              "x": 573.1,
+              "y": 393.6
+            },
+            {
+              "x": 537.8,
+              "y": 358.3
+            }
+          ],
+          "centerPt": {
+            "x": 574.6,
+            "y": 356.8
+          },
+          "labelPt": {
+            "x": 574.6,
+            "y": 356.8
+          },
+          "beaconPt": {
+            "x": 585.1,
+            "y": 346.4
+          },
+          "doorPt": {
+            "x": 593.6,
+            "y": 337.8
+          },
+          "corridorNodeId": "f1_e_conf",
+          "keywords": [
+            "conference",
+            "meeting room",
+            "boardroom"
+          ]
+        },
+        {
+          "id": "guidance",
+          "name": "Academic Head Office",
+          "code": "ACADEMIC HEAD",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "office",
+          "isOpenSpace": false,
+          "icon": "fa-user-tie",
+          "desc": "Academic Head Office on the Ground Floor East Wing, beside the Waiting Area and SE Exit.",
+          "points": "612.7,356.8 632.5,376.6 594.4,414.8 574.6,395",
+          "poly": [
+            {
+              "x": 612.7,
+              "y": 356.8
+            },
+            {
+              "x": 632.5,
+              "y": 376.6
+            },
+            {
+              "x": 594.4,
+              "y": 414.8
+            },
+            {
+              "x": 574.6,
+              "y": 395
+            }
+          ],
+          "centerPt": {
+            "x": 603.6,
+            "y": 385.8
+          },
+          "labelPt": {
+            "x": 603.6,
+            "y": 385.8
+          },
+          "beaconPt": {
+            "x": 614.1,
+            "y": 375.3
+          },
+          "doorPt": {
+            "x": 622.6,
+            "y": 366.7
+          },
+          "corridorNodeId": "f1_e_guidance",
+          "keywords": [
+            "academic head",
+            "academic head office",
+            "acad head",
+            "head of academic"
+          ]
+        },
+        {
+          "id": "waiting_east",
+          "name": "Waiting Area (East)",
+          "code": "WAITING AREA",
+          "floor": 1,
+          "floorName": "Ground Floor (1F)",
+          "wing": "East Wing (Right)",
+          "category": "common",
+          "isOpenSpace": false,
+          "icon": "fa-chair",
+          "desc": "Ground floor East waiting area beside Academic Head Office and the SE Exit.",
+          "points": "635.4,379.5 656.6,400.7 618.4,438.9 597.2,417.7",
+          "poly": [
+            {
+              "x": 635.4,
+              "y": 379.5
+            },
+            {
+              "x": 656.6,
+              "y": 400.7
+            },
+            {
+              "x": 618.4,
+              "y": 438.9
+            },
+            {
+              "x": 597.2,
+              "y": 417.7
+            }
+          ],
+          "centerPt": {
+            "x": 626.9,
+            "y": 409.2
+          },
+          "labelPt": {
+            "x": 626.9,
+            "y": 409.2
+          },
+          "beaconPt": {
+            "x": 635.4,
+            "y": 396.7
+          },
+          "doorPt": {
+            "x": 642.4,
+            "y": 386.5
+          },
+          "corridorNodeId": "f1_e_exit_se",
+          "keywords": [
+            "waiting area east",
+            "east waiting",
+            "academic head waiting"
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "label": "MAIN ENTRANCE",
+          "pt": {
+            "x": 460,
+            "y": 318
+          }
+        },
+        {
+          "label": "EXIT",
+          "pt": {
+            "x": 421.8,
+            "y": 120.7
+          }
+        },
+        {
+          "label": "EXIT",
+          "pt": {
+            "x": 360.3,
+            "y": 182.2
+          }
+        },
+        {
+          "label": "EXIT",
+          "pt": {
+            "x": 662.2,
+            "y": 372.4
+          }
+        }
+      ]
+    },
+    "2": {
+      "floor": 2,
+      "label": "2F",
+      "name": "Second Floor (2F)",
+      "subtitle": "Computer Laboratories, Classrooms & Guidance Office",
+      "shellPoints": "460,74 197,337 301.6,441.7 428.9,314.4 491.1,314.4 618.4,441.7 723,337",
+      "shellPoly": [
+        {
+          "x": 460,
+          "y": 74
+        },
+        {
+          "x": 197,
+          "y": 337
+        },
+        {
+          "x": 301.6,
+          "y": 441.7
+        },
+        {
+          "x": 428.9,
+          "y": 314.4
+        },
+        {
+          "x": 491.1,
+          "y": 314.4
+        },
+        {
+          "x": 618.4,
+          "y": 441.7
+        },
+        {
+          "x": 723,
+          "y": 337
+        }
+      ],
+      "corridors": [
+        {
+          "points": "469.9,163.1 659.4,352.6 636.8,375.2 447.3,185.7"
+        },
+        {
+          "points": "373.7,165.9 349.7,190 427.5,267.7 451.5,243.7"
+        },
+        {
+          "points": "383.6,221.1 267.7,337 294.5,363.9 410.5,247.9"
+        },
+        {
+          "points": "451,278 467,278 486,311 432,311"
+        }
+      ],
+      "shafts": [
+        {
+          "id": "stairs_north_2f",
+          "kind": "stairs",
+          "shaft": "stairs_north",
+          "name": "North Apex Stairs",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 455.8,
+              "y": 81.1
+            },
+            {
+              "x": 430.3,
+              "y": 106.5
+            },
+            {
+              "x": 448.7,
+              "y": 124.9
+            },
+            {
+              "x": 474.1,
+              "y": 99.5
+            }
+          ],
+          "points": "455.8,81.1 430.3,106.5 448.7,124.9 474.1,99.5",
+          "nodeId": "f2_stairs_north",
+          "centerPt": {
+            "x": 452.2,
+            "y": 103
+          }
+        },
+        {
+          "id": "elevator_2f",
+          "kind": "elevator",
+          "shaft": "elevator",
+          "name": "Elevator",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 491.1,
+              "y": 107.9
+            },
+            {
+              "x": 510.9,
+              "y": 127.7
+            },
+            {
+              "x": 491.1,
+              "y": 147.5
+            },
+            {
+              "x": 471.3,
+              "y": 127.7
+            }
+          ],
+          "points": "491.1,107.9 510.9,127.7 491.1,147.5 471.3,127.7",
+          "nodeId": "f2_elevator",
+          "centerPt": {
+            "x": 491.1,
+            "y": 127.7
+          }
+        },
+        {
+          "id": "stairs_east_2f",
+          "kind": "stairs",
+          "shaft": "stairs_east",
+          "name": "East Wing Stairs",
+          "wing": "East Wing",
+          "poly": [
+            {
+              "x": 697.6,
+              "y": 314.4
+            },
+            {
+              "x": 720.2,
+              "y": 337
+            },
+            {
+              "x": 687.7,
+              "y": 369.6
+            },
+            {
+              "x": 665.1,
+              "y": 346.9
+            }
+          ],
+          "points": "697.6,314.4 720.2,337 687.7,369.6 665.1,346.9",
+          "nodeId": "f2_stairs_east",
+          "centerPt": {
+            "x": 692.7,
+            "y": 342
+          }
+        },
+        {
+          "id": "stairs_west_2f",
+          "kind": "stairs",
+          "shaft": "stairs_west",
+          "name": "West Wing Stairs",
+          "wing": "West Wing",
+          "poly": [
+            {
+              "x": 232.3,
+              "y": 304.5
+            },
+            {
+              "x": 199.8,
+              "y": 337
+            },
+            {
+              "x": 233.7,
+              "y": 371
+            },
+            {
+              "x": 266.3,
+              "y": 338.5
+            }
+          ],
+          "points": "232.3,304.5 199.8,337 233.7,371 266.3,338.5",
+          "nodeId": "f2_stairs_west",
+          "centerPt": {
+            "x": 233,
+            "y": 337.8
+          }
+        }
+      ],
+      "rooms": [
+        {
+          "id": "lobby_2f",
+          "name": "2F Lobby",
+          "code": "2F LOBBY",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "Center",
+          "category": "common",
+          "isOpenSpace": true,
+          "icon": "fa-compass",
+          "desc": "Second Floor central lobby connecting Computer Labs, Toilets, and Room 201–208.",
+          "points": "451,278 467,278 486,311 432,311",
+          "poly": [
+            {
+              "x": 451,
+              "y": 278
+            },
+            {
+              "x": 467,
+              "y": 278
+            },
+            {
+              "x": 486,
+              "y": 311
+            },
+            {
+              "x": 432,
+              "y": 311
+            }
+          ],
+          "centerPt": {
+            "x": 459,
+            "y": 296
+          },
+          "labelPt": {
+            "x": 459,
+            "y": 296
+          },
+          "beaconPt": {
+            "x": 459,
+            "y": 306
+          },
+          "doorPt": {
+            "x": 454,
+            "y": 278
+          },
+          "corridorNodeId": "f2_lobby",
+          "keywords": [
+            "2f lobby",
+            "second floor lobby",
+            "lobby 2f"
+          ]
+        },
+        {
+          "id": "toilet_2f",
+          "name": "2F Restroom (North)",
+          "code": "TOILET",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "Center / East",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Second floor comfort room facing the 2F Lobby.",
+          "points": "489.7,233.8 510.9,255 472.7,293.2 451.5,272",
+          "poly": [
+            {
+              "x": 489.7,
+              "y": 233.8
+            },
+            {
+              "x": 510.9,
+              "y": 255
+            },
+            {
+              "x": 472.7,
+              "y": 293.2
+            },
+            {
+              "x": 451.5,
+              "y": 272
+            }
+          ],
+          "centerPt": {
+            "x": 481.2,
+            "y": 263.5
+          },
+          "labelPt": {
+            "x": 481.2,
+            "y": 263.5
+          },
+          "beaconPt": {
+            "x": 475,
+            "y": 258.1
+          },
+          "doorPt": {
+            "x": 469.9,
+            "y": 253.6
+          },
+          "corridorNodeId": "f2_toilet_access",
+          "keywords": [
+            "2f toilet",
+            "2f restroom",
+            "2f cr",
+            "second floor cr",
+            "toilet"
+          ]
+        },
+        {
+          "id": "toilet_2f_2",
+          "name": "2F Restroom (South)",
+          "code": "TOILET",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "Center / East",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Second floor lower comfort room beside 2F Lobby.",
+          "points": "512.3,256.4 533.5,277.6 495.4,315.8 474.1,294.6",
+          "poly": [
+            {
+              "x": 512.3,
+              "y": 256.4
+            },
+            {
+              "x": 533.5,
+              "y": 277.6
+            },
+            {
+              "x": 495.4,
+              "y": 315.8
+            },
+            {
+              "x": 474.1,
+              "y": 294.6
+            }
+          ],
+          "centerPt": {
+            "x": 503.8,
+            "y": 286.1
+          },
+          "labelPt": {
+            "x": 503.8,
+            "y": 286.1
+          },
+          "beaconPt": {
+            "x": 492.9,
+            "y": 296.2
+          },
+          "doorPt": {
+            "x": 484,
+            "y": 304.5
+          },
+          "corridorNodeId": "f2_lobby_south",
+          "keywords": [
+            "2f second toilet",
+            "2f lower toilet",
+            "2f female toilet"
+          ]
+        },
+        {
+          "id": "room_209",
+          "name": "Room 209",
+          "code": "ROOM 209",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "West Wing (Left)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor lecture room along the NW West Wing near North Stairs.",
+          "points": "410.5,126.3 373.7,163.1 403.4,192.8 440.2,156",
+          "poly": [
+            {
+              "x": 410.5,
+              "y": 126.3
+            },
+            {
+              "x": 373.7,
+              "y": 163.1
+            },
+            {
+              "x": 403.4,
+              "y": 192.8
+            },
+            {
+              "x": 440.2,
+              "y": 156
+            }
+          ],
+          "centerPt": {
+            "x": 407,
+            "y": 159.6
+          },
+          "labelPt": {
+            "x": 407,
+            "y": 159.6
+          },
+          "beaconPt": {
+            "x": 397.3,
+            "y": 170.1
+          },
+          "doorPt": {
+            "x": 389.3,
+            "y": 178.7
+          },
+          "corridorNodeId": "f2_w_cross_n",
+          "keywords": [
+            "room 209",
+            "209",
+            "rm 209"
+          ]
+        },
+        {
+          "id": "computer_office",
+          "name": "Guidance Office",
+          "code": "GUIDANCE OFFICE",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "West Wing (Left)",
+          "category": "service",
+          "isOpenSpace": false,
+          "icon": "fa-hand-holding-heart",
+          "desc": "Guidance counseling, psychological testing, and student wellness office beside Room 209 and 2F Lobby.",
+          "points": "441.6,157.4 404.8,194.2 434.5,223.9 471.3,187.1",
+          "poly": [
+            {
+              "x": 441.6,
+              "y": 157.4
+            },
+            {
+              "x": 404.8,
+              "y": 194.2
+            },
+            {
+              "x": 434.5,
+              "y": 223.9
+            },
+            {
+              "x": 471.3,
+              "y": 187.1
+            }
+          ],
+          "centerPt": {
+            "x": 438.1,
+            "y": 190.7
+          },
+          "labelPt": {
+            "x": 438.1,
+            "y": 190.7
+          },
+          "beaconPt": {
+            "x": 428,
+            "y": 200.8
+          },
+          "doorPt": {
+            "x": 419.7,
+            "y": 209.1
+          },
+          "corridorNodeId": "f2_w_cross_m",
+          "keywords": [
+            "guidance",
+            "guidance office",
+            "counseling",
+            "counselor",
+            "testing",
+            "wellness"
+          ]
+        },
+        {
+          "id": "comlab2",
+          "name": "Computer Laboratory 2",
+          "code": "COMLAB 2",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "West Wing (Left)",
+          "category": "lab",
+          "isOpenSpace": false,
+          "icon": "fa-desktop",
+          "desc": "Second floor Computer Laboratory 2 along the outer West corridor.",
+          "points": "346.9,190 236.6,300.3 269.1,332.8 379.4,222.5",
+          "poly": [
+            {
+              "x": 346.9,
+              "y": 190
+            },
+            {
+              "x": 236.6,
+              "y": 300.3
+            },
+            {
+              "x": 269.1,
+              "y": 332.8
+            },
+            {
+              "x": 379.4,
+              "y": 222.5
+            }
+          ],
+          "centerPt": {
+            "x": 308,
+            "y": 261.4
+          },
+          "labelPt": {
+            "x": 308,
+            "y": 261.4
+          },
+          "beaconPt": {
+            "x": 316.9,
+            "y": 270.3
+          },
+          "doorPt": {
+            "x": 324.2,
+            "y": 277.6
+          },
+          "corridorNodeId": "f2_w_cl2_mid",
+          "keywords": [
+            "comlab 2",
+            "computer lab 2",
+            "computer laboratory 2",
+            "lab 2",
+            "cl2"
+          ]
+        },
+        {
+          "id": "comlab1",
+          "name": "Computer Laboratory 1",
+          "code": "COMLAB 1",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "West Wing (Left)",
+          "category": "lab",
+          "isOpenSpace": false,
+          "icon": "fa-desktop",
+          "desc": "Second floor Computer Laboratory 1 facing the inner West corridor & 2F Lobby.",
+          "points": "409.1,252.2 303,358.3 342.6,397.9 448.7,291.8",
+          "poly": [
+            {
+              "x": 409.1,
+              "y": 252.2
+            },
+            {
+              "x": 303,
+              "y": 358.3
+            },
+            {
+              "x": 342.6,
+              "y": 397.9
+            },
+            {
+              "x": 448.7,
+              "y": 291.8
+            }
+          ],
+          "centerPt": {
+            "x": 375.9,
+            "y": 325.1
+          },
+          "labelPt": {
+            "x": 375.9,
+            "y": 325.1
+          },
+          "beaconPt": {
+            "x": 363.8,
+            "y": 315.3
+          },
+          "doorPt": {
+            "x": 353.9,
+            "y": 307.3
+          },
+          "corridorNodeId": "f2_w_cl1_mid",
+          "keywords": [
+            "comlab 1",
+            "computer lab 1",
+            "computer laboratory 1",
+            "lab 1",
+            "cl1",
+            "comlab"
+          ]
+        },
+        {
+          "id": "room_208",
+          "name": "Room 208",
+          "code": "ROOM 208",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom next to North Stairs and Elevator.",
+          "points": "513.7,130.6 553.3,170.2 516.6,206.9 477,167.3",
+          "poly": [
+            {
+              "x": 513.7,
+              "y": 130.6
+            },
+            {
+              "x": 553.3,
+              "y": 170.2
+            },
+            {
+              "x": 516.6,
+              "y": 206.9
+            },
+            {
+              "x": 477,
+              "y": 167.3
+            }
+          ],
+          "centerPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "labelPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "beaconPt": {
+            "x": 505.1,
+            "y": 178.9
+          },
+          "doorPt": {
+            "x": 496.8,
+            "y": 187.1
+          },
+          "corridorNodeId": "f2_e_208",
+          "keywords": [
+            "room 208",
+            "208",
+            "rm 208"
+          ]
+        },
+        {
+          "id": "room_207",
+          "name": "Room 207",
+          "code": "ROOM 207",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor lecture classroom along the East corridor.",
+          "points": "554.8,171.6 594.4,211.2 557.6,247.9 518,208.4",
+          "poly": [
+            {
+              "x": 554.8,
+              "y": 171.6
+            },
+            {
+              "x": 594.4,
+              "y": 211.2
+            },
+            {
+              "x": 557.6,
+              "y": 247.9
+            },
+            {
+              "x": 518,
+              "y": 208.4
+            }
+          ],
+          "centerPt": {
+            "x": 556.2,
+            "y": 209.8
+          },
+          "labelPt": {
+            "x": 556.2,
+            "y": 209.8
+          },
+          "beaconPt": {
+            "x": 546.1,
+            "y": 219.9
+          },
+          "doorPt": {
+            "x": 537.8,
+            "y": 228.1
+          },
+          "corridorNodeId": "f2_e_207",
+          "keywords": [
+            "room 207",
+            "207",
+            "rm 207"
+          ]
+        },
+        {
+          "id": "room_206",
+          "name": "Room 206",
+          "code": "ROOM 206",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom along the East corridor.",
+          "points": "595.8,212.6 633.9,250.8 597.2,287.5 559,249.4",
+          "poly": [
+            {
+              "x": 595.8,
+              "y": 212.6
+            },
+            {
+              "x": 633.9,
+              "y": 250.8
+            },
+            {
+              "x": 597.2,
+              "y": 287.5
+            },
+            {
+              "x": 559,
+              "y": 249.4
+            }
+          ],
+          "centerPt": {
+            "x": 596.5,
+            "y": 250.1
+          },
+          "labelPt": {
+            "x": 596.5,
+            "y": 250.1
+          },
+          "beaconPt": {
+            "x": 586.4,
+            "y": 260.2
+          },
+          "doorPt": {
+            "x": 578.1,
+            "y": 268.5
+          },
+          "corridorNodeId": "f2_e_206",
+          "keywords": [
+            "room 206",
+            "206",
+            "rm 206"
+          ]
+        },
+        {
+          "id": "room_204",
+          "name": "Room 204",
+          "code": "ROOM 204",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom along the East corridor.",
+          "points": "635.4,252.2 666.5,283.3 629.7,320.1 598.6,289",
+          "poly": [
+            {
+              "x": 635.4,
+              "y": 252.2
+            },
+            {
+              "x": 666.5,
+              "y": 283.3
+            },
+            {
+              "x": 629.7,
+              "y": 320.1
+            },
+            {
+              "x": 598.6,
+              "y": 289
+            }
+          ],
+          "centerPt": {
+            "x": 632.6,
+            "y": 286.2
+          },
+          "labelPt": {
+            "x": 632.6,
+            "y": 286.2
+          },
+          "beaconPt": {
+            "x": 622.4,
+            "y": 296.3
+          },
+          "doorPt": {
+            "x": 614.1,
+            "y": 304.5
+          },
+          "corridorNodeId": "f2_e_204",
+          "keywords": [
+            "room 204",
+            "204",
+            "rm 204"
+          ]
+        },
+        {
+          "id": "room_202",
+          "name": "Room 202",
+          "code": "ROOM 202",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom beside the East Wing Stairs.",
+          "points": "667.9,284.7 696.2,313 659.4,349.8 631.1,321.5",
+          "poly": [
+            {
+              "x": 667.9,
+              "y": 284.7
+            },
+            {
+              "x": 696.2,
+              "y": 313
+            },
+            {
+              "x": 659.4,
+              "y": 349.8
+            },
+            {
+              "x": 631.1,
+              "y": 321.5
+            }
+          ],
+          "centerPt": {
+            "x": 663.7,
+            "y": 317.3
+          },
+          "labelPt": {
+            "x": 663.7,
+            "y": 317.3
+          },
+          "beaconPt": {
+            "x": 653.6,
+            "y": 327.4
+          },
+          "doorPt": {
+            "x": 645.3,
+            "y": 335.6
+          },
+          "corridorNodeId": "f2_e_202",
+          "keywords": [
+            "room 202",
+            "202",
+            "rm 202"
+          ]
+        },
+        {
+          "id": "room_205",
+          "name": "Room 205",
+          "code": "ROOM 205",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom facing Room 206 across the East corridor.",
+          "points": "535,279.1 570.3,314.4 532.1,352.6 496.8,317.2",
+          "poly": [
+            {
+              "x": 535,
+              "y": 279.1
+            },
+            {
+              "x": 570.3,
+              "y": 314.4
+            },
+            {
+              "x": 532.1,
+              "y": 352.6
+            },
+            {
+              "x": 496.8,
+              "y": 317.2
+            }
+          ],
+          "centerPt": {
+            "x": 533.6,
+            "y": 315.8
+          },
+          "labelPt": {
+            "x": 533.6,
+            "y": 315.8
+          },
+          "beaconPt": {
+            "x": 544.1,
+            "y": 305.3
+          },
+          "doorPt": {
+            "x": 552.6,
+            "y": 296.7
+          },
+          "corridorNodeId": "f2_e_206",
+          "keywords": [
+            "room 205",
+            "205",
+            "rm 205"
+          ]
+        },
+        {
+          "id": "room_203",
+          "name": "Room 203",
+          "code": "ROOM 203",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Second floor classroom facing Room 204.",
+          "points": "571.7,315.8 604.2,348.4 566.1,386.5 533.5,354",
+          "poly": [
+            {
+              "x": 571.7,
+              "y": 315.8
+            },
+            {
+              "x": 604.2,
+              "y": 348.4
+            },
+            {
+              "x": 566.1,
+              "y": 386.5
+            },
+            {
+              "x": 533.5,
+              "y": 354
+            }
+          ],
+          "centerPt": {
+            "x": 568.9,
+            "y": 351.2
+          },
+          "labelPt": {
+            "x": 568.9,
+            "y": 351.2
+          },
+          "beaconPt": {
+            "x": 579.4,
+            "y": 340.7
+          },
+          "doorPt": {
+            "x": 588,
+            "y": 332.1
+          },
+          "corridorNodeId": "f2_e_204",
+          "keywords": [
+            "room 203",
+            "203",
+            "rm 203"
+          ]
+        },
+        {
+          "id": "academic_head",
+          "name": "Room 201",
+          "code": "ROOM 201",
+          "floor": 2,
+          "floorName": "Second Floor (2F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard-teacher",
+          "desc": "Lecture classroom at the SE end of the 2F East corridor.",
+          "points": "605.7,349.8 641,385.1 602.8,423.3 567.5,388",
+          "poly": [
+            {
+              "x": 605.7,
+              "y": 349.8
+            },
+            {
+              "x": 641,
+              "y": 385.1
+            },
+            {
+              "x": 602.8,
+              "y": 423.3
+            },
+            {
+              "x": 567.5,
+              "y": 388
+            }
+          ],
+          "centerPt": {
+            "x": 604.3,
+            "y": 386.6
+          },
+          "labelPt": {
+            "x": 604.3,
+            "y": 386.6
+          },
+          "beaconPt": {
+            "x": 613.6,
+            "y": 374.9
+          },
+          "doorPt": {
+            "x": 621.2,
+            "y": 365.3
+          },
+          "corridorNodeId": "f2_e_202",
+          "keywords": [
+            "room 201",
+            "201",
+            "rm 201"
+          ]
+        }
+      ],
+      "exits": []
+    },
+    "3": {
+      "floor": 3,
+      "label": "3F",
+      "name": "Third Floor (3F)",
+      "subtitle": "Audio Visual Rooms, Laboratory & MB 301–308",
+      "shellPoints": "460,74 197,337 301.6,441.7 428.9,314.4 491.1,314.4 618.4,441.7 723,337",
+      "shellPoly": [
+        {
+          "x": 460,
+          "y": 74
+        },
+        {
+          "x": 197,
+          "y": 337
+        },
+        {
+          "x": 301.6,
+          "y": 441.7
+        },
+        {
+          "x": 428.9,
+          "y": 314.4
+        },
+        {
+          "x": 491.1,
+          "y": 314.4
+        },
+        {
+          "x": 618.4,
+          "y": 441.7
+        },
+        {
+          "x": 723,
+          "y": 337
+        }
+      ],
+      "corridors": [
+        {
+          "points": "469.9,163.1 659.4,352.6 636.8,375.2 447.3,185.7"
+        },
+        {
+          "points": "368.1,171.6 345.4,194.2 423.2,272 445.9,249.4"
+        },
+        {
+          "points": "379.4,225.3 267.7,337 294.5,363.9 406.3,252.2"
+        },
+        {
+          "points": "451,278 467,278 486,311 432,311"
+        }
+      ],
+      "shafts": [
+        {
+          "id": "stairs_north_3f",
+          "kind": "stairs",
+          "shaft": "stairs_north",
+          "name": "North Apex Stairs",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 455.8,
+              "y": 81.1
+            },
+            {
+              "x": 430.3,
+              "y": 106.5
+            },
+            {
+              "x": 448.7,
+              "y": 124.9
+            },
+            {
+              "x": 474.1,
+              "y": 99.5
+            }
+          ],
+          "points": "455.8,81.1 430.3,106.5 448.7,124.9 474.1,99.5",
+          "nodeId": "f3_stairs_north",
+          "centerPt": {
+            "x": 452.2,
+            "y": 103
+          }
+        },
+        {
+          "id": "elevator_3f",
+          "kind": "elevator",
+          "shaft": "elevator",
+          "name": "Elevator",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 491.1,
+              "y": 107.9
+            },
+            {
+              "x": 510.9,
+              "y": 127.7
+            },
+            {
+              "x": 491.1,
+              "y": 147.5
+            },
+            {
+              "x": 471.3,
+              "y": 127.7
+            }
+          ],
+          "points": "491.1,107.9 510.9,127.7 491.1,147.5 471.3,127.7",
+          "nodeId": "f3_elevator",
+          "centerPt": {
+            "x": 491.1,
+            "y": 127.7
+          }
+        },
+        {
+          "id": "stairs_east_3f",
+          "kind": "stairs",
+          "shaft": "stairs_east",
+          "name": "East Wing Stairs",
+          "wing": "East Wing",
+          "poly": [
+            {
+              "x": 697.6,
+              "y": 314.4
+            },
+            {
+              "x": 720.2,
+              "y": 337
+            },
+            {
+              "x": 687.7,
+              "y": 369.6
+            },
+            {
+              "x": 665.1,
+              "y": 346.9
+            }
+          ],
+          "points": "697.6,314.4 720.2,337 687.7,369.6 665.1,346.9",
+          "nodeId": "f3_stairs_east",
+          "centerPt": {
+            "x": 692.7,
+            "y": 342
+          }
+        },
+        {
+          "id": "stairs_west_3f",
+          "kind": "stairs",
+          "shaft": "stairs_west",
+          "name": "West Wing Stairs",
+          "wing": "West Wing",
+          "poly": [
+            {
+              "x": 232.3,
+              "y": 304.5
+            },
+            {
+              "x": 199.8,
+              "y": 337
+            },
+            {
+              "x": 233.7,
+              "y": 371
+            },
+            {
+              "x": 266.3,
+              "y": 338.5
+            }
+          ],
+          "points": "232.3,304.5 199.8,337 233.7,371 266.3,338.5",
+          "nodeId": "f3_stairs_west",
+          "centerPt": {
+            "x": 233,
+            "y": 337.8
+          }
+        }
+      ],
+      "rooms": [
+        {
+          "id": "lobby_3f",
+          "name": "3rd Floor Lobby",
+          "code": "3F LOBBY",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "Center",
+          "category": "common",
+          "isOpenSpace": true,
+          "icon": "fa-compass",
+          "desc": "Third Floor central lobby connecting Laboratory Room, AVR 1 & 2, Restrooms, and MB 301–308.",
+          "points": "451,278 467,278 486,311 432,311",
+          "poly": [
+            {
+              "x": 451,
+              "y": 278
+            },
+            {
+              "x": 467,
+              "y": 278
+            },
+            {
+              "x": 486,
+              "y": 311
+            },
+            {
+              "x": 432,
+              "y": 311
+            }
+          ],
+          "centerPt": {
+            "x": 459,
+            "y": 296
+          },
+          "labelPt": {
+            "x": 459,
+            "y": 296
+          },
+          "beaconPt": {
+            "x": 459,
+            "y": 306
+          },
+          "doorPt": {
+            "x": 454,
+            "y": 278
+          },
+          "corridorNodeId": "f3_lobby",
+          "keywords": [
+            "3f lobby",
+            "3rd floor lobby",
+            "third floor lobby",
+            "lobby 3f"
+          ]
+        },
+        {
+          "id": "toilet_3f",
+          "name": "3F Restroom (North)",
+          "code": "TOILET",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "Center / East",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Third floor comfort room beside the 3F Lobby.",
+          "points": "489.7,233.8 510.9,255 472.7,293.2 451.5,272",
+          "poly": [
+            {
+              "x": 489.7,
+              "y": 233.8
+            },
+            {
+              "x": 510.9,
+              "y": 255
+            },
+            {
+              "x": 472.7,
+              "y": 293.2
+            },
+            {
+              "x": 451.5,
+              "y": 272
+            }
+          ],
+          "centerPt": {
+            "x": 481.2,
+            "y": 263.5
+          },
+          "labelPt": {
+            "x": 481.2,
+            "y": 263.5
+          },
+          "beaconPt": {
+            "x": 475,
+            "y": 258.1
+          },
+          "doorPt": {
+            "x": 469.9,
+            "y": 253.6
+          },
+          "corridorNodeId": "f3_toilet_access",
+          "keywords": [
+            "3f toilet",
+            "3f restroom",
+            "3f cr",
+            "third floor cr"
+          ]
+        },
+        {
+          "id": "toilet_3f_2",
+          "name": "3F Restroom (South)",
+          "code": "TOILET",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "Center / East",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Third floor lower comfort room beside 3F Lobby.",
+          "points": "512.3,256.4 533.5,277.6 495.4,315.8 474.1,294.6",
+          "poly": [
+            {
+              "x": 512.3,
+              "y": 256.4
+            },
+            {
+              "x": 533.5,
+              "y": 277.6
+            },
+            {
+              "x": 495.4,
+              "y": 315.8
+            },
+            {
+              "x": 474.1,
+              "y": 294.6
+            }
+          ],
+          "centerPt": {
+            "x": 503.8,
+            "y": 286.1
+          },
+          "labelPt": {
+            "x": 503.8,
+            "y": 286.1
+          },
+          "beaconPt": {
+            "x": 492.9,
+            "y": 296.2
+          },
+          "doorPt": {
+            "x": 484,
+            "y": 304.5
+          },
+          "corridorNodeId": "f3_lobby_south",
+          "keywords": [
+            "3f second toilet",
+            "3f female toilet"
+          ]
+        },
+        {
+          "id": "lab_room_3f",
+          "name": "Laboratory Room",
+          "code": "LABORATORY ROOM",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "West Wing (Left)",
+          "category": "lab",
+          "isOpenSpace": false,
+          "icon": "fa-flask",
+          "desc": "Third floor Science & Technical Laboratory Room near North Apex.",
+          "points": "410.5,126.3 368.1,168.8 428.9,229.6 471.3,187.1",
+          "poly": [
+            {
+              "x": 410.5,
+              "y": 126.3
+            },
+            {
+              "x": 368.1,
+              "y": 168.8
+            },
+            {
+              "x": 428.9,
+              "y": 229.6
+            },
+            {
+              "x": 471.3,
+              "y": 187.1
+            }
+          ],
+          "centerPt": {
+            "x": 419.7,
+            "y": 178
+          },
+          "labelPt": {
+            "x": 419.7,
+            "y": 178
+          },
+          "beaconPt": {
+            "x": 413.1,
+            "y": 194.7
+          },
+          "doorPt": {
+            "x": 407.7,
+            "y": 208.4
+          },
+          "corridorNodeId": "f3_w_cross_m",
+          "keywords": [
+            "laboratory room",
+            "science lab",
+            "lab room",
+            "3f lab",
+            "chemistry lab"
+          ]
+        },
+        {
+          "id": "avr1",
+          "name": "Audio Visual Room 1 (AVR 1)",
+          "code": "A.V.R. 1",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "West Wing (Left)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-film",
+          "desc": "Third floor Audio Visual Room 1 along the outer West corridor.",
+          "points": "342.6,194.2 236.6,300.3 269.1,332.8 375.1,226.7",
+          "poly": [
+            {
+              "x": 342.6,
+              "y": 194.2
+            },
+            {
+              "x": 236.6,
+              "y": 300.3
+            },
+            {
+              "x": 269.1,
+              "y": 332.8
+            },
+            {
+              "x": 375.1,
+              "y": 226.7
+            }
+          ],
+          "centerPt": {
+            "x": 305.9,
+            "y": 263.5
+          },
+          "labelPt": {
+            "x": 305.9,
+            "y": 263.5
+          },
+          "beaconPt": {
+            "x": 315.2,
+            "y": 272.1
+          },
+          "doorPt": {
+            "x": 322.8,
+            "y": 279.1
+          },
+          "corridorNodeId": "f3_w_avr1_mid",
+          "keywords": [
+            "avr 1",
+            "avr1",
+            "audio visual room 1",
+            "audio visual 1",
+            "avr"
+          ]
+        },
+        {
+          "id": "avr2",
+          "name": "Audio Visual Room 2 (AVR 2)",
+          "code": "A.V.R. 2",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "West Wing (Left)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-film",
+          "desc": "Third floor Audio Visual Room 2 along the inner West corridor.",
+          "points": "404.8,256.4 303,358.3 342.6,397.9 444.4,296",
+          "poly": [
+            {
+              "x": 404.8,
+              "y": 256.4
+            },
+            {
+              "x": 303,
+              "y": 358.3
+            },
+            {
+              "x": 342.6,
+              "y": 397.9
+            },
+            {
+              "x": 444.4,
+              "y": 296
+            }
+          ],
+          "centerPt": {
+            "x": 373.7,
+            "y": 327.2
+          },
+          "labelPt": {
+            "x": 373.7,
+            "y": 327.2
+          },
+          "beaconPt": {
+            "x": 362,
+            "y": 317.1
+          },
+          "doorPt": {
+            "x": 352.5,
+            "y": 308.8
+          },
+          "corridorNodeId": "f3_w_avr2_mid",
+          "keywords": [
+            "avr 2",
+            "avr2",
+            "audio visual room 2",
+            "audio visual 2"
+          ]
+        },
+        {
+          "id": "mb_308",
+          "name": "MB 308",
+          "code": "MB 308",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 308 near North Stairs and Elevator.",
+          "points": "513.7,130.6 553.3,170.2 516.6,206.9 477,167.3",
+          "poly": [
+            {
+              "x": 513.7,
+              "y": 130.6
+            },
+            {
+              "x": 553.3,
+              "y": 170.2
+            },
+            {
+              "x": 516.6,
+              "y": 206.9
+            },
+            {
+              "x": 477,
+              "y": 167.3
+            }
+          ],
+          "centerPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "labelPt": {
+            "x": 515.2,
+            "y": 168.8
+          },
+          "beaconPt": {
+            "x": 505.1,
+            "y": 178.9
+          },
+          "doorPt": {
+            "x": 496.8,
+            "y": 187.1
+          },
+          "corridorNodeId": "f3_e_308",
+          "keywords": [
+            "mb 308",
+            "room 308",
+            "308",
+            "rm 308"
+          ]
+        },
+        {
+          "id": "mb_307",
+          "name": "MB 307",
+          "code": "MB 307",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 307 along East corridor.",
+          "points": "554.8,171.6 594.4,211.2 557.6,247.9 518,208.4",
+          "poly": [
+            {
+              "x": 554.8,
+              "y": 171.6
+            },
+            {
+              "x": 594.4,
+              "y": 211.2
+            },
+            {
+              "x": 557.6,
+              "y": 247.9
+            },
+            {
+              "x": 518,
+              "y": 208.4
+            }
+          ],
+          "centerPt": {
+            "x": 556.2,
+            "y": 209.8
+          },
+          "labelPt": {
+            "x": 556.2,
+            "y": 209.8
+          },
+          "beaconPt": {
+            "x": 546.1,
+            "y": 219.9
+          },
+          "doorPt": {
+            "x": 537.8,
+            "y": 228.1
+          },
+          "corridorNodeId": "f3_e_307",
+          "keywords": [
+            "mb 307",
+            "room 307",
+            "307",
+            "rm 307"
+          ]
+        },
+        {
+          "id": "mb_306",
+          "name": "MB 306",
+          "code": "MB 306",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 306 along East corridor.",
+          "points": "595.8,212.6 633.9,250.8 597.2,287.5 559,249.4",
+          "poly": [
+            {
+              "x": 595.8,
+              "y": 212.6
+            },
+            {
+              "x": 633.9,
+              "y": 250.8
+            },
+            {
+              "x": 597.2,
+              "y": 287.5
+            },
+            {
+              "x": 559,
+              "y": 249.4
+            }
+          ],
+          "centerPt": {
+            "x": 596.5,
+            "y": 250.1
+          },
+          "labelPt": {
+            "x": 596.5,
+            "y": 250.1
+          },
+          "beaconPt": {
+            "x": 586.4,
+            "y": 260.2
+          },
+          "doorPt": {
+            "x": 578.1,
+            "y": 268.5
+          },
+          "corridorNodeId": "f3_e_306",
+          "keywords": [
+            "mb 306",
+            "room 306",
+            "306",
+            "rm 306"
+          ]
+        },
+        {
+          "id": "mb_304",
+          "name": "MB 304",
+          "code": "MB 304",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 304 along East corridor.",
+          "points": "635.4,252.2 666.5,283.3 629.7,320.1 598.6,289",
+          "poly": [
+            {
+              "x": 635.4,
+              "y": 252.2
+            },
+            {
+              "x": 666.5,
+              "y": 283.3
+            },
+            {
+              "x": 629.7,
+              "y": 320.1
+            },
+            {
+              "x": 598.6,
+              "y": 289
+            }
+          ],
+          "centerPt": {
+            "x": 632.6,
+            "y": 286.2
+          },
+          "labelPt": {
+            "x": 632.6,
+            "y": 286.2
+          },
+          "beaconPt": {
+            "x": 622.4,
+            "y": 296.3
+          },
+          "doorPt": {
+            "x": 614.1,
+            "y": 304.5
+          },
+          "corridorNodeId": "f3_e_304",
+          "keywords": [
+            "mb 304",
+            "room 304",
+            "304",
+            "rm 304"
+          ]
+        },
+        {
+          "id": "mb_302",
+          "name": "MB 302",
+          "code": "MB 302",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 302 beside the East Wing Stairs.",
+          "points": "667.9,284.7 696.2,313 659.4,349.8 631.1,321.5",
+          "poly": [
+            {
+              "x": 667.9,
+              "y": 284.7
+            },
+            {
+              "x": 696.2,
+              "y": 313
+            },
+            {
+              "x": 659.4,
+              "y": 349.8
+            },
+            {
+              "x": 631.1,
+              "y": 321.5
+            }
+          ],
+          "centerPt": {
+            "x": 663.7,
+            "y": 317.3
+          },
+          "labelPt": {
+            "x": 663.7,
+            "y": 317.3
+          },
+          "beaconPt": {
+            "x": 653.6,
+            "y": 327.4
+          },
+          "doorPt": {
+            "x": 645.3,
+            "y": 335.6
+          },
+          "corridorNodeId": "f3_e_302",
+          "keywords": [
+            "mb 302",
+            "room 302",
+            "302",
+            "rm 302"
+          ]
+        },
+        {
+          "id": "mb_305",
+          "name": "MB 305",
+          "code": "MB 305",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 305 across from MB 306.",
+          "points": "535,279.1 570.3,314.4 532.1,352.6 496.8,317.2",
+          "poly": [
+            {
+              "x": 535,
+              "y": 279.1
+            },
+            {
+              "x": 570.3,
+              "y": 314.4
+            },
+            {
+              "x": 532.1,
+              "y": 352.6
+            },
+            {
+              "x": 496.8,
+              "y": 317.2
+            }
+          ],
+          "centerPt": {
+            "x": 533.6,
+            "y": 315.8
+          },
+          "labelPt": {
+            "x": 533.6,
+            "y": 315.8
+          },
+          "beaconPt": {
+            "x": 544.1,
+            "y": 305.3
+          },
+          "doorPt": {
+            "x": 552.6,
+            "y": 296.7
+          },
+          "corridorNodeId": "f3_e_306",
+          "keywords": [
+            "mb 305",
+            "room 305",
+            "305",
+            "rm 305"
+          ]
+        },
+        {
+          "id": "mb_303",
+          "name": "MB 303",
+          "code": "MB 303",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 303 across from MB 304.",
+          "points": "571.7,315.8 604.2,348.4 566.1,386.5 533.5,354",
+          "poly": [
+            {
+              "x": 571.7,
+              "y": 315.8
+            },
+            {
+              "x": 604.2,
+              "y": 348.4
+            },
+            {
+              "x": 566.1,
+              "y": 386.5
+            },
+            {
+              "x": 533.5,
+              "y": 354
+            }
+          ],
+          "centerPt": {
+            "x": 568.9,
+            "y": 351.2
+          },
+          "labelPt": {
+            "x": 568.9,
+            "y": 351.2
+          },
+          "beaconPt": {
+            "x": 579.4,
+            "y": 340.7
+          },
+          "doorPt": {
+            "x": 588,
+            "y": 332.1
+          },
+          "corridorNodeId": "f3_e_304",
+          "keywords": [
+            "mb 303",
+            "room 303",
+            "303",
+            "rm 303"
+          ]
+        },
+        {
+          "id": "mb_301",
+          "name": "MB 301",
+          "code": "MB 301",
+          "floor": 3,
+          "floorName": "Third Floor (3F)",
+          "wing": "East Wing (Right)",
+          "category": "academic",
+          "isOpenSpace": false,
+          "icon": "fa-chalkboard",
+          "desc": "Third floor lecture room MB 301 at the SE end of the 3F East corridor.",
+          "points": "605.7,349.8 641,385.1 602.8,423.3 567.5,388",
+          "poly": [
+            {
+              "x": 605.7,
+              "y": 349.8
+            },
+            {
+              "x": 641,
+              "y": 385.1
+            },
+            {
+              "x": 602.8,
+              "y": 423.3
+            },
+            {
+              "x": 567.5,
+              "y": 388
+            }
+          ],
+          "centerPt": {
+            "x": 604.3,
+            "y": 386.6
+          },
+          "labelPt": {
+            "x": 604.3,
+            "y": 386.6
+          },
+          "beaconPt": {
+            "x": 613.6,
+            "y": 374.9
+          },
+          "doorPt": {
+            "x": 621.2,
+            "y": 365.3
+          },
+          "corridorNodeId": "f3_e_302",
+          "keywords": [
+            "mb 301",
+            "room 301",
+            "301",
+            "rm 301"
+          ]
+        }
+      ],
+      "exits": []
+    },
+    "4": {
+      "floor": 4,
+      "label": "4F",
+      "name": "Fourth Floor (4F)",
+      "subtitle": "Gymnasium, Multi-Purpose Hall & Foyer",
+      "shellPoints": "460,74 197,337 301.6,441.7 460,283.3 618.4,441.7 723,337",
+      "shellPoly": [
+        {
+          "x": 460,
+          "y": 74
+        },
+        {
+          "x": 197,
+          "y": 337
+        },
+        {
+          "x": 301.6,
+          "y": 441.7
+        },
+        {
+          "x": 460,
+          "y": 283.3
+        },
+        {
+          "x": 618.4,
+          "y": 441.7
+        },
+        {
+          "x": 723,
+          "y": 337
+        }
+      ],
+      "corridors": [
+        {
+          "points": "460,119.3 503.8,163.1 445.9,221.1 402,177.2"
+        }
+      ],
+      "shafts": [
+        {
+          "id": "stairs_north_4f",
+          "kind": "stairs",
+          "shaft": "stairs_north",
+          "name": "North Apex Stairs",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 455.8,
+              "y": 81.1
+            },
+            {
+              "x": 430.3,
+              "y": 106.5
+            },
+            {
+              "x": 448.7,
+              "y": 124.9
+            },
+            {
+              "x": 474.1,
+              "y": 99.5
+            }
+          ],
+          "points": "455.8,81.1 430.3,106.5 448.7,124.9 474.1,99.5",
+          "nodeId": "f4_stairs_north",
+          "centerPt": {
+            "x": 452.2,
+            "y": 103
+          }
+        },
+        {
+          "id": "elevator_4f",
+          "kind": "elevator",
+          "shaft": "elevator",
+          "name": "Elevator",
+          "wing": "North Apex",
+          "poly": [
+            {
+              "x": 491.1,
+              "y": 107.9
+            },
+            {
+              "x": 510.9,
+              "y": 127.7
+            },
+            {
+              "x": 491.1,
+              "y": 147.5
+            },
+            {
+              "x": 471.3,
+              "y": 127.7
+            }
+          ],
+          "points": "491.1,107.9 510.9,127.7 491.1,147.5 471.3,127.7",
+          "nodeId": "f4_elevator",
+          "centerPt": {
+            "x": 491.1,
+            "y": 127.7
+          }
+        },
+        {
+          "id": "stairs_east_4f",
+          "kind": "stairs",
+          "shaft": "stairs_east",
+          "name": "East Wing Stairs",
+          "wing": "East Wing",
+          "poly": [
+            {
+              "x": 697.6,
+              "y": 314.4
+            },
+            {
+              "x": 720.2,
+              "y": 337
+            },
+            {
+              "x": 687.7,
+              "y": 369.6
+            },
+            {
+              "x": 665.1,
+              "y": 346.9
+            }
+          ],
+          "points": "697.6,314.4 720.2,337 687.7,369.6 665.1,346.9",
+          "nodeId": "f4_stairs_east",
+          "centerPt": {
+            "x": 692.7,
+            "y": 342
+          }
+        }
+      ],
+      "rooms": [
+        {
+          "id": "lobby_4f",
+          "name": "4F Foyer / Lobby",
+          "code": "4F LOBBY",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "North Apex",
+          "category": "common",
+          "isOpenSpace": true,
+          "icon": "fa-compass",
+          "desc": "Open 4F Foyer linking North Stairs and Elevator straight to Gymnasium and Multi-Purpose Hall.",
+          "points": "460,122.1 501,163.1 445.9,218.2 404.8,177.2",
+          "poly": [
+            {
+              "x": 460,
+              "y": 122.1
+            },
+            {
+              "x": 501,
+              "y": 163.1
+            },
+            {
+              "x": 445.9,
+              "y": 218.2
+            },
+            {
+              "x": 404.8,
+              "y": 177.2
+            }
+          ],
+          "centerPt": {
+            "x": 452.9,
+            "y": 170.1
+          },
+          "labelPt": {
+            "x": 452.9,
+            "y": 170.1
+          },
+          "beaconPt": {
+            "x": 452.9,
+            "y": 184.1
+          },
+          "doorPt": {
+            "x": 460,
+            "y": 167.3
+          },
+          "corridorNodeId": "f4_apex",
+          "keywords": [
+            "4f lobby",
+            "4f foyer",
+            "fourth floor lobby",
+            "gym lobby"
+          ]
+        },
+        {
+          "id": "toilet_4f_west",
+          "name": "4F West Toilet (Near Lobby)",
+          "code": "TOILET",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "West Wing (Near Apex)",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Fourth floor restroom along the NW outer wall facing the 4F Foyer.",
+          "points": "407.7,129.2 378,158.9 402,182.9 431.7,153.2",
+          "poly": [
+            {
+              "x": 407.7,
+              "y": 129.2
+            },
+            {
+              "x": 378,
+              "y": 158.9
+            },
+            {
+              "x": 402,
+              "y": 182.9
+            },
+            {
+              "x": 431.7,
+              "y": 153.2
+            }
+          ],
+          "centerPt": {
+            "x": 404.9,
+            "y": 156.1
+          },
+          "labelPt": {
+            "x": 404.9,
+            "y": 156.1
+          },
+          "beaconPt": {
+            "x": 411.9,
+            "y": 162.3
+          },
+          "doorPt": {
+            "x": 417.6,
+            "y": 167.3
+          },
+          "corridorNodeId": "f4_w_foyer",
+          "keywords": [
+            "4f west toilet",
+            "4f toilet",
+            "4f restroom",
+            "4f cr",
+            "fourth floor cr"
+          ]
+        },
+        {
+          "id": "mph",
+          "name": "Multi-Purpose Hall",
+          "code": "MULTI-PURPOSE HALL",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "West Wing (Left)",
+          "category": "hall",
+          "isOpenSpace": false,
+          "icon": "fa-people-roof",
+          "desc": "Large 4th Floor Multi-Purpose Hall for student assemblies, seminars, and exams.",
+          "points": "375.1,161.7 230.9,305.9 332.7,407.8 477,263.5",
+          "poly": [
+            {
+              "x": 375.1,
+              "y": 161.7
+            },
+            {
+              "x": 230.9,
+              "y": 305.9
+            },
+            {
+              "x": 332.7,
+              "y": 407.8
+            },
+            {
+              "x": 477,
+              "y": 263.5
+            }
+          ],
+          "centerPt": {
+            "x": 355.3,
+            "y": 283.3
+          },
+          "labelPt": {
+            "x": 345.4,
+            "y": 273.4
+          },
+          "beaconPt": {
+            "x": 368.1,
+            "y": 296
+          },
+          "doorPt": {
+            "x": 419,
+            "y": 205.5
+          },
+          "corridorNodeId": "f4_w_mph_door",
+          "keywords": [
+            "mph",
+            "multi purpose hall",
+            "multi-purpose hall",
+            "multipurpose",
+            "function hall"
+          ]
+        },
+        {
+          "id": "toilet_4f_sw",
+          "name": "4F SW Toilet",
+          "code": "TOILET",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "West Wing (SW End)",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Fourth floor restroom at the SW corner past the Multi-Purpose Hall.",
+          "points": "229.5,307.3 199.8,337 232.3,369.6 262,339.9",
+          "poly": [
+            {
+              "x": 229.5,
+              "y": 307.3
+            },
+            {
+              "x": 199.8,
+              "y": 337
+            },
+            {
+              "x": 232.3,
+              "y": 369.6
+            },
+            {
+              "x": 262,
+              "y": 339.9
+            }
+          ],
+          "centerPt": {
+            "x": 230.9,
+            "y": 338.5
+          },
+          "labelPt": {
+            "x": 230.9,
+            "y": 338.5
+          },
+          "beaconPt": {
+            "x": 239.5,
+            "y": 330.7
+          },
+          "doorPt": {
+            "x": 246.5,
+            "y": 324.3
+          },
+          "corridorNodeId": "f4_w_sw_landing",
+          "keywords": [
+            "4f sw toilet",
+            "multi purpose toilet",
+            "mph toilet",
+            "4f back toilet"
+          ]
+        },
+        {
+          "id": "gymnasium",
+          "name": "Campus Gymnasium",
+          "code": "GYMNASIUM",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "East Wing (Right)",
+          "category": "hall",
+          "isOpenSpace": false,
+          "icon": "fa-basketball",
+          "desc": "Main 4th Floor Gymnasium for PE classes, assemblies, sports, and major events.",
+          "points": "526.5,143.3 693.3,310.2 591.5,412 424.6,245.1",
+          "poly": [
+            {
+              "x": 526.5,
+              "y": 143.3
+            },
+            {
+              "x": 693.3,
+              "y": 310.2
+            },
+            {
+              "x": 591.5,
+              "y": 412
+            },
+            {
+              "x": 424.6,
+              "y": 245.1
+            }
+          ],
+          "centerPt": {
+            "x": 559,
+            "y": 277.6
+          },
+          "labelPt": {
+            "x": 570.3,
+            "y": 266.3
+          },
+          "beaconPt": {
+            "x": 543.4,
+            "y": 293.2
+          },
+          "doorPt": {
+            "x": 482.6,
+            "y": 187.1
+          },
+          "corridorNodeId": "f4_e_gym_door",
+          "keywords": [
+            "gymnasium",
+            "gym",
+            "court",
+            "basketball court",
+            "sports",
+            "pe",
+            "covered court"
+          ]
+        },
+        {
+          "id": "toilet_4f_east",
+          "name": "4F East Toilet (Female)",
+          "code": "TOILET FEMALE",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "East Wing (SE End)",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Fourth floor Female Toilet at the SE end of the Gymnasium beside East Stairs.",
+          "points": "662.2,346.9 686.3,371 652.3,404.9 628.3,380.9",
+          "poly": [
+            {
+              "x": 662.2,
+              "y": 346.9
+            },
+            {
+              "x": 686.3,
+              "y": 371
+            },
+            {
+              "x": 652.3,
+              "y": 404.9
+            },
+            {
+              "x": 628.3,
+              "y": 380.9
+            }
+          ],
+          "centerPt": {
+            "x": 657.3,
+            "y": 375.9
+          },
+          "labelPt": {
+            "x": 657.3,
+            "y": 375.9
+          },
+          "beaconPt": {
+            "x": 650.7,
+            "y": 369.3
+          },
+          "doorPt": {
+            "x": 645.3,
+            "y": 363.9
+          },
+          "corridorNodeId": "f4_e_se_landing",
+          "keywords": [
+            "4f female toilet",
+            "gym female cr",
+            "4f east toilet",
+            "4f east toilets",
+            "female toilet 4f"
+          ]
+        },
+        {
+          "id": "toilet_4f_east_male",
+          "name": "4F East Toilet (Male)",
+          "code": "TOILET MALE",
+          "floor": 4,
+          "floorName": "Fourth Floor (4F)",
+          "wing": "East Wing (SE End)",
+          "category": "restroom",
+          "isOpenSpace": false,
+          "icon": "fa-restroom",
+          "desc": "Fourth floor Male Toilet at the SE corner of the Gymnasium.",
+          "points": "626.9,382.3 650.9,406.3 618.4,438.9 594.4,414.8",
+          "poly": [
+            {
+              "x": 626.9,
+              "y": 382.3
+            },
+            {
+              "x": 650.9,
+              "y": 406.3
+            },
+            {
+              "x": 618.4,
+              "y": 438.9
+            },
+            {
+              "x": 594.4,
+              "y": 414.8
+            }
+          ],
+          "centerPt": {
+            "x": 622.7,
+            "y": 410.6
+          },
+          "labelPt": {
+            "x": 622.7,
+            "y": 410.6
+          },
+          "beaconPt": {
+            "x": 616.4,
+            "y": 403.6
+          },
+          "doorPt": {
+            "x": 611.3,
+            "y": 397.9
+          },
+          "corridorNodeId": "f4_e_se_male_landing",
+          "keywords": [
+            "4f male toilet",
+            "gym male cr",
+            "male toilet 4f"
+          ]
+        }
+      ],
+      "exits": []
+    }
+  },
+  "graph": {
+    "nodes": {
+      "start_1f": {
+        "id": "start_1f",
+        "floor": 1,
+        "x": 460,
+        "y": 328,
+        "kind": "start",
+        "label": "1F Main Entrance"
+      },
+      "f1_lobby": {
+        "id": "f1_lobby",
+        "floor": 1,
+        "x": 460,
+        "y": 290,
+        "kind": "walk",
+        "label": "1F Main Lobby"
+      },
+      "f1_lobby_cr_w": {
+        "id": "f1_lobby_cr_w",
+        "floor": 1,
+        "x": 443,
+        "y": 272,
+        "kind": "walk",
+        "label": "Male C.R. Entry"
+      },
+      "f1_lobby_cr_e": {
+        "id": "f1_lobby_cr_e",
+        "floor": 1,
+        "x": 477,
+        "y": 272,
+        "kind": "walk",
+        "label": "Female C.R. Entry"
+      },
+      "f1_w_lobby_entry": {
+        "id": "f1_w_lobby_entry",
+        "floor": 1,
+        "x": 421.8,
+        "y": 279.1,
+        "kind": "walk",
+        "label": "Lobby -> Library & West Corridor"
+      },
+      "f1_w_lobby_turn": {
+        "id": "f1_w_lobby_turn",
+        "floor": 1,
+        "x": 411.9,
+        "y": 257.8,
+        "kind": "walk",
+        "label": "West Wing Corner"
+      },
+      "f1_e_lobby_entry": {
+        "id": "f1_e_lobby_entry",
+        "floor": 1,
+        "x": 479.8,
+        "y": 274.8,
+        "kind": "walk",
+        "label": "Lobby -> East Hallway"
+      },
+      "f1_e_lobby_turn": {
+        "id": "f1_e_lobby_turn",
+        "floor": 1,
+        "x": 501,
+        "y": 253.6,
+        "kind": "walk",
+        "label": "East Wing Corner"
+      },
+      "f1_stairs_north": {
+        "id": "f1_stairs_north",
+        "floor": 1,
+        "x": 464.2,
+        "y": 123.5,
+        "kind": "stairs",
+        "label": "North Apex Stairs"
+      },
+      "f1_elevator": {
+        "id": "f1_elevator",
+        "floor": 1,
+        "x": 472.7,
+        "y": 146.1,
+        "kind": "elevator",
+        "label": "1F Elevator"
+      },
+      "f1_apex": {
+        "id": "f1_apex",
+        "floor": 1,
+        "x": 460,
+        "y": 167.3,
+        "kind": "walk",
+        "label": "1F North Apex Junction"
+      },
+      "f1_w_north": {
+        "id": "f1_w_north",
+        "floor": 1,
+        "x": 465.7,
+        "y": 170.2,
+        "kind": "walk",
+        "label": "West Wing North Corridor"
+      },
+      "f1_w_assembly": {
+        "id": "f1_w_assembly",
+        "floor": 1,
+        "x": 437.4,
+        "y": 198.5,
+        "kind": "walk",
+        "label": "West Corridor (Assembly)"
+      },
+      "f1_w_exit_gap": {
+        "id": "f1_w_exit_gap",
+        "floor": 1,
+        "x": 406.3,
+        "y": 229.6,
+        "kind": "walk",
+        "label": "West Exit Corridor"
+      },
+      "f1_w_clinic": {
+        "id": "f1_w_clinic",
+        "floor": 1,
+        "x": 375.1,
+        "y": 260.7,
+        "kind": "walk",
+        "label": "West Corridor (Clinic)"
+      },
+      "f1_w_security": {
+        "id": "f1_w_security",
+        "floor": 1,
+        "x": 337,
+        "y": 298.9,
+        "kind": "walk",
+        "label": "West Corridor (Security)"
+      },
+      "f1_w_maint": {
+        "id": "f1_w_maint",
+        "floor": 1,
+        "x": 302.3,
+        "y": 333.5,
+        "kind": "walk",
+        "label": "West Corridor (Maintenance)"
+      },
+      "f1_stairs_west": {
+        "id": "f1_stairs_west",
+        "floor": 1,
+        "x": 284.6,
+        "y": 351.2,
+        "kind": "stairs",
+        "label": "West Wing Stairs"
+      },
+      "f1_e_faculty": {
+        "id": "f1_e_faculty",
+        "floor": 1,
+        "x": 484,
+        "y": 199.9,
+        "kind": "walk",
+        "label": "East Hallway (Faculty)"
+      },
+      "f1_e_pantry_entry": {
+        "id": "f1_e_pantry_entry",
+        "floor": 1,
+        "x": 508.8,
+        "y": 224.6,
+        "kind": "walk",
+        "label": "East Hallway (C.R. Alcove)"
+      },
+      "f1_e_pantry_alcove": {
+        "id": "f1_e_pantry_alcove",
+        "floor": 1,
+        "x": 531.4,
+        "y": 202,
+        "kind": "walk",
+        "label": "Faculty C.R. Alcove"
+      },
+      "f1_e_entry": {
+        "id": "f1_e_entry",
+        "floor": 1,
+        "x": 519.4,
+        "y": 235.2,
+        "kind": "walk",
+        "label": "1F East Hallway Entry"
+      },
+      "f1_e_pantry": {
+        "id": "f1_e_pantry",
+        "floor": 1,
+        "x": 526.5,
+        "y": 242.3,
+        "kind": "walk",
+        "label": "East Hallway (Pantry)"
+      },
+      "f1_e_reception": {
+        "id": "f1_e_reception",
+        "floor": 1,
+        "x": 539.2,
+        "y": 255,
+        "kind": "walk",
+        "label": "East Hallway (OSAS)"
+      },
+      "f1_e_oss": {
+        "id": "f1_e_oss",
+        "floor": 1,
+        "x": 559,
+        "y": 274.8,
+        "kind": "walk",
+        "label": "East Hallway (OSS)"
+      },
+      "f1_e_cashier": {
+        "id": "f1_e_cashier",
+        "floor": 1,
+        "x": 571.7,
+        "y": 287.5,
+        "kind": "walk",
+        "label": "East Hallway (Cashier)"
+      },
+      "f1_e_records_entry": {
+        "id": "f1_e_records_entry",
+        "floor": 1,
+        "x": 582.3,
+        "y": 298.2,
+        "kind": "walk",
+        "label": "East Hallway (OSS Head)"
+      },
+      "f1_e_records_alcove": {
+        "id": "f1_e_records_alcove",
+        "floor": 1,
+        "x": 605,
+        "y": 275.5,
+        "kind": "walk",
+        "label": "OSS Head Alcove"
+      },
+      "f1_e_records": {
+        "id": "f1_e_records",
+        "floor": 1,
+        "x": 597.2,
+        "y": 313,
+        "kind": "walk",
+        "label": "East Hallway (Records)"
+      },
+      "f1_e_conf": {
+        "id": "f1_e_conf",
+        "floor": 1,
+        "x": 607.8,
+        "y": 323.6,
+        "kind": "walk",
+        "label": "East Hallway (Conference)"
+      },
+      "f1_e_director": {
+        "id": "f1_e_director",
+        "floor": 1,
+        "x": 627.6,
+        "y": 343.4,
+        "kind": "walk",
+        "label": "East Hallway (Director)"
+      },
+      "f1_e_guidance": {
+        "id": "f1_e_guidance",
+        "floor": 1,
+        "x": 636.8,
+        "y": 352.6,
+        "kind": "walk",
+        "label": "East Hallway (Academic Head)"
+      },
+      "f1_stairs_east": {
+        "id": "f1_stairs_east",
+        "floor": 1,
+        "x": 643.8,
+        "y": 359.7,
+        "kind": "stairs",
+        "label": "East Wing Stairs"
+      },
+      "f1_e_exit_se": {
+        "id": "f1_e_exit_se",
+        "floor": 1,
+        "x": 656.6,
+        "y": 372.4,
+        "kind": "walk",
+        "label": "SE Exit & Waiting Area"
+      },
+      "f2_stairs_north": {
+        "id": "f2_stairs_north",
+        "floor": 2,
+        "x": 464.2,
+        "y": 123.5,
+        "kind": "stairs",
+        "label": "North Apex Stairs (2F)"
+      },
+      "f2_elevator": {
+        "id": "f2_elevator",
+        "floor": 2,
+        "x": 472.7,
+        "y": 146.1,
+        "kind": "elevator",
+        "label": "2F Elevator"
+      },
+      "f2_apex": {
+        "id": "f2_apex",
+        "floor": 2,
+        "x": 460,
+        "y": 167.3,
+        "kind": "walk",
+        "label": "2F North Apex Landing"
+      },
+      "f2_e_throat": {
+        "id": "f2_e_throat",
+        "floor": 2,
+        "x": 477,
+        "y": 192.8,
+        "kind": "walk",
+        "label": "2F Apex -> East Throat"
+      },
+      "f2_lobby_neck": {
+        "id": "f2_lobby_neck",
+        "floor": 2,
+        "x": 451.5,
+        "y": 218.2,
+        "kind": "walk",
+        "label": "2F Lobby North Entry"
+      },
+      "f2_lobby": {
+        "id": "f2_lobby",
+        "floor": 2,
+        "x": 434,
+        "y": 260,
+        "kind": "walk",
+        "label": "2F Lobby"
+      },
+      "f2_toilet_access": {
+        "id": "f2_toilet_access",
+        "floor": 2,
+        "x": 460,
+        "y": 243.7,
+        "kind": "walk",
+        "label": "2F Restroom Entry"
+      },
+      "f2_lobby_south": {
+        "id": "f2_lobby_south",
+        "floor": 2,
+        "x": 472.7,
+        "y": 310.2,
+        "kind": "walk",
+        "label": "2F Lobby South"
+      },
+      "f2_w_cross_s": {
+        "id": "f2_w_cross_s",
+        "floor": 2,
+        "x": 435.3,
+        "y": 251.5,
+        "kind": "walk",
+        "label": "2F West Cross Corridor"
+      },
+      "f2_w_corridor_start": {
+        "id": "f2_w_corridor_start",
+        "floor": 2,
+        "x": 416.2,
+        "y": 232.4,
+        "kind": "walk",
+        "label": "2F ComLab 1 Corridor Entry"
+      },
+      "f2_w_cross_m": {
+        "id": "f2_w_cross_m",
+        "floor": 2,
+        "x": 406.3,
+        "y": 222.5,
+        "kind": "walk",
+        "label": "2F Guidance Office Corridor"
+      },
+      "f2_w_cross_n": {
+        "id": "f2_w_cross_n",
+        "floor": 2,
+        "x": 375.9,
+        "y": 192.1,
+        "kind": "walk",
+        "label": "2F Room 209 Corridor"
+      },
+      "f2_w_cl2_mid": {
+        "id": "f2_w_cl2_mid",
+        "floor": 2,
+        "x": 331.3,
+        "y": 284.7,
+        "kind": "walk",
+        "label": "2F Corridor (ComLab 2)"
+      },
+      "f2_w_cl1_mid": {
+        "id": "f2_w_cl1_mid",
+        "floor": 2,
+        "x": 347.6,
+        "y": 301,
+        "kind": "walk",
+        "label": "2F Corridor (ComLab 1)"
+      },
+      "f2_stairs_west": {
+        "id": "f2_stairs_west",
+        "floor": 2,
+        "x": 284.6,
+        "y": 351.2,
+        "kind": "stairs",
+        "label": "2F West Wing Stairs"
+      },
+      "f2_e_208": {
+        "id": "f2_e_208",
+        "floor": 2,
+        "x": 484,
+        "y": 199.9,
+        "kind": "walk",
+        "label": "2F East Corridor (Rm 208)"
+      },
+      "f2_e_207": {
+        "id": "f2_e_207",
+        "floor": 2,
+        "x": 525.1,
+        "y": 240.9,
+        "kind": "walk",
+        "label": "2F East Corridor (Rm 207)"
+      },
+      "f2_e_206": {
+        "id": "f2_e_206",
+        "floor": 2,
+        "x": 566.1,
+        "y": 281.9,
+        "kind": "walk",
+        "label": "2F East Corridor (Rm 205/206)"
+      },
+      "f2_e_204": {
+        "id": "f2_e_204",
+        "floor": 2,
+        "x": 601.4,
+        "y": 317.2,
+        "kind": "walk",
+        "label": "2F East Corridor (Rm 203/204)"
+      },
+      "f2_e_202": {
+        "id": "f2_e_202",
+        "floor": 2,
+        "x": 633.9,
+        "y": 349.8,
+        "kind": "walk",
+        "label": "2F East Corridor (Rm 201/202)"
+      },
+      "f2_stairs_east": {
+        "id": "f2_stairs_east",
+        "floor": 2,
+        "x": 643.8,
+        "y": 359.7,
+        "kind": "stairs",
+        "label": "2F East Wing Stairs"
+      },
+      "f3_stairs_north": {
+        "id": "f3_stairs_north",
+        "floor": 3,
+        "x": 464.2,
+        "y": 123.5,
+        "kind": "stairs",
+        "label": "North Apex Stairs (3F)"
+      },
+      "f3_elevator": {
+        "id": "f3_elevator",
+        "floor": 3,
+        "x": 472.7,
+        "y": 146.1,
+        "kind": "elevator",
+        "label": "3F Elevator"
+      },
+      "f3_apex": {
+        "id": "f3_apex",
+        "floor": 3,
+        "x": 460,
+        "y": 167.3,
+        "kind": "walk",
+        "label": "3F North Apex Landing"
+      },
+      "f3_e_throat": {
+        "id": "f3_e_throat",
+        "floor": 3,
+        "x": 477,
+        "y": 192.8,
+        "kind": "walk",
+        "label": "3F Apex -> East Throat"
+      },
+      "f3_lobby_neck": {
+        "id": "f3_lobby_neck",
+        "floor": 3,
+        "x": 451.5,
+        "y": 218.2,
+        "kind": "walk",
+        "label": "3F Lobby North Entry"
+      },
+      "f3_lobby": {
+        "id": "f3_lobby",
+        "floor": 3,
+        "x": 434,
+        "y": 260,
+        "kind": "walk",
+        "label": "3rd Floor Lobby"
+      },
+      "f3_toilet_access": {
+        "id": "f3_toilet_access",
+        "floor": 3,
+        "x": 460,
+        "y": 243.7,
+        "kind": "walk",
+        "label": "3F Restroom Entry"
+      },
+      "f3_lobby_south": {
+        "id": "f3_lobby_south",
+        "floor": 3,
+        "x": 472.7,
+        "y": 310.2,
+        "kind": "walk",
+        "label": "3F Lobby South"
+      },
+      "f3_w_cross_s": {
+        "id": "f3_w_cross_s",
+        "floor": 3,
+        "x": 430.3,
+        "y": 256.4,
+        "kind": "walk",
+        "label": "3F West Cross Corridor"
+      },
+      "f3_w_corridor_start": {
+        "id": "f3_w_corridor_start",
+        "floor": 3,
+        "x": 411.2,
+        "y": 237.3,
+        "kind": "walk",
+        "label": "3F AVR 2 Corridor Entry"
+      },
+      "f3_w_cross_m": {
+        "id": "f3_w_cross_m",
+        "floor": 3,
+        "x": 394.9,
+        "y": 221.1,
+        "kind": "walk",
+        "label": "3F Lab Corridor"
+      },
+      "f3_w_avr1_mid": {
+        "id": "f3_w_avr1_mid",
+        "floor": 3,
+        "x": 329.9,
+        "y": 286.1,
+        "kind": "walk",
+        "label": "3F Corridor (AVR 1)"
+      },
+      "f3_w_avr2_mid": {
+        "id": "f3_w_avr2_mid",
+        "floor": 3,
+        "x": 346.2,
+        "y": 302.4,
+        "kind": "walk",
+        "label": "3F Corridor (AVR 2)"
+      },
+      "f3_stairs_west": {
+        "id": "f3_stairs_west",
+        "floor": 3,
+        "x": 284.6,
+        "y": 351.2,
+        "kind": "stairs",
+        "label": "3F West Wing Stairs"
+      },
+      "f3_e_308": {
+        "id": "f3_e_308",
+        "floor": 3,
+        "x": 484,
+        "y": 199.9,
+        "kind": "walk",
+        "label": "3F East Corridor (MB 308)"
+      },
+      "f3_e_307": {
+        "id": "f3_e_307",
+        "floor": 3,
+        "x": 525.1,
+        "y": 240.9,
+        "kind": "walk",
+        "label": "3F East Corridor (MB 307)"
+      },
+      "f3_e_306": {
+        "id": "f3_e_306",
+        "floor": 3,
+        "x": 566.1,
+        "y": 281.9,
+        "kind": "walk",
+        "label": "3F East Corridor (MB 305/306)"
+      },
+      "f3_e_304": {
+        "id": "f3_e_304",
+        "floor": 3,
+        "x": 601.4,
+        "y": 317.2,
+        "kind": "walk",
+        "label": "3F East Corridor (MB 303/304)"
+      },
+      "f3_e_302": {
+        "id": "f3_e_302",
+        "floor": 3,
+        "x": 633.9,
+        "y": 349.8,
+        "kind": "walk",
+        "label": "3F East Corridor (MB 301/302)"
+      },
+      "f3_stairs_east": {
+        "id": "f3_stairs_east",
+        "floor": 3,
+        "x": 643.8,
+        "y": 359.7,
+        "kind": "stairs",
+        "label": "3F East Wing Stairs"
+      },
+      "f4_stairs_north": {
+        "id": "f4_stairs_north",
+        "floor": 4,
+        "x": 464.2,
+        "y": 123.5,
+        "kind": "stairs",
+        "label": "North Apex Stairs (4F)"
+      },
+      "f4_elevator": {
+        "id": "f4_elevator",
+        "floor": 4,
+        "x": 472.7,
+        "y": 146.1,
+        "kind": "elevator",
+        "label": "4F Elevator"
+      },
+      "f4_apex": {
+        "id": "f4_apex",
+        "floor": 4,
+        "x": 460,
+        "y": 167.3,
+        "kind": "walk",
+        "label": "4F Foyer / Lobby"
+      },
+      "f4_w_foyer": {
+        "id": "f4_w_foyer",
+        "floor": 4,
+        "x": 437.4,
+        "y": 187.1,
+        "kind": "walk",
+        "label": "4F Foyer (West)"
+      },
+      "f4_w_mph_door": {
+        "id": "f4_w_mph_door",
+        "floor": 4,
+        "x": 426.1,
+        "y": 198.5,
+        "kind": "walk",
+        "label": "Multi-Purpose Hall Entrance"
+      },
+      "f4_w_mph_sw": {
+        "id": "f4_w_mph_sw",
+        "floor": 4,
+        "x": 270.5,
+        "y": 331.4,
+        "kind": "walk",
+        "label": "MPH SW Exit"
+      },
+      "f4_w_sw_landing": {
+        "id": "f4_w_sw_landing",
+        "floor": 4,
+        "x": 249.3,
+        "y": 321.5,
+        "kind": "walk",
+        "label": "4F SW Toilet Entry"
+      },
+      "f4_e_gym_door": {
+        "id": "f4_e_gym_door",
+        "floor": 4,
+        "x": 477,
+        "y": 181.5,
+        "kind": "walk",
+        "label": "Gymnasium Main Entrance"
+      },
+      "f4_e_gym_se": {
+        "id": "f4_e_gym_se",
+        "floor": 4,
+        "x": 638.2,
+        "y": 342.7,
+        "kind": "walk",
+        "label": "Gymnasium SE End"
+      },
+      "f4_stairs_east": {
+        "id": "f4_stairs_east",
+        "floor": 4,
+        "x": 665.1,
+        "y": 338.5,
+        "kind": "stairs",
+        "label": "4F East Wing Stairs"
+      },
+      "f4_e_se_landing": {
+        "id": "f4_e_se_landing",
+        "floor": 4,
+        "x": 639.6,
+        "y": 358.3,
+        "kind": "walk",
+        "label": "4F Female Toilet Entry"
+      },
+      "f4_e_se_male_landing": {
+        "id": "f4_e_se_male_landing",
+        "floor": 4,
+        "x": 605.7,
+        "y": 392.2,
+        "kind": "walk",
+        "label": "4F Male Toilet Entry"
+      }
+    },
+    "edges": [
+      {
+        "from": "start_1f",
+        "to": "f1_lobby",
+        "kind": "walk",
+        "cost": 38
+      },
+      {
+        "from": "f1_lobby",
+        "to": "start_1f",
+        "kind": "walk",
+        "cost": 38
+      },
+      {
+        "from": "f1_lobby",
+        "to": "f1_lobby_cr_w",
+        "kind": "walk",
+        "cost": 24.8
+      },
+      {
+        "from": "f1_lobby_cr_w",
+        "to": "f1_lobby",
+        "kind": "walk",
+        "cost": 24.8
+      },
+      {
+        "from": "f1_lobby",
+        "to": "f1_lobby_cr_e",
+        "kind": "walk",
+        "cost": 24.8
+      },
+      {
+        "from": "f1_lobby_cr_e",
+        "to": "f1_lobby",
+        "kind": "walk",
+        "cost": 24.8
+      },
+      {
+        "from": "f1_lobby",
+        "to": "f1_w_lobby_entry",
+        "kind": "walk",
+        "cost": 39.7
+      },
+      {
+        "from": "f1_w_lobby_entry",
+        "to": "f1_lobby",
+        "kind": "walk",
+        "cost": 39.7
+      },
+      {
+        "from": "f1_lobby",
+        "to": "f1_e_lobby_entry",
+        "kind": "walk",
+        "cost": 25
+      },
+      {
+        "from": "f1_e_lobby_entry",
+        "to": "f1_lobby",
+        "kind": "walk",
+        "cost": 25
+      },
+      {
+        "from": "f1_w_lobby_entry",
+        "to": "f1_w_lobby_turn",
+        "kind": "walk",
+        "cost": 23.5
+      },
+      {
+        "from": "f1_w_lobby_turn",
+        "to": "f1_w_lobby_entry",
+        "kind": "walk",
+        "cost": 23.5
+      },
+      {
+        "from": "f1_w_lobby_turn",
+        "to": "f1_w_exit_gap",
+        "kind": "walk",
+        "cost": 28.8
+      },
+      {
+        "from": "f1_w_exit_gap",
+        "to": "f1_w_lobby_turn",
+        "kind": "walk",
+        "cost": 28.8
+      },
+      {
+        "from": "f1_e_lobby_entry",
+        "to": "f1_e_lobby_turn",
+        "kind": "walk",
+        "cost": 30
+      },
+      {
+        "from": "f1_e_lobby_turn",
+        "to": "f1_e_lobby_entry",
+        "kind": "walk",
+        "cost": 30
+      },
+      {
+        "from": "f1_e_lobby_turn",
+        "to": "f1_e_entry",
+        "kind": "walk",
+        "cost": 26
+      },
+      {
+        "from": "f1_e_entry",
+        "to": "f1_e_lobby_turn",
+        "kind": "walk",
+        "cost": 26
+      },
+      {
+        "from": "f1_apex",
+        "to": "f1_stairs_north",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f1_stairs_north",
+        "to": "f1_apex",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f1_apex",
+        "to": "f1_elevator",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f1_elevator",
+        "to": "f1_apex",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f1_apex",
+        "to": "f1_w_north",
+        "kind": "walk",
+        "cost": 6.4
+      },
+      {
+        "from": "f1_w_north",
+        "to": "f1_apex",
+        "kind": "walk",
+        "cost": 6.4
+      },
+      {
+        "from": "f1_w_north",
+        "to": "f1_w_assembly",
+        "kind": "walk",
+        "cost": 40
+      },
+      {
+        "from": "f1_w_assembly",
+        "to": "f1_w_north",
+        "kind": "walk",
+        "cost": 40
+      },
+      {
+        "from": "f1_w_assembly",
+        "to": "f1_w_exit_gap",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f1_w_exit_gap",
+        "to": "f1_w_assembly",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f1_w_exit_gap",
+        "to": "f1_w_clinic",
+        "kind": "walk",
+        "cost": 44.1
+      },
+      {
+        "from": "f1_w_clinic",
+        "to": "f1_w_exit_gap",
+        "kind": "walk",
+        "cost": 44.1
+      },
+      {
+        "from": "f1_w_clinic",
+        "to": "f1_w_security",
+        "kind": "walk",
+        "cost": 54
+      },
+      {
+        "from": "f1_w_security",
+        "to": "f1_w_clinic",
+        "kind": "walk",
+        "cost": 54
+      },
+      {
+        "from": "f1_w_security",
+        "to": "f1_w_maint",
+        "kind": "walk",
+        "cost": 49
+      },
+      {
+        "from": "f1_w_maint",
+        "to": "f1_w_security",
+        "kind": "walk",
+        "cost": 49
+      },
+      {
+        "from": "f1_w_maint",
+        "to": "f1_stairs_west",
+        "kind": "walk",
+        "cost": 25
+      },
+      {
+        "from": "f1_stairs_west",
+        "to": "f1_w_maint",
+        "kind": "walk",
+        "cost": 25
+      },
+      {
+        "from": "f1_apex",
+        "to": "f1_e_faculty",
+        "kind": "walk",
+        "cost": 40.5
+      },
+      {
+        "from": "f1_e_faculty",
+        "to": "f1_apex",
+        "kind": "walk",
+        "cost": 40.5
+      },
+      {
+        "from": "f1_e_faculty",
+        "to": "f1_e_pantry_entry",
+        "kind": "walk",
+        "cost": 35
+      },
+      {
+        "from": "f1_e_pantry_entry",
+        "to": "f1_e_faculty",
+        "kind": "walk",
+        "cost": 35
+      },
+      {
+        "from": "f1_e_pantry_entry",
+        "to": "f1_e_pantry_alcove",
+        "kind": "walk",
+        "cost": 32
+      },
+      {
+        "from": "f1_e_pantry_alcove",
+        "to": "f1_e_pantry_entry",
+        "kind": "walk",
+        "cost": 32
+      },
+      {
+        "from": "f1_e_pantry_entry",
+        "to": "f1_e_entry",
+        "kind": "walk",
+        "cost": 15
+      },
+      {
+        "from": "f1_e_entry",
+        "to": "f1_e_pantry_entry",
+        "kind": "walk",
+        "cost": 15
+      },
+      {
+        "from": "f1_e_entry",
+        "to": "f1_e_pantry",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f1_e_pantry",
+        "to": "f1_e_entry",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f1_e_pantry",
+        "to": "f1_e_reception",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f1_e_reception",
+        "to": "f1_e_pantry",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f1_e_reception",
+        "to": "f1_e_oss",
+        "kind": "walk",
+        "cost": 28
+      },
+      {
+        "from": "f1_e_oss",
+        "to": "f1_e_reception",
+        "kind": "walk",
+        "cost": 28
+      },
+      {
+        "from": "f1_e_oss",
+        "to": "f1_e_cashier",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f1_e_cashier",
+        "to": "f1_e_oss",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f1_e_cashier",
+        "to": "f1_e_records_entry",
+        "kind": "walk",
+        "cost": 15.1
+      },
+      {
+        "from": "f1_e_records_entry",
+        "to": "f1_e_cashier",
+        "kind": "walk",
+        "cost": 15.1
+      },
+      {
+        "from": "f1_e_records_entry",
+        "to": "f1_e_records_alcove",
+        "kind": "walk",
+        "cost": 32.1
+      },
+      {
+        "from": "f1_e_records_alcove",
+        "to": "f1_e_records_entry",
+        "kind": "walk",
+        "cost": 32.1
+      },
+      {
+        "from": "f1_e_records_entry",
+        "to": "f1_e_records",
+        "kind": "walk",
+        "cost": 21
+      },
+      {
+        "from": "f1_e_records",
+        "to": "f1_e_records_entry",
+        "kind": "walk",
+        "cost": 21
+      },
+      {
+        "from": "f1_e_records",
+        "to": "f1_e_conf",
+        "kind": "walk",
+        "cost": 15
+      },
+      {
+        "from": "f1_e_conf",
+        "to": "f1_e_records",
+        "kind": "walk",
+        "cost": 15
+      },
+      {
+        "from": "f1_e_conf",
+        "to": "f1_e_director",
+        "kind": "walk",
+        "cost": 28
+      },
+      {
+        "from": "f1_e_director",
+        "to": "f1_e_conf",
+        "kind": "walk",
+        "cost": 28
+      },
+      {
+        "from": "f1_e_director",
+        "to": "f1_e_guidance",
+        "kind": "walk",
+        "cost": 13
+      },
+      {
+        "from": "f1_e_guidance",
+        "to": "f1_e_director",
+        "kind": "walk",
+        "cost": 13
+      },
+      {
+        "from": "f1_e_guidance",
+        "to": "f1_stairs_east",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f1_stairs_east",
+        "to": "f1_e_guidance",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f1_stairs_east",
+        "to": "f1_e_exit_se",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f1_e_exit_se",
+        "to": "f1_stairs_east",
+        "kind": "walk",
+        "cost": 18
+      },
+      {
+        "from": "f2_apex",
+        "to": "f2_stairs_north",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f2_stairs_north",
+        "to": "f2_apex",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f2_apex",
+        "to": "f2_elevator",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f2_elevator",
+        "to": "f2_apex",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f2_apex",
+        "to": "f2_e_throat",
+        "kind": "walk",
+        "cost": 30.6
+      },
+      {
+        "from": "f2_e_throat",
+        "to": "f2_apex",
+        "kind": "walk",
+        "cost": 30.6
+      },
+      {
+        "from": "f2_e_throat",
+        "to": "f2_e_208",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f2_e_208",
+        "to": "f2_e_throat",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f2_e_throat",
+        "to": "f2_lobby_neck",
+        "kind": "walk",
+        "cost": 36
+      },
+      {
+        "from": "f2_lobby_neck",
+        "to": "f2_e_throat",
+        "kind": "walk",
+        "cost": 36
+      },
+      {
+        "from": "f2_lobby_neck",
+        "to": "f2_lobby",
+        "kind": "walk",
+        "cost": 45.3
+      },
+      {
+        "from": "f2_lobby",
+        "to": "f2_lobby_neck",
+        "kind": "walk",
+        "cost": 45.3
+      },
+      {
+        "from": "f2_lobby",
+        "to": "f2_toilet_access",
+        "kind": "walk",
+        "cost": 30.7
+      },
+      {
+        "from": "f2_toilet_access",
+        "to": "f2_lobby",
+        "kind": "walk",
+        "cost": 30.7
+      },
+      {
+        "from": "f2_lobby",
+        "to": "f2_lobby_south",
+        "kind": "walk",
+        "cost": 63.4
+      },
+      {
+        "from": "f2_lobby_south",
+        "to": "f2_lobby",
+        "kind": "walk",
+        "cost": 63.4
+      },
+      {
+        "from": "f2_lobby_neck",
+        "to": "f2_w_cross_s",
+        "kind": "walk",
+        "cost": 37
+      },
+      {
+        "from": "f2_w_cross_s",
+        "to": "f2_lobby_neck",
+        "kind": "walk",
+        "cost": 37
+      },
+      {
+        "from": "f2_lobby",
+        "to": "f2_w_cross_s",
+        "kind": "walk",
+        "cost": 8.6
+      },
+      {
+        "from": "f2_w_cross_s",
+        "to": "f2_lobby",
+        "kind": "walk",
+        "cost": 8.6
+      },
+      {
+        "from": "f2_w_cross_s",
+        "to": "f2_w_corridor_start",
+        "kind": "walk",
+        "cost": 27
+      },
+      {
+        "from": "f2_w_corridor_start",
+        "to": "f2_w_cross_s",
+        "kind": "walk",
+        "cost": 27
+      },
+      {
+        "from": "f2_w_corridor_start",
+        "to": "f2_w_cross_m",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f2_w_cross_m",
+        "to": "f2_w_corridor_start",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f2_w_corridor_start",
+        "to": "f2_w_cl1_mid",
+        "kind": "walk",
+        "cost": 97
+      },
+      {
+        "from": "f2_w_cl1_mid",
+        "to": "f2_w_corridor_start",
+        "kind": "walk",
+        "cost": 97
+      },
+      {
+        "from": "f2_w_cross_m",
+        "to": "f2_w_cross_n",
+        "kind": "walk",
+        "cost": 43
+      },
+      {
+        "from": "f2_w_cross_n",
+        "to": "f2_w_cross_m",
+        "kind": "walk",
+        "cost": 43
+      },
+      {
+        "from": "f2_w_cross_m",
+        "to": "f2_w_cl2_mid",
+        "kind": "walk",
+        "cost": 97.4
+      },
+      {
+        "from": "f2_w_cl2_mid",
+        "to": "f2_w_cross_m",
+        "kind": "walk",
+        "cost": 97.4
+      },
+      {
+        "from": "f2_w_cl2_mid",
+        "to": "f2_stairs_west",
+        "kind": "walk",
+        "cost": 81.3
+      },
+      {
+        "from": "f2_stairs_west",
+        "to": "f2_w_cl2_mid",
+        "kind": "walk",
+        "cost": 81.3
+      },
+      {
+        "from": "f2_w_cl1_mid",
+        "to": "f2_stairs_west",
+        "kind": "walk",
+        "cost": 80.6
+      },
+      {
+        "from": "f2_stairs_west",
+        "to": "f2_w_cl1_mid",
+        "kind": "walk",
+        "cost": 80.6
+      },
+      {
+        "from": "f2_e_208",
+        "to": "f2_e_207",
+        "kind": "walk",
+        "cost": 58.1
+      },
+      {
+        "from": "f2_e_207",
+        "to": "f2_e_208",
+        "kind": "walk",
+        "cost": 58.1
+      },
+      {
+        "from": "f2_e_207",
+        "to": "f2_e_206",
+        "kind": "walk",
+        "cost": 58
+      },
+      {
+        "from": "f2_e_206",
+        "to": "f2_e_207",
+        "kind": "walk",
+        "cost": 58
+      },
+      {
+        "from": "f2_e_206",
+        "to": "f2_e_204",
+        "kind": "walk",
+        "cost": 49.9
+      },
+      {
+        "from": "f2_e_204",
+        "to": "f2_e_206",
+        "kind": "walk",
+        "cost": 49.9
+      },
+      {
+        "from": "f2_e_204",
+        "to": "f2_e_202",
+        "kind": "walk",
+        "cost": 46
+      },
+      {
+        "from": "f2_e_202",
+        "to": "f2_e_204",
+        "kind": "walk",
+        "cost": 46
+      },
+      {
+        "from": "f2_e_202",
+        "to": "f2_stairs_east",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f2_stairs_east",
+        "to": "f2_e_202",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f3_apex",
+        "to": "f3_stairs_north",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f3_stairs_north",
+        "to": "f3_apex",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f3_apex",
+        "to": "f3_elevator",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f3_elevator",
+        "to": "f3_apex",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f3_apex",
+        "to": "f3_e_throat",
+        "kind": "walk",
+        "cost": 30.6
+      },
+      {
+        "from": "f3_e_throat",
+        "to": "f3_apex",
+        "kind": "walk",
+        "cost": 30.6
+      },
+      {
+        "from": "f3_e_throat",
+        "to": "f3_e_308",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f3_e_308",
+        "to": "f3_e_throat",
+        "kind": "walk",
+        "cost": 10
+      },
+      {
+        "from": "f3_e_throat",
+        "to": "f3_lobby_neck",
+        "kind": "walk",
+        "cost": 36
+      },
+      {
+        "from": "f3_lobby_neck",
+        "to": "f3_e_throat",
+        "kind": "walk",
+        "cost": 36
+      },
+      {
+        "from": "f3_lobby_neck",
+        "to": "f3_lobby",
+        "kind": "walk",
+        "cost": 45.3
+      },
+      {
+        "from": "f3_lobby",
+        "to": "f3_lobby_neck",
+        "kind": "walk",
+        "cost": 45.3
+      },
+      {
+        "from": "f3_lobby",
+        "to": "f3_toilet_access",
+        "kind": "walk",
+        "cost": 30.7
+      },
+      {
+        "from": "f3_toilet_access",
+        "to": "f3_lobby",
+        "kind": "walk",
+        "cost": 30.7
+      },
+      {
+        "from": "f3_lobby",
+        "to": "f3_lobby_south",
+        "kind": "walk",
+        "cost": 63.4
+      },
+      {
+        "from": "f3_lobby_south",
+        "to": "f3_lobby",
+        "kind": "walk",
+        "cost": 63.4
+      },
+      {
+        "from": "f3_lobby_neck",
+        "to": "f3_w_cross_s",
+        "kind": "walk",
+        "cost": 43.7
+      },
+      {
+        "from": "f3_w_cross_s",
+        "to": "f3_lobby_neck",
+        "kind": "walk",
+        "cost": 43.7
+      },
+      {
+        "from": "f3_lobby",
+        "to": "f3_w_cross_s",
+        "kind": "walk",
+        "cost": 5.2
+      },
+      {
+        "from": "f3_w_cross_s",
+        "to": "f3_lobby",
+        "kind": "walk",
+        "cost": 5.2
+      },
+      {
+        "from": "f3_w_cross_s",
+        "to": "f3_w_corridor_start",
+        "kind": "walk",
+        "cost": 27
+      },
+      {
+        "from": "f3_w_corridor_start",
+        "to": "f3_w_cross_s",
+        "kind": "walk",
+        "cost": 27
+      },
+      {
+        "from": "f3_w_corridor_start",
+        "to": "f3_w_cross_m",
+        "kind": "walk",
+        "cost": 23
+      },
+      {
+        "from": "f3_w_cross_m",
+        "to": "f3_w_corridor_start",
+        "kind": "walk",
+        "cost": 23
+      },
+      {
+        "from": "f3_w_corridor_start",
+        "to": "f3_w_avr2_mid",
+        "kind": "walk",
+        "cost": 92
+      },
+      {
+        "from": "f3_w_avr2_mid",
+        "to": "f3_w_corridor_start",
+        "kind": "walk",
+        "cost": 92
+      },
+      {
+        "from": "f3_w_cross_m",
+        "to": "f3_w_avr1_mid",
+        "kind": "walk",
+        "cost": 91.9
+      },
+      {
+        "from": "f3_w_avr1_mid",
+        "to": "f3_w_cross_m",
+        "kind": "walk",
+        "cost": 91.9
+      },
+      {
+        "from": "f3_w_avr1_mid",
+        "to": "f3_stairs_west",
+        "kind": "walk",
+        "cost": 79.3
+      },
+      {
+        "from": "f3_stairs_west",
+        "to": "f3_w_avr1_mid",
+        "kind": "walk",
+        "cost": 79.3
+      },
+      {
+        "from": "f3_w_avr2_mid",
+        "to": "f3_stairs_west",
+        "kind": "walk",
+        "cost": 78.6
+      },
+      {
+        "from": "f3_stairs_west",
+        "to": "f3_w_avr2_mid",
+        "kind": "walk",
+        "cost": 78.6
+      },
+      {
+        "from": "f3_e_308",
+        "to": "f3_e_307",
+        "kind": "walk",
+        "cost": 58.1
+      },
+      {
+        "from": "f3_e_307",
+        "to": "f3_e_308",
+        "kind": "walk",
+        "cost": 58.1
+      },
+      {
+        "from": "f3_e_307",
+        "to": "f3_e_306",
+        "kind": "walk",
+        "cost": 58
+      },
+      {
+        "from": "f3_e_306",
+        "to": "f3_e_307",
+        "kind": "walk",
+        "cost": 58
+      },
+      {
+        "from": "f3_e_306",
+        "to": "f3_e_304",
+        "kind": "walk",
+        "cost": 49.9
+      },
+      {
+        "from": "f3_e_304",
+        "to": "f3_e_306",
+        "kind": "walk",
+        "cost": 49.9
+      },
+      {
+        "from": "f3_e_304",
+        "to": "f3_e_302",
+        "kind": "walk",
+        "cost": 46
+      },
+      {
+        "from": "f3_e_302",
+        "to": "f3_e_304",
+        "kind": "walk",
+        "cost": 46
+      },
+      {
+        "from": "f3_e_302",
+        "to": "f3_stairs_east",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f3_stairs_east",
+        "to": "f3_e_302",
+        "kind": "walk",
+        "cost": 14
+      },
+      {
+        "from": "f4_apex",
+        "to": "f4_stairs_north",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f4_stairs_north",
+        "to": "f4_apex",
+        "kind": "walk",
+        "cost": 44
+      },
+      {
+        "from": "f4_apex",
+        "to": "f4_elevator",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f4_elevator",
+        "to": "f4_apex",
+        "kind": "walk",
+        "cost": 24.7
+      },
+      {
+        "from": "f4_apex",
+        "to": "f4_w_foyer",
+        "kind": "walk",
+        "cost": 30
+      },
+      {
+        "from": "f4_w_foyer",
+        "to": "f4_apex",
+        "kind": "walk",
+        "cost": 30
+      },
+      {
+        "from": "f4_w_foyer",
+        "to": "f4_w_mph_door",
+        "kind": "walk",
+        "cost": 16.1
+      },
+      {
+        "from": "f4_w_mph_door",
+        "to": "f4_w_foyer",
+        "kind": "walk",
+        "cost": 16.1
+      },
+      {
+        "from": "f4_w_mph_door",
+        "to": "f4_w_mph_sw",
+        "kind": "walk",
+        "cost": 204.6
+      },
+      {
+        "from": "f4_w_mph_sw",
+        "to": "f4_w_mph_door",
+        "kind": "walk",
+        "cost": 204.6
+      },
+      {
+        "from": "f4_w_mph_sw",
+        "to": "f4_w_sw_landing",
+        "kind": "walk",
+        "cost": 23.4
+      },
+      {
+        "from": "f4_w_sw_landing",
+        "to": "f4_w_mph_sw",
+        "kind": "walk",
+        "cost": 23.4
+      },
+      {
+        "from": "f4_apex",
+        "to": "f4_e_gym_door",
+        "kind": "walk",
+        "cost": 22.2
+      },
+      {
+        "from": "f4_e_gym_door",
+        "to": "f4_apex",
+        "kind": "walk",
+        "cost": 22.2
+      },
+      {
+        "from": "f4_e_gym_door",
+        "to": "f4_e_gym_se",
+        "kind": "walk",
+        "cost": 228
+      },
+      {
+        "from": "f4_e_gym_se",
+        "to": "f4_e_gym_door",
+        "kind": "walk",
+        "cost": 228
+      },
+      {
+        "from": "f4_e_gym_se",
+        "to": "f4_stairs_east",
+        "kind": "walk",
+        "cost": 27.2
+      },
+      {
+        "from": "f4_stairs_east",
+        "to": "f4_e_gym_se",
+        "kind": "walk",
+        "cost": 27.2
+      },
+      {
+        "from": "f4_e_gym_se",
+        "to": "f4_e_se_landing",
+        "kind": "walk",
+        "cost": 15.7
+      },
+      {
+        "from": "f4_e_se_landing",
+        "to": "f4_e_gym_se",
+        "kind": "walk",
+        "cost": 15.7
+      },
+      {
+        "from": "f4_e_se_landing",
+        "to": "f4_e_se_male_landing",
+        "kind": "walk",
+        "cost": 47.9
+      },
+      {
+        "from": "f4_e_se_male_landing",
+        "to": "f4_e_se_landing",
+        "kind": "walk",
+        "cost": 47.9
+      },
+      {
+        "from": "f1_stairs_north",
+        "to": "f2_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_stairs_north",
+        "to": "f1_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f1_elevator",
+        "to": "f2_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f2_elevator",
+        "to": "f1_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f1_stairs_east",
+        "to": "f2_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_stairs_east",
+        "to": "f1_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f1_stairs_west",
+        "to": "f2_stairs_west",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_stairs_west",
+        "to": "f1_stairs_west",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_stairs_north",
+        "to": "f3_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f3_stairs_north",
+        "to": "f2_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_elevator",
+        "to": "f3_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f3_elevator",
+        "to": "f2_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f2_stairs_east",
+        "to": "f3_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f3_stairs_east",
+        "to": "f2_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f2_stairs_west",
+        "to": "f3_stairs_west",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f3_stairs_west",
+        "to": "f2_stairs_west",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f3_stairs_north",
+        "to": "f4_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f4_stairs_north",
+        "to": "f3_stairs_north",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f3_elevator",
+        "to": "f4_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f4_elevator",
+        "to": "f3_elevator",
+        "kind": "elevator",
+        "cost": 55
+      },
+      {
+        "from": "f3_stairs_east",
+        "to": "f4_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      },
+      {
+        "from": "f4_stairs_east",
+        "to": "f3_stairs_east",
+        "kind": "stairs",
+        "cost": 65
+      }
+    ]
+  }
+}

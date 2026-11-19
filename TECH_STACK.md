@@ -8,13 +8,12 @@ This document provides a comprehensive overview of the programming languages, AI
 
 | Language | Primary Role in System |
 | :--- | :--- |
-| **JavaScript (ES6+ / Node.js & Vanilla JS)** | • **Backend Server:** Express.js REST API, authentication, middleware, business logic, MySQL connection pooling, and email delivery (`src/`).<br>• **Frontend SPA:** Single-Page Application client logic, DOM rendering, client-side routing, state management, modal interactions, and theme controls (`public/js/app.js`). |
+| **JavaScript (ES6+ / Node.js & Vanilla JS)** | • **Backend Server:** Express.js REST API, authentication, middleware, business logic, MySQL connection pooling, and email delivery (`BACKEND/`).<br>• **Frontend SPA:** Single-Page Application client logic, DOM rendering, client-side routing, state management, modal interactions, and theme controls (`FRONT END/js/app.js`). |
 | **Python (3.10+)** | • **AI Microservice:** Asynchronous FastAPI microservice (`ai/api.py`).<br>• **Machine Learning:** Training pipelines (`ai/ml/`), handbook document ingestion & chunking (`ai/ingest.py`), sentiment classification, and vector embedding indexing. |
 | **SQL (MySQL 8.0+ Dialect)** | • InnoDB database schema definitions, relational constraints, foreign keys, cascade triggers, and performance indexes (`database/schema.sql`). |
-| **HTML5** | • Root Single Page Application shell, PWA metadata, mobile viewport meta configurations, and service worker registration (`public/index.html`). |
-| **CSS3 (Vanilla CSS)** | • Custom styling architecture, CSS custom properties (variables), light/dark mode theming, glassmorphism UI elements, transitions, and responsive mobile drawers (`public/css/app.css`). |
+| **HTML5** | • Root Single Page Application shell, PWA metadata, mobile viewport meta configurations, and service worker registration (`FRONT END/index.html`). |
+| **CSS3 (Vanilla CSS)** | • Custom styling architecture, CSS custom properties (variables), light/dark mode theming, glassmorphism UI elements, transitions, and responsive mobile drawers (`FRONT END/css/app.css`). |
 | **TypeScript (Typings)** | • Development-time type definitions (`@types/*`) for Node, Express, Multer, JWT, and build verification (`tsconfig.json`). |
-| **Batch Scripting (.bat)** | • Windows automation scripts for server lifecycle management, port cleanup, and daemon autostart (`start.bat`, `stop.bat`, `setup-autostart.bat`). |
 
 ---
 

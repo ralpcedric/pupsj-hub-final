@@ -27,7 +27,6 @@ Notes
 - First run downloads ~120 MB model from HuggingFace (one-time).
 - Encoding ~1000 handbook chunks takes 30-90 seconds on CPU.
 - GPU is NOT required.
-- After training, restart the AI sidecar to pick up the new model.
 """
 
 from __future__ import annotations

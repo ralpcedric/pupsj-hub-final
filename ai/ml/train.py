@@ -10,7 +10,6 @@ Usage:
   python -m ai.ml.train           # from project root
   python ai/ml/train.py           # direct run
 
-Re-run whenever enough new feedback has been collected.
 """
 
 from __future__ import annotations

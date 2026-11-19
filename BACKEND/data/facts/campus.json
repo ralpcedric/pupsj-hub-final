@@ -1,0 +1,142 @@
+{
+  "university": {
+    "name": "Polytechnic University of the Philippines",
+    "filipinoName": "Politeknikong Unibersidad ng Pilipinas",
+    "founded": "October 19, 1904",
+    "mainCampus": "A. Mabini Campus, Anonas Street, Santa Mesa, Manila",
+    "motto": "Tanglaw ng Bayan",
+    "mottoMeaning": "Light of the Nation",
+    "president": {
+      "name": "Dr. Manuel M. Muhi",
+      "term": "February 2020 – Present (Second term: 2024–2028)"
+    },
+    "source": "PUP Student Handbook (2019 Revised Edition) & PUP Official Charter"
+  },
+  "campus": {
+    "name": "PUP San Juan Campus",
+    "address": "Addition Hills, San Juan City, Metro Manila",
+    "moniker": "Tanglaw ng Bayan sa Dambana ng Kagitingan",
+    "motto": "Iskolar ng Bayan, Para sa Bayan.",
+    "moaSigned": "February 20, 2008",
+    "boardRatification": "March 14, 2008 (Board Resolution No. 613)",
+    "cityOrdinance": "City Ordinance No. 6, s. 2008 (passed January 21, 2008 under Mayor Joseph Victor \"JV\" G. Ejercito)",
+    "regularizationLaw": "Republic Act No. 11348 (approved July 25, 2019)",
+    "source": "PUP San Juan Campus Charter & History (RA 11348)"
+  },
+  "fees": [
+    {
+      "id": "tor",
+      "service": "Transcript of Records (TOR)",
+      "office": "Campus Registrar's Office",
+      "officeId": "records",
+      "processingTime": "9 working days, 55 minutes",
+      "summary": "First copy for new graduates is FREE (RA 10931). Succeeding copies: Php 350.00 (Non-Engineering) / Php 450.00 (Engineering). Copy for another school: Php 400.00 (Non-Engineering) / Php 500.00 (Engineering) + Php 20.00 white envelope.",
+      "requirements": [
+        "General Clearance (SIS)",
+        "Certificate of Candidacy & Dummy Diploma (for first copy)",
+        "2 pcs 2\"x2\" photo in Toga",
+        "Documentary stamp",
+        "Transfer Credential / Honorable Dismissal & Certificate of No Objection (if transferring)"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Campus Registrar's Office"
+    },
+    {
+      "id": "grades_copy",
+      "service": "Informative Copy of Grades",
+      "office": "Campus Admission and Registration Section",
+      "officeId": "records",
+      "processingTime": "1 working day, 1 hour, 47 minutes",
+      "summary": "Php 150.00 fee + Php 30.00 documentary stamp tax (Total: Php 180.00).",
+      "requirements": [
+        "Letter of request stating purpose",
+        "Valid PUP Student ID",
+        "Proof of payment",
+        "Authorization letter (if claimed by representative)"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Admission & Registration"
+    },
+    {
+      "id": "cav",
+      "service": "Certification, Authentication, and Verification (CAV / Apostille)",
+      "office": "Campus Registrar's Office",
+      "officeId": "records",
+      "processingTime": "Standard Registrar processing",
+      "summary": "DFA: Php 920.00 | CHED: Php 620.00 | PRC: Php 470.00 | Special Certification: Php 150.00.",
+      "requirements": [
+        "Student Request Letter & General Clearance",
+        "Letter request to CHED Regional Director (for CAV-CHED)",
+        "2 pcs 2\"x2\" formal attire photos, documentary stamp, 1 long brown envelope, proof of payment"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Campus Registrar's Office"
+    },
+    {
+      "id": "completion_grade",
+      "service": "Completion of Incomplete (INC) / Correction of Grade",
+      "office": "Campus Admission and Registration Section",
+      "officeId": "records",
+      "processingTime": "5 hours, 38 minutes",
+      "summary": "Php 30.00 fee. Must be completed within 1 year (INC) or filed within 1 semester (Correction of Entry), otherwise INC lapses to 5.00 / N.",
+      "requirements": [
+        "Accomplished Completion Form (3 copies)",
+        "Photocopy of Faculty Class Record",
+        "Notarized Affidavit for Change of Grade signed by Professor",
+        "Official payment receipt"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Academic Records"
+    },
+    {
+      "id": "loa",
+      "service": "Leave of Absence (LOA)",
+      "office": "Campus Admission and Registration Section",
+      "officeId": "records",
+      "processingTime": "Up to 2 working days, 7 hours",
+      "summary": "FREE (No fee). Maximum LOA duration is 1 academic year; excluded from Maximum Residency Rule computation.",
+      "requirements": [
+        "Letter of intent addressed to Campus Registrar noted by Academic Head/Director",
+        "Accomplished Application for Change of Enrollment (ACE) Form signed by professors"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Admission & Registration"
+    },
+    {
+      "id": "readmission",
+      "service": "Re-Admission (Returning Students / Returnees)",
+      "office": "Campus Admission and Registration Section",
+      "officeId": "records",
+      "processingTime": "2 days, 7 hours, 53 minutes",
+      "summary": "Total Fees: Php 300.00 (Php 150.00 re-admission fee + Php 150.00 copy of grades/TOR). Readmitted within 2 years follows old curriculum.",
+      "requirements": [
+        "Re-admission form",
+        "Accounting & Medical Clinic clearance",
+        "Proof of payment & Academic evaluation"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Admission & Registration"
+    },
+    {
+      "id": "name_correction",
+      "service": "Correction of Name in School Records",
+      "office": "Campus Registrar's Office",
+      "officeId": "records",
+      "processingTime": "7 working days, 1 hour, 55 minutes",
+      "summary": "Php 150.00 fee.",
+      "requirements": [
+        "Letter to Campus Registrar & Original PSA Live Birth Certificate",
+        "Parent Affidavit of Discrepancy & Joint Affidavit of Two Disinterested Persons",
+        "General Clearance, 2 pcs 2\"x2\" formal photos, long brown envelope"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Campus Registrar's Office"
+    },
+    {
+      "id": "graduation",
+      "service": "Application for Graduation (SIS & Non-SIS)",
+      "office": "Campus Admission and Registration Section",
+      "officeId": "records",
+      "processingTime": "2 working days, 41 minutes",
+      "summary": "FREE if covered by RA 10931. Otherwise: Total Php 1,590.00 (Non-Engineering) / Php 1,690.00 (Engineering) including graduation fee, diploma, certificate, and doc stamp.",
+      "requirements": [
+        "Printed Application for Graduation (2 copies)",
+        "Proof of payment (if not covered by RA 10931)"
+      ],
+      "source": "PUP San Juan Citizen's Charter — Graduation Services"
+    }
+  ]
+}

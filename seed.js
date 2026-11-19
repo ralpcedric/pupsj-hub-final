@@ -18,14 +18,45 @@ async function seed() {
     await initConn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
     await initConn.end();
 
-    const pool = require('./src/config/database');
+    const pool = require('./BACKEND/config/database');
     console.log('🔄 Running database schema...');
     const schema = fs.readFileSync(path.join(__dirname, 'database', 'schema.sql'), 'utf8');
-    await pool.query(schema);
+    const schemaConn = await mysql.createConnection({
+      host: process.env.DB_HOST || '127.0.0.1',
+      port: parseInt(process.env.DB_PORT, 10) || 3306,
+      database: dbName,
+      user: process.env.DB_USER || 'root',
+      password: process.env.DB_PASSWORD || '',
+      multipleStatements: true,
+    });
+    await schemaConn.query(schema);
+    await schemaConn.end();
     console.log('✅ Schema created');
 
-    // Create admin user
-    console.log('🔄 Creating admin users...');
+    const isProd = process.env.NODE_ENV === 'production';
+    const seedDemo = !isProd || process.env.SEED_DEMO_USERS === 'true';
+
+    if (!seedDemo) {
+      const initEmail = String(process.env.INITIAL_ADMIN_EMAIL || '').trim().toLowerCase();
+      const initPass = String(process.env.INITIAL_ADMIN_PASSWORD || '');
+      if (initEmail && initPass.length >= 10) {
+        const initHash = await bcrypt.hash(initPass, 12);
+        await pool.query(`
+          INSERT INTO users (id, student_number, email, password_hash, first_name, last_name, role, is_verified, is_active)
+          VALUES (?, 'SUPERADMIN-001', ?, ?, 'Super', 'Admin', 'superadmin', true, true)
+          ON DUPLICATE KEY UPDATE id=id
+        `, [uuidv4(), initEmail, initHash]);
+        console.log(`✅ Production superadmin ensured for ${initEmail}`);
+      } else {
+        console.log('ℹ️  Production mode: skipped demo accounts (admin123/faculty123/student123).');
+        console.log('   To create an initial superadmin, set INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD (>=10 chars) and re-run.');
+      }
+      await pool.end();
+      process.exit(0);
+    }
+
+    // Create admin user (development / demo only)
+    console.log('🔄 Creating demo/admin users...');
     const adminHash = await bcrypt.hash('admin123', 12);
     const adminId = uuidv4();
     await pool.query(`

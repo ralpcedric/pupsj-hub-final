@@ -1,0 +1,52 @@
+{
+  "campus": "PUP San Juan Campus",
+  "source": "PUP San Juan Official Campus History & Directory (2008–Present)",
+  "establishedYear": 2008,
+  "terms": [
+    {
+      "id": "sarmiento",
+      "order": 1,
+      "name": "Zenaida R. Sarmiento",
+      "title": "Campus Director",
+      "rank": null,
+      "startYear": 2008,
+      "endYear": 2009,
+      "current": false,
+      "officeId": "director_office"
+    },
+    {
+      "id": "gutierrez",
+      "order": 2,
+      "name": "Jaime P. Gutierrez, Jr.",
+      "title": "Campus Director",
+      "rank": null,
+      "startYear": 2009,
+      "endYear": 2022,
+      "current": false,
+      "officeId": "director_office"
+    },
+    {
+      "id": "delmo",
+      "order": 3,
+      "name": "Edgardo S. Delmo",
+      "title": "Campus Director",
+      "rank": null,
+      "startYear": 2022,
+      "endYear": 2024,
+      "current": false,
+      "officeId": "director_office"
+    },
+    {
+      "id": "alagon",
+      "order": 4,
+      "name": "Dr. Cecilia Reyes Alagon",
+      "shortName": "Dr. Cecilia R. Alagon",
+      "title": "Campus Director",
+      "rank": "Associate Professor IV",
+      "startYear": 2024,
+      "endYear": null,
+      "current": true,
+      "officeId": "director_office"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ timeout /t 1 /nobreak >nul
 
 :: ── Node.js server ────────────────────────────────────────────────────────────
 echo [2/3] Starting Node.js server  (port %APP_PORT%)...
-start "PUPSJ HUB Server" /min /d "%ROOT%" cmd /k "node src/server.js"
+start "PUPSJ HUB Server" /min /d "%ROOT%" cmd /k "node BACKEND/server.js"
 timeout /t 2 /nobreak >nul
 
 :: ── Python AI sidecar ─────────────────────────────────────────────────────────

@@ -168,6 +168,7 @@ public/uploads/lostfound/
 public/uploads/pages/
 public/uploads/profiles/
 public/uploads/system/
+FRONT END/uploads/
 
 # Local backup, temporary, and patch helper files
 *.bak
@@ -185,3 +186,13 @@ scratch/
 .idea/
 .vscode/
 
+
+# Database backups
+backups/
+*.sql.gz
+
+
+# Windows directory junctions & local test artifacts
+public/
+src/
+documentation_test_screenshots/
