@@ -959,7 +959,6 @@ let notificationsPollTimer = null;
             `}
             <div class="nav-item" data-page="chatbot"><i class="fas fa-robot"></i> PUPBot</div>
             <div class="nav-item" data-page="documents"><i class="fas fa-folder-open"></i> Document Templates</div>
-            ${isGuest ? '' : `<div class="nav-item" data-page="profile"><i class="fas fa-user-cog"></i> Profile & Security</div>`}
           ` : `
             <div class="nav-section-label">Main</div>
             <div class="nav-item active" data-page="announcements"><i class="fas fa-bullhorn"></i> Announcements <span class="nav-badge is-hidden" id="badge-announcements">0</span></div>
@@ -975,7 +974,6 @@ let notificationsPollTimer = null;
             `}
             <div class="nav-item" data-page="chatbot"><i class="fas fa-robot"></i> PUPBot</div>
             <div class="nav-item" data-page="documents"><i class="fas fa-folder-open"></i> Document Templates</div>
-            ${isGuest ? '' : `<div class="nav-item" data-page="profile"><i class="fas fa-user-cog"></i> Profile & Security</div>`}
           `}
         </div>
         <div class="sidebar-footer">
