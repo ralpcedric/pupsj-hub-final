@@ -1,6 +1,27 @@
 const jwt = require('jsonwebtoken');
 const pool = require('../config/database');
 
+let _tokenVersionReadyPromise = null;
+async function ensureTokenVersionColumn() {
+  if (_tokenVersionReadyPromise) return _tokenVersionReadyPromise;
+  _tokenVersionReadyPromise = (async () => {
+    try {
+      const [cols] = await pool.query(
+        `SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'token_version'
+         LIMIT 1`
+      );
+      if (!cols || cols.length === 0) {
+        await pool.query('ALTER TABLE users ADD COLUMN token_version INT NOT NULL DEFAULT 1');
+      }
+    } catch (err) {
+      _tokenVersionReadyPromise = null;
+      throw err;
+    }
+  })();
+  return _tokenVersionReadyPromise;
+}
+
 // All admin-gated modules. Superadmin is implicitly granted every module.
 const ALL_MODULES = [
   'announcements', 'events', 'lost_found', 'feedback',
@@ -11,9 +32,9 @@ const ALL_MODULES = [
 async function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];
   const bearerToken = (authHeader && authHeader.startsWith('Bearer ')) ? authHeader.split(' ')[1] : null;
-  const token = bearerToken || req.query?.auth_token || req.cookies?.token;
+  const token = bearerToken || req.cookies?.token;
   const expectsJson = req.originalUrl?.startsWith('/api') || req.xhr || req.headers.accept?.includes('json');
-  
+
   if (!token) {
     if (expectsJson) {
       return res.status(401).json({ error: 'Authentication required' });
@@ -23,8 +44,9 @@ async function authenticateToken(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    await ensureTokenVersionColumn();
     const [rows] = await pool.query(
-      'SELECT id, email, role, first_name, last_name, department, section, year_level, student_type, is_active, student_number FROM users WHERE id = ?',
+      'SELECT id, email, role, first_name, last_name, department, section, year_level, student_type, is_active, student_number, COALESCE(token_version, 1) AS token_version FROM users WHERE id = ?',
       [decoded.id]
     );
     if (!rows || rows.length === 0) {
@@ -34,6 +56,9 @@ async function authenticateToken(req, res, next) {
     const user = rows[0];
     if (!user.is_active) {
       throw new Error('USER_INACTIVE');
+    }
+    if (decoded.tv !== undefined && Number(decoded.tv) !== Number(user.token_version)) {
+      throw new Error('TOKEN_REVOKED');
     }
 
     if (user.role !== 'admin' && user.role !== 'superadmin' && user.role !== 'guest') {
@@ -163,8 +188,12 @@ async function optionalAuth(req, res, next) {
   if (token) {
     try {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      const [rows] = await pool.query('SELECT id, role, department, is_active FROM users WHERE id = ?', [decoded.id]);
-      if (rows && rows[0] && rows[0].is_active) {
+      await ensureTokenVersionColumn();
+      const [rows] = await pool.query(
+        'SELECT id, role, department, is_active, COALESCE(token_version, 1) AS token_version FROM users WHERE id = ?',
+        [decoded.id]
+      );
+      if (rows && rows[0] && rows[0].is_active && (decoded.tv === undefined || Number(decoded.tv) === Number(rows[0].token_version))) {
         req.user = rows[0];
       }
     } catch (e) {
@@ -174,4 +203,4 @@ async function optionalAuth(req, res, next) {
   next();
 }
 
-module.exports = { authenticateToken, requireRole, requirePermission, optionalAuth, ALL_MODULES };
+module.exports = { authenticateToken, requireRole, requirePermission, optionalAuth, ensureTokenVersionColumn, ALL_MODULES };

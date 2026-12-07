@@ -254,6 +254,8 @@ app.use((req, res, next) => {
 // ─────────────────────────────────────────────────────────────
 const WAF_PATTERNS = [
   /<script\b/i,
+  /<(?:svg|iframe|object|embed)\b/i,
+  /<[a-z][^>]*\bon\w+\s*=/i,    // quoted or unquoted HTML event handlers
   /javascript:\s*[^\s]/i,
   /on\w+\s*=\s*["'][^"']*["']/i, // inline event handlers in body
   /\bunion\s+select\b/i,
@@ -402,6 +404,20 @@ const guestLoginLimiter = rateLimit({
 });
 app.use('/api/auth/guest-login', guestLoginLimiter);
 
+const walkInTicketLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 15,
+  keyGenerator: userOrIpKey,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: skipLocalhost,
+  message: { error: 'Walk-in queue ticket limit reached. Please wait before requesting another ticket.' },
+});
+app.use('/api/queueing/tickets', (req, res, next) => {
+  if (req.method === 'POST') return walkInTicketLimiter(req, res, next);
+  next();
+});
+
 // Upload limiters — keyed per authenticated user
 const uploadLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
@@ -441,13 +457,19 @@ app.use((req, res, next) => {
 // ─────────────────────────────────────────────────────────────
 //  STATIC FILES & UPLOADS (directory listing disabled)
 // ─────────────────────────────────────────────────────────────
+const INLINE_SAFE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.mp4', '.webm', '.mov', '.m4v', '.ogv', '.mkv', '.mpeg', '.pdf']);
+function applyUploadHeaders(res, filePath) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const ext = path.extname(String(filePath || '')).toLowerCase();
+  res.setHeader('Content-Disposition', INLINE_SAFE_EXTS.has(ext) ? 'inline' : 'attachment');
+}
+
 const uploadStaticOptions = {
   maxAge: IS_PROD ? '7d' : 0,
   dotfiles: 'deny',
   index: false,
-  setHeaders: (res) => {
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Content-Disposition', 'inline');
+  setHeaders: (res, filePath) => {
+    applyUploadHeaders(res, filePath);
   },
 };
 if ((process.env.UPLOAD_DIR || '').trim()) {
@@ -473,8 +495,7 @@ app.use(
       }
       // Prevent MIME-type sniffing on uploads
       if (filePath.includes('uploads')) {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Content-Disposition', 'inline');
+        applyUploadHeaders(res, filePath);
       }
     },
   })

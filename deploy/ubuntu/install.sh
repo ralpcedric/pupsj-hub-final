@@ -87,8 +87,9 @@ c_info "Installing system packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
 apt-get install -y ca-certificates curl gnupg git build-essential openssl ufw cron \
-  python3 python3-venv python3-pip python3-dev mysql-server
-c_ok "Base packages installed"
+  fail2ban unattended-upgrades python3 python3-venv python3-pip python3-dev mysql-server
+systemctl enable --now fail2ban >/dev/null 2>&1 || true
+c_ok "Base packages installed (including fail2ban + unattended-upgrades)"
 
 PY_MINOR="$(python3 -c 'import sys; print(sys.version_info.minor)')"
 if (( PY_MINOR > 13 )); then

@@ -3,7 +3,7 @@ const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
 const { authenticateToken, requireRole, requirePermission } = require('../middleware/auth');
-const { uploadLostFound, uploadLostFoundMedia } = require('../middleware/upload');
+const { uploadLostFound, uploadLostFoundMedia, cleanupUploadedFiles } = require('../middleware/upload');
 const { rankLostFoundCandidates, computeHeuristicMatchScore } = require('../services/lostFoundMatcher');
 const { buildDeepLink, notifyAdmins, notifyUsers, notifyUser, safeNotify } = require('../services/notifications');
 const { isValidUuid, safeJsonParse, getPagination } = require('../utils/helpers');
@@ -382,17 +382,20 @@ router.post('/', authenticateToken, uploadLostFoundMedia, async (req, res) => {
   try {
     const { item_name, description, category, location_found, type, contact_info, date_lost_found } = req.body;
     if (!item_name || !description || !type || !date_lost_found || !contact_info || !contact_info.trim()) {
+      cleanupUploadedFiles(req.files);
       return res.status(400).json({ error: 'Item name, description, contact info, type, and date are required' });
     }
 
     const actualRole = req.user.actualRole || req.user.role;
     const isAdminUser = actualRole === 'admin' || actualRole === 'superadmin';
     if (!isAdminUser && type === 'found') {
+      cleanupUploadedFiles(req.files);
       return res.status(403).json({ error: 'Only administrators can report or set found items' });
     }
     if (isAdminUser && type === 'found') {
       const hasLFModule = actualRole === 'superadmin' || (Array.isArray(req.user.modules) && req.user.modules.includes('lost_found'));
       if (!hasLFModule) {
+        cleanupUploadedFiles(req.files);
         return res.status(403).json({ error: 'You do not have access to the Lost & Found module' });
       }
     }

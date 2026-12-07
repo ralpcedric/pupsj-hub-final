@@ -69,7 +69,7 @@ export function renderResetPassword() {
     <div class="form-group">
       <label>New Password</label>
       <div class="auth-password-wrapper">
-        <input type="password" class="form-input" id="rpPassword" placeholder="Min. 6 characters" autocomplete="new-password">
+        <input type="password" class="form-input" id="rpPassword" placeholder="Min. 8 characters" autocomplete="new-password">
         <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('rpPassword', this)"><i class="far fa-eye"></i></button>
       </div>
     </div>
@@ -261,9 +261,9 @@ export async function handleResetPassword(switchAuthModeCallback) {
     }
     return;
   }
-  if (password.length < 6) {
+  if (password.length < 8) {
     if (errEl) {
-      errEl.textContent = 'Password must be at least 6 characters';
+      errEl.textContent = 'Password must be at least 8 characters';
       errEl.classList.add('show');
     }
     return;

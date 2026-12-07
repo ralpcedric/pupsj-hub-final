@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
-const { authenticateToken, ALL_MODULES } = require('../middleware/auth');
+const { authenticateToken, ensureTokenVersionColumn, ALL_MODULES } = require('../middleware/auth');
 const { uploadProfile } = require('../middleware/upload');
 const { sendVerificationEmail, sendPasswordResetEmail } = require('../services/email');
 const { normalizeEmail, parseFacultyCredentials } = require('../utils/helpers');
@@ -56,6 +56,7 @@ function signUserToken(user) {
       section: user.section,
       year_level: user.year_level,
       student_type: user.student_type,
+      tv: Number(user.token_version) || 1,
     },
     process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '4h' }
@@ -99,8 +100,8 @@ router.post('/register', async (req, res) => {
     if (!student_number || !normalizedEmail || !password || !first_name || !last_name) {
       return res.status(400).json({ error: 'First name, last name, ID number, email, and password are required' });
     }
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
     }
 
     const trimmedId = student_number.trim().toUpperCase();
@@ -713,7 +714,7 @@ router.post('/reset-password', async (req, res) => {
   try {
     const { token, password } = req.body;
     if (!token || !password) return res.status(400).json({ error: 'Token and new password are required' });
-    if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
 
     const [rows] = await pool.query(
       'SELECT id, email, first_name, password_reset_expires FROM users WHERE password_reset_token = ?',
@@ -727,8 +728,9 @@ router.post('/reset-password', async (req, res) => {
     }
 
     const password_hash = await bcrypt.hash(password, 12);
+    await ensureTokenVersionColumn();
     await pool.query(
-      'UPDATE users SET password_hash = ?, password_reset_token = NULL, password_reset_expires = NULL, updated_at = NOW() WHERE id = ?',
+      'UPDATE users SET password_hash = ?, password_reset_token = NULL, password_reset_expires = NULL, token_version = COALESCE(token_version, 1) + 1, updated_at = NOW() WHERE id = ?',
       [password_hash, user.id]
     );
 

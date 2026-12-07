@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
-const { authenticateToken, requireRole, ALL_MODULES } = require('../middleware/auth');
+const { authenticateToken, requireRole, ensureTokenVersionColumn, ALL_MODULES } = require('../middleware/auth');
 const { uploadCsv, uploadSystem } = require('../middleware/upload');
 const { getFirewallStats } = require('../middleware/firewall');
 const { sendPasswordResetEmail, sendWelcomeAdminEmail } = require('../services/email');
@@ -131,7 +131,8 @@ router.patch('/users/:id/verify', authenticateToken, requireRole('superadmin'), 
 // Deactivate user
 router.patch('/users/:id/deactivate', authenticateToken, requireRole('superadmin'), async (req, res) => {
   try {
-    await pool.query('UPDATE users SET is_active = false, updated_at = NOW() WHERE id = ?', [req.params.id]);
+    await ensureTokenVersionColumn();
+    await pool.query('UPDATE users SET is_active = false, token_version = COALESCE(token_version, 1) + 1, updated_at = NOW() WHERE id = ?', [req.params.id]);
     res.json({ message: 'User deactivated' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to deactivate user' });
@@ -803,6 +804,9 @@ router.post('/create-admin', authenticateToken, requireRole('superadmin'), async
 
     if (!first_name || !email || !password) {
       return res.status(400).json({ error: 'Name, email, and password are required' });
+    }
+    if (String(password).length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
     }
 
     const normalizedEmail = email.trim().toLowerCase();

@@ -47,6 +47,7 @@ CREATE TABLE users (
     email_verification_expires DATETIME NULL,
     password_reset_token VARCHAR(255) NULL,
     password_reset_expires DATETIME NULL,
+    token_version INT NOT NULL DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

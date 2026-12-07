@@ -3,7 +3,7 @@ const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
 const { authenticateToken, requireRole, requirePermission } = require('../middleware/auth');
-const { uploadAnnouncementMedia } = require('../middleware/upload');
+const { uploadAnnouncementMedia, cleanupUploadedFiles } = require('../middleware/upload');
 const { buildDeepLink, notifyAdmins, notifyAudience, notifyUser, safeNotify } = require('../services/notifications');
 const { safeJsonParse, getActorName, getPagination } = require('../utils/helpers');
 const { canDelete, withCanDelete } = require('../utils/permissions');
@@ -118,12 +118,16 @@ router.get('/', authenticateToken, async (req, res) => {
 router.post('/', authenticateToken, uploadAnnouncementMedia, async (req, res) => {
   try {
     const { title, content, department } = req.body;
-    if (!title || !content) return res.status(400).json({ error: 'Title and content are required' });
+    if (!title || !content) {
+      cleanupUploadedFiles(req.files);
+      return res.status(400).json({ error: 'Title and content are required' });
+    }
 
     const isAdmin = req.user.role === 'admin';
     const scope = (department || 'General').trim();
 
     if (scope === 'Campus' && !['admin', 'faculty'].includes(req.user.role)) {
+      cleanupUploadedFiles(req.files);
       return res.status(403).json({ error: 'Only faculty and admins can post campus-wide announcements.' });
     }
 

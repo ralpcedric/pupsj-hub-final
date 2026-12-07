@@ -3,7 +3,7 @@ const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
 const { authenticateToken, requireRole, requirePermission } = require('../middleware/auth');
-const { uploadEventMedia } = require('../middleware/upload');
+const { uploadEventMedia, cleanupUploadedFiles } = require('../middleware/upload');
 const { buildDeepLink, notifyAdmins, notifyAudience, notifyUser, safeNotify } = require('../services/notifications');
 const { isValidUuid, safeJsonParse, getActorName } = require('../utils/helpers');
 const { canDelete, withCanDelete } = require('../utils/permissions');
@@ -163,7 +163,10 @@ router.get('/', authenticateToken, async (req, res) => {
 router.post('/', authenticateToken, requireRole('faculty', 'admin', 'student'), uploadEventMedia, async (req, res) => {
   try {
     const { title, description, location, event_date, start_time, end_time, department } = req.body;
-    if (!title || !event_date) return res.status(400).json({ error: 'Title and event date are required' });
+    if (!title || !event_date) {
+      cleanupUploadedFiles(req.files);
+      return res.status(400).json({ error: 'Title and event date are required' });
+    }
 
     const isAdmin = ['admin', 'superadmin'].includes(req.user.role);
     const isFaculty = req.user.role === 'faculty';
@@ -172,15 +175,22 @@ router.post('/', authenticateToken, requireRole('faculty', 'admin', 'student'), 
 
     if (isStudent) {
       const { page_id } = req.body;
-      if (!page_id) return res.status(403).json({ error: 'Students must select a page to post events on behalf of.' });
+      if (!page_id) {
+        cleanupUploadedFiles(req.files);
+        return res.status(403).json({ error: 'Students must select a page to post events on behalf of.' });
+      }
       const [pageCheck] = await pool.query(
         `SELECT id FROM pages WHERE id = ? AND status = 'approved' AND (owner_id = ? OR id IN (SELECT page_id FROM page_members WHERE user_id = ?))`,
         [page_id, req.user.id, req.user.id]
       );
-      if (!pageCheck?.length) return res.status(403).json({ error: 'You are not a member of that page, or the page is not approved.' });
+      if (!pageCheck?.length) {
+        cleanupUploadedFiles(req.files);
+        return res.status(403).json({ error: 'You are not a member of that page, or the page is not approved.' });
+      }
     }
 
     if (scope === 'Campus' && !isAdmin && !isFaculty) {
+      cleanupUploadedFiles(req.files);
       return res.status(403).json({ error: 'Only faculty and admins can post campus-wide events.' });
     }
 

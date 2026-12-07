@@ -72,7 +72,7 @@ export function renderRegisterFields(role) {
       <div class="form-group">
         <label>Password</label>
         <div class="auth-password-wrapper">
-          <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 characters">
+          <input type="password" class="form-input" id="regPassword" placeholder="Min. 8 characters">
           <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('regPassword', this)"><i class="far fa-eye"></i></button>
         </div>
       </div>
@@ -132,7 +132,7 @@ export function renderRegisterFields(role) {
     <div class="form-group">
       <label>Password</label>
       <div class="auth-password-wrapper">
-        <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 characters">
+        <input type="password" class="form-input" id="regPassword" placeholder="Min. 8 characters">
         <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('regPassword', this)"><i class="far fa-eye"></i></button>
       </div>
     </div>
@@ -203,9 +203,9 @@ export async function handleRegister(switchAuthModeCallback) {
     return;
   }
 
-  if (fields.password.length < 6) {
+  if (fields.password.length < 8) {
     if (errEl) {
-      errEl.textContent = 'Password must be at least 6 characters';
+      errEl.textContent = 'Password must be at least 8 characters';
       errEl.classList.add('show');
     }
     return;

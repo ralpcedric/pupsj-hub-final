@@ -24,6 +24,15 @@ const { v4: uuidv4 } = require('uuid');
 const { authenticateToken } = require('../middleware/auth');
 const { safeJsonParse } = require('../utils/helpers');
 const { AI_SIDECAR_URL, getSidecarHeaders } = require('../utils/sidecarClient');
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 const {
   DOC_SEARCH_STOP_WORDS,
   escapeLike,
@@ -2542,7 +2551,7 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
       let responseText = '';
       if (isCategoryFollowUp && lastCategoryName) {
         richHtml = `
-<div style="font-weight: 700; margin-bottom: 8px;"><i class="fas fa-folder-open" style="color: var(--maroon); margin-right: 6px;"></i> Category: ${lastCategoryName}</div>
+<div style="font-weight: 700; margin-bottom: 8px;"><i class="fas fa-folder-open" style="color: var(--maroon); margin-right: 6px;"></i> Category: ${escapeHtml(lastCategoryName)}</div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
         `;
         responseText = `Here are the files in the **${lastCategoryName}** category:`;
@@ -2558,14 +2567,14 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         richHtml += `
   <div class="doc-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm);">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3;">${doc.title}</span>
-      ${doc.category_name ? `<span style="background: rgba(136,8,8,0.08); color: var(--maroon); font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap;">${doc.category_name}</span>` : ''}
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3;">${escapeHtml(doc.title)}</span>
+      ${doc.category_name ? `<span style="background: rgba(136,8,8,0.08); color: var(--maroon); font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap;">${escapeHtml(doc.category_name)}</span>` : ''}
     </div>
-    ${doc.description ? `<p style="font-size: 11px; color: var(--text-secondary); margin: 2px 0;">${doc.description}</p>` : ''}
+    ${doc.description ? `<p style="font-size: 11px; color: var(--text-secondary); margin: 2px 0;">${escapeHtml(doc.description)}</p>` : ''}
     <div style="font-size: 10px; color: var(--text-light); margin-bottom: 6px;">
-      <i class="far fa-file"></i> ${doc.file_name} ${doc.file_size ? `· ${formatFileSize(doc.file_size)}` : ''}
+      <i class="far fa-file"></i> ${escapeHtml(doc.file_name)} ${doc.file_size ? `· ${formatFileSize(doc.file_size)}` : ''}
     </div>
-    <a href="${doc.file_url}" download="${doc.file_name}" class="btn doc-file-download-btn" onclick="window._trackDownload('${doc.id}')" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border-radius: 6px; border: 1.5px solid #880808; color: #880808; background: transparent; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; white-space: nowrap; margin-top: 4px; width: fit-content;">
+    <a href="${escapeHtml(doc.file_url)}" download="${escapeHtml(doc.file_name)}" class="btn doc-file-download-btn" onclick="window._trackDownload('${escapeHtml(doc.id)}')" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border-radius: 6px; border: 1.5px solid #880808; color: #880808; background: transparent; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; white-space: nowrap; margin-top: 4px; width: fit-content;">
       <i class="fas fa-download"></i> Download
     </a>
   </div>
@@ -2640,14 +2649,15 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
           embedRows.forEach(emb => {
             const secTitle = emb.title || `${emb.department || 'Section'} ${emb.section || ''}`;
             const subInfo = `${emb.department || ''} ${emb.section ? '· Section ' + emb.section : ''} ${emb.year_level ? '· ' + emb.year_level : ''}`;
+            const safeEmbedHref = /^https:\/\//i.test(String(emb.embed_url || '')) ? emb.embed_url : '';
             richHtml += `
   <div class="sched-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: var(--shadow-sm);">
     <div>
-      <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${secTitle}</div>
-      <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">${subInfo}</div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${escapeHtml(secTitle)}</div>
+      <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">${escapeHtml(subInfo)}</div>
     </div>
-    ${emb.embed_url ? `
-    <a href="${emb.embed_url}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 6px; background: var(--maroon); color: #fff; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap;">
+    ${safeEmbedHref ? `
+    <a href="${escapeHtml(safeEmbedHref)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 6px; background: var(--maroon); color: #fff; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap;">
       <i class="fas fa-external-link-alt"></i> View
     </a>` : ''}
   </div>
@@ -2692,13 +2702,13 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         const dayTime = `${row.day_of_week.substring(0,3)} ${formatTime(row.start_time)}-${formatTime(row.end_time)}`;
         richHtml += `
       <tr style="border-bottom: 1px solid var(--border-light);">
-        <td style="padding: 8px 10px; white-space: nowrap; font-weight: 600; color: var(--maroon);">${dayTime}</td>
+        <td style="padding: 8px 10px; white-space: nowrap; font-weight: 600; color: var(--maroon);">${escapeHtml(dayTime)}</td>
         <td style="padding: 8px 10px;">
-          <div style="font-weight: 700; color: var(--text-primary);">${row.subject_code}</div>
-          <div style="font-size: 10px; color: var(--text-secondary);">${row.subject_name}</div>
-          ${row.instructor ? `<div style="font-size: 9px; color: var(--text-light);">Inst: ${row.instructor}</div>` : ''}
+          <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(row.subject_code)}</div>
+          <div style="font-size: 10px; color: var(--text-secondary);">${escapeHtml(row.subject_name)}</div>
+          ${row.instructor ? `<div style="font-size: 9px; color: var(--text-light);">Inst: ${escapeHtml(row.instructor)}</div>` : ''}
         </td>
-        <td style="padding: 8px 10px; font-weight: 600; color: var(--text-primary);">${row.room || 'N/A'}</td>
+        <td style="padding: 8px 10px; font-weight: 600; color: var(--text-primary);">${escapeHtml(row.room || 'N/A')}</td>
       </tr>
         `;
       });
@@ -2752,11 +2762,11 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         richHtml += `
   <div class="ann-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm);">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3;">${ann.title}</span>
-      <span style="background: rgba(136,8,8,0.08); color: var(--maroon); font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap;">${ann.department}</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3;">${escapeHtml(ann.title)}</span>
+      <span style="background: rgba(136,8,8,0.08); color: var(--maroon); font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap;">${escapeHtml(ann.department)}</span>
     </div>
-    <div style="font-size: 11px; color: var(--text-light); margin-bottom: 4px;"><i class="far fa-calendar-alt"></i> ${dateStr}</div>
-    <p style="font-size: 12px; color: var(--text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;">${ann.content}</p>
+    <div style="font-size: 11px; color: var(--text-light); margin-bottom: 4px;"><i class="far fa-calendar-alt"></i> ${escapeHtml(dateStr)}</div>
+    <p style="font-size: 12px; color: var(--text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;">${escapeHtml(ann.content)}</p>
   </div>
         `;
       });
@@ -2804,10 +2814,10 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         const timeStr = ev.start_time ? formatTime(ev.start_time) : '';
         richHtml += `
   <div class="event-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm);">
-    <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${ev.title}</span>
+    <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${escapeHtml(ev.title)}</span>
     <div style="font-size: 11px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px;">
-      <div><i class="far fa-calendar-alt" style="width: 14px;"></i> ${dateStr} ${timeStr ? ' at ' + timeStr : ''}</div>
-      ${ev.location ? `<div><i class="fas fa-map-marker-alt" style="width: 14px;"></i> ${ev.location}</div>` : ''}
+      <div><i class="far fa-calendar-alt" style="width: 14px;"></i> ${escapeHtml(dateStr)} ${timeStr ? ' at ' + escapeHtml(timeStr) : ''}</div>
+      ${ev.location ? `<div><i class="fas fa-map-marker-alt" style="width: 14px;"></i> ${escapeHtml(ev.location)}</div>` : ''}
     </div>
   </div>
         `;
@@ -2908,15 +2918,15 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         const dateStr = new Date(lf.date_reported).toLocaleDateString();
         richHtml += `
   <div class="lf-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; gap: 10px; box-shadow: var(--shadow-sm);">
-    ${lf.image_url ? `<img src="${lf.image_url}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; flex-shrink: 0;">` : `<div style="width: 50px; height: 50px; background: rgba(136,8,8,0.05); color: var(--maroon); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fas fa-box-open"></i></div>`}
+    ${lf.image_url ? `<img src="${escapeHtml(lf.image_url)}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; flex-shrink: 0;">` : `<div style="width: 50px; height: 50px; background: rgba(136,8,8,0.05); color: var(--maroon); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fas fa-box-open"></i></div>`}
     <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1;">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-        <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${lf.item_name}</span>
-        <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 1px 4px; border-radius: 3px; background: ${lf.type === 'lost' ? '#fef2f2' : '#f0fdf4'}; color: ${lf.type === 'lost' ? '#ef4444' : '#22c55e'};">${lf.type}</span>
+        <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(lf.item_name)}</span>
+        <span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 1px 4px; border-radius: 3px; background: ${lf.type === 'lost' ? '#fef2f2' : '#f0fdf4'}; color: ${lf.type === 'lost' ? '#ef4444' : '#22c55e'};">${escapeHtml(lf.type)}</span>
       </div>
-      <p style="font-size: 11px; color: var(--text-secondary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${lf.description}</p>
+      <p style="font-size: 11px; color: var(--text-secondary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(lf.description)}</p>
       <div style="font-size: 10px; color: var(--text-light); margin-top: 2px;">
-        <i class="fas fa-map-marker-alt"></i> ${lf.location_found || 'N/A'} · ${dateStr}
+        <i class="fas fa-map-marker-alt"></i> ${escapeHtml(lf.location_found || 'N/A')} · ${escapeHtml(dateStr)}
       </div>
     </div>
   </div>
@@ -2977,11 +2987,11 @@ async function processChatMessage(user, rawMessage, history = [], opts = {}) {
         richHtml += `
   <div class="faculty-chat-card" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm);">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${facName}</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${escapeHtml(facName)}</span>
       ${getStatusBadge(f.faculty_status)}
     </div>
-    <div style="font-size: 11px; color: var(--text-secondary);">${facDept} ${roomStr ? '· ' + roomStr : ''}</div>
-    ${f.faculty_status_note ? `<div style="font-size: 11px; color: var(--text-light); margin-top: 2px;"><i class="far fa-sticky-note"></i> ${f.faculty_status_note}</div>` : ''}
+    <div style="font-size: 11px; color: var(--text-secondary);">${escapeHtml(facDept)} ${roomStr ? '· ' + escapeHtml(roomStr) : ''}</div>
+    ${f.faculty_status_note ? `<div style="font-size: 11px; color: var(--text-light); margin-top: 2px;"><i class="far fa-sticky-note"></i> ${escapeHtml(f.faculty_status_note)}</div>` : ''}
   </div>
         `;
       });
