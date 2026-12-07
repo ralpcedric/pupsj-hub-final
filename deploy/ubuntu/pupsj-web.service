@@ -1,0 +1,26 @@
+[Unit]
+Description=PUPSJ HUB - Node.js web server
+After=network-online.target mysql.service pupsj-ai.service
+Wants=network-online.target pupsj-ai.service
+Requires=mysql.service
+
+[Service]
+Type=simple
+User=pupsj
+Group=pupsj
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=/usr/bin/node BACKEND/server.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=__APP_DIR__ /srv/pupsj
+
+[Install]
+WantedBy=multi-user.target

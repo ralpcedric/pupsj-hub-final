@@ -1,0 +1,6 @@
+# PUPSJ HUB - nightly MySQL backup (installed to /etc/cron.d/pupsj-backup)
+# Runs scripts/backup-db.js as the pupsj user at 02:00. Output: BACKUP_DIR in .env
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+0 2 * * * pupsj cd __APP_DIR__ && /usr/bin/node scripts/backup-db.js >> /var/log/pupsj-backup.log 2>&1

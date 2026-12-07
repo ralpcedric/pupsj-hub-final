@@ -1,0 +1,28 @@
+[Unit]
+Description=PUPSJ HUB - Python AI sidecar (FastAPI / uvicorn, CPU)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pupsj
+Group=pupsj
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__APP_DIR__/.env
+# start-ai.js finds ai/.venv/bin/python and launches uvicorn on 127.0.0.1:8001
+ExecStart=/usr/bin/node scripts/start-ai.js
+Restart=always
+RestartSec=10
+# Loading the embedding + CLIP models on CPU can take a while on first boot
+TimeoutStartSec=300
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=__APP_DIR__ /srv/pupsj /opt/pupsj/.cache
+
+[Install]
+WantedBy=multi-user.target
