@@ -19167,3 +19167,41 @@ html[data-theme="dark"] .auth-legal-consent a:hover {
     max-width: 100% !important;
   }
 }
+
+/* 10. Profile Main Column & Change Password Form Polish */
+.profile-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.profile-page .auth-password-wrapper .form-input {
+  padding-right: 42px !important;
+}
+.profile-page .toggle-password-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  line-height: 1;
+}
+html[data-theme="dark"] .profile-page .toggle-password-btn {
+  color: #a3a3a3;
+}
+html[data-theme="dark"] .profile-page .toggle-password-btn:hover {
+  color: #ffffff;
+}
+.pf-password-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 500;
+}
+html[data-theme="dark"] .pf-password-error {
+  background: #2c1414;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}

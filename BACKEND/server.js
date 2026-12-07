@@ -391,6 +391,7 @@ app.use('/api/auth/register', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/verify-email', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/forgot-password', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/reset-password', authLimiter, authIpBurstLimiter);
+app.use('/api/auth/change-password', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/resend-verification', authLimiter, authIpBurstLimiter);
 
 const guestLoginLimiter = rateLimit({

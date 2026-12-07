@@ -959,6 +959,7 @@ let notificationsPollTimer = null;
             `}
             <div class="nav-item" data-page="chatbot"><i class="fas fa-robot"></i> PUPBot</div>
             <div class="nav-item" data-page="documents"><i class="fas fa-folder-open"></i> Document Templates</div>
+            ${isGuest ? '' : `<div class="nav-item" data-page="profile"><i class="fas fa-user-cog"></i> Profile & Security</div>`}
           ` : `
             <div class="nav-section-label">Main</div>
             <div class="nav-item active" data-page="announcements"><i class="fas fa-bullhorn"></i> Announcements <span class="nav-badge is-hidden" id="badge-announcements">0</span></div>
@@ -974,10 +975,11 @@ let notificationsPollTimer = null;
             `}
             <div class="nav-item" data-page="chatbot"><i class="fas fa-robot"></i> PUPBot</div>
             <div class="nav-item" data-page="documents"><i class="fas fa-folder-open"></i> Document Templates</div>
+            ${isGuest ? '' : `<div class="nav-item" data-page="profile"><i class="fas fa-user-cog"></i> Profile & Security</div>`}
           `}
         </div>
         <div class="sidebar-footer">
-          <div class="sidebar-user">
+          <div class="sidebar-user" title="My Profile &amp; Change Password">
             <div class="sidebar-avatar">${u.profile_image ? `<img src="${escHtml(u.profile_image)}" alt="avatar">` : escHtml(getInitials(isAdmin ? u.first_name : u.first_name + ' ' + u.last_name))}</div>
             <div class="sidebar-user-info">
               <div class="sidebar-user-name">${escHtml(isAdmin ? u.first_name : u.first_name + ' ' + u.last_name)}</div>
@@ -9629,58 +9631,104 @@ let notificationsPollTimer = null;
           </div>
         </div>
 
-        <!-- 2-column layout: form + sidebar -->
+        <!-- 2-column layout: main column + sidebar -->
         <div class="profile-layout">
-          <!-- Personal Information card -->
-          <div class="card profile-section">
-            <div class="profile-section-header">
-              <i class="fas fa-user-edit" style="color:var(--maroon);"></i>
-              <span>Personal Information</span>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">${isAdmin ? 'Display Name' : 'First Name'}</label>
-                <input type="text" class="form-input" id="pfFirst" value="${escHtml(p.first_name || '')}" placeholder="${isAdmin ? 'Display name' : 'First name'}">
+          <div class="profile-main-col">
+            <!-- Personal Information card -->
+            <div class="card profile-section">
+              <div class="profile-section-header">
+                <i class="fas fa-user-edit" style="color:var(--maroon);"></i>
+                <span>Personal Information</span>
               </div>
-              ${!isAdmin ? `
-              <div class="form-group">
-                <label class="form-label">Last Name</label>
-                <input type="text" class="form-input" id="pfLast" value="${escHtml(p.last_name || '')}">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">${isAdmin ? 'Display Name' : 'First Name'}</label>
+                  <input type="text" class="form-input" id="pfFirst" value="${escHtml(p.first_name || '')}" placeholder="${isAdmin ? 'Display name' : 'First name'}">
+                </div>
+                ${!isAdmin ? `
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-input" id="pfLast" value="${escHtml(p.last_name || '')}">
+                </div>` : ''}
+              </div>
+
+              ${(p.role === 'student') ? `
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <select class="form-input form-select" id="pfDept">
+                    ${departments.filter(d => !['All','General','Campus'].includes(d)).map(d => `<option value="${d}" ${p.department===d?'selected':''}>${d}</option>`).join('')}
+                  </select>
+                </div>
               </div>` : ''}
+
+              ${p.role === 'student' ? `
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Year Level</label>
+                  <div class="form-input pf-readonly">${escHtml(p.year_level || '—')}</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Section</label>
+                  <div class="form-input pf-readonly">${escHtml(p.section || '—')}</div>
+                </div>
+              </div>` : ''}
+
+              ${(p.role === 'faculty' || isAdmin) ? `
+              <div class="form-group">
+                <label class="form-label">Position / Title</label>
+                <input type="text" class="form-input" id="pfPosition" placeholder="e.g., Associate Professor" value="${escHtml(p.position || '')}">
+              </div>` : ''}
+
+              <button class="btn btn-primary profile-save-btn" id="pfSaveBtn">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
             </div>
 
-            ${(p.role === 'student') ? `
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Department</label>
-                <select class="form-input form-select" id="pfDept">
-                  ${departments.filter(d => !['All','General','Campus'].includes(d)).map(d => `<option value="${d}" ${p.department===d?'selected':''}>${d}</option>`).join('')}
-                </select>
+            <!-- Change Password card (all account roles) -->
+            <div class="card profile-section" id="pfSecurityCard">
+              <div class="profile-section-header">
+                <i class="fas fa-lock" style="color:var(--maroon);"></i>
+                <span>Change Password</span>
               </div>
-            </div>` : ''}
-
-            ${p.role === 'student' ? `
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Year Level</label>
-                <div class="form-input pf-readonly">${escHtml(p.year_level || '—')}</div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Section</label>
-                <div class="form-input pf-readonly">${escHtml(p.section || '—')}</div>
-              </div>
-            </div>` : ''}
-
-            ${(p.role === 'faculty' || isAdmin) ? `
-            <div class="form-group">
-              <label class="form-label">Position / Title</label>
-              <input type="text" class="form-input" id="pfPosition" placeholder="e.g., Associate Professor" value="${escHtml(p.position || '')}">
-            </div>` : ''}
-
-            <button class="btn btn-primary profile-save-btn" id="pfSaveBtn">
-              <i class="fas fa-save"></i> Save Changes
-            </button>
+              <p class="profile-section-desc">Update your account password. Changing it will automatically sign out your other active sessions.</p>
+              <div class="pf-password-error is-hidden" id="pfPassError"></div>
+              <form id="pfPasswordForm" autocomplete="off">
+                <div class="form-group">
+                  <label class="form-label" for="pfCurrentPass">Current Password</label>
+                  <div class="auth-password-wrapper">
+                    <input type="password" class="form-input" id="pfCurrentPass" placeholder="Enter your current password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('pfCurrentPass', this)" aria-label="Show or hide current password">
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="pfNewPass">New Password</label>
+                    <div class="auth-password-wrapper">
+                      <input type="password" class="form-input" id="pfNewPass" placeholder="Min. 8 characters" minlength="8" autocomplete="new-password" required>
+                      <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('pfNewPass', this)" aria-label="Show or hide new password">
+                        <i class="far fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="pfConfirmPass">Confirm New Password</label>
+                    <div class="auth-password-wrapper">
+                      <input type="password" class="form-input" id="pfConfirmPass" placeholder="Re-enter new password" minlength="8" autocomplete="new-password" required>
+                      <button type="button" class="toggle-password-btn" onclick="window._togglePasswordVisibility('pfConfirmPass', this)" aria-label="Show or hide confirm password">
+                        <i class="far fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary profile-save-btn" id="pfChangePassBtn">
+                  <i class="fas fa-key"></i> Update Password
+                </button>
+              </form>
+            </div>
           </div>
 
 
@@ -9821,6 +9869,77 @@ let notificationsPollTimer = null;
         renderProfilePage();
       } catch (err) { showToast(err.message, 'error'); }
     };
+
+    // Change password
+    const passForm = document.getElementById('pfPasswordForm');
+    if (passForm) {
+      passForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const curEl = document.getElementById('pfCurrentPass');
+        const newEl = document.getElementById('pfNewPass');
+        const confEl = document.getElementById('pfConfirmPass');
+        const errEl = document.getElementById('pfPassError');
+        const btnEl = document.getElementById('pfChangePassBtn');
+
+        const setPassErr = (msg) => {
+          if (!errEl) return;
+          if (msg) {
+            errEl.textContent = msg;
+            errEl.classList.remove('is-hidden');
+            errEl.style.display = 'block';
+          } else {
+            errEl.textContent = '';
+            errEl.classList.add('is-hidden');
+            errEl.style.display = 'none';
+          }
+        };
+
+        const currentPassword = curEl ? curEl.value : '';
+        const newPassword = newEl ? newEl.value : '';
+        const confirmPassword = confEl ? confEl.value : '';
+
+        setPassErr('');
+        if (!currentPassword || !newPassword || !confirmPassword) {
+          return setPassErr('Please fill in all password fields.');
+        }
+        if (newPassword.length < 8) {
+          return setPassErr('New password must be at least 8 characters.');
+        }
+        if (newPassword.length > 128) {
+          return setPassErr('New password must be 128 characters or fewer.');
+        }
+        if (newPassword !== confirmPassword) {
+          return setPassErr('New password and confirmation do not match.');
+        }
+        if (newPassword === currentPassword) {
+          return setPassErr('New password must be different from your current password.');
+        }
+
+        const origHtml = btnEl.innerHTML;
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+        try {
+          const data = await api('/api/auth/change-password', {
+            method: 'POST',
+            body: JSON.stringify({ currentPassword, newPassword }),
+          });
+          if (data?.token) {
+            sessionStorage.setItem('pupsj_token', data.token);
+          }
+          if (curEl) curEl.value = '';
+          if (newEl) newEl.value = '';
+          if (confEl) confEl.value = '';
+          passForm.querySelectorAll('input').forEach(inp => { inp.type = 'password'; });
+          passForm.querySelectorAll('.toggle-password-btn i').forEach(ic => { ic.className = 'far fa-eye'; });
+          showToast(data?.message || 'Password updated successfully!', 'success');
+        } catch (err) {
+          setPassErr(err.message || 'Failed to update password.');
+        } finally {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+        }
+      };
+    }
 
   }
 

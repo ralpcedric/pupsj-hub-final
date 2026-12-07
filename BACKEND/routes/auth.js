@@ -741,6 +741,67 @@ router.post('/reset-password', async (req, res) => {
   }
 });
 
+// ── Change Password (authenticated user) ─────────────────────────────────
+router.post('/change-password', authenticateToken, async (req, res) => {
+  try {
+    if (req.user.role === 'guest') {
+      return res.status(403).json({ error: 'Guest sessions cannot change passwords' });
+    }
+
+    const { currentPassword, newPassword } = req.body || {};
+    if (typeof currentPassword !== 'string' || !currentPassword || typeof newPassword !== 'string' || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required' });
+    }
+    if (newPassword.length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters' });
+    }
+    if (newPassword.length > 128) {
+      return res.status(400).json({ error: 'New password must be 128 characters or fewer' });
+    }
+    if (newPassword === currentPassword) {
+      return res.status(400).json({ error: 'New password must be different from your current password' });
+    }
+
+    await ensureTokenVersionColumn();
+    const [rows] = await pool.query(
+      `SELECT id, student_number, email, role, first_name, middle_initial, last_name,
+              department, section, year_level, student_type, password_hash, token_version, is_active
+       FROM users WHERE id = ?`,
+      [req.user.id]
+    );
+    if (!rows.length || !rows[0].is_active) {
+      return res.status(404).json({ error: 'Account not found or inactive' });
+    }
+
+    const user = rows[0];
+    const validPassword = await bcrypt.compare(currentPassword, user.password_hash);
+    if (!validPassword) {
+      return res.status(401).json({ error: 'Current password is incorrect' });
+    }
+
+    const password_hash = await bcrypt.hash(newPassword, 12);
+    const nextTokenVersion = (Number(user.token_version) || 1) + 1;
+    await pool.query(
+      `UPDATE users
+       SET password_hash = ?, password_reset_token = NULL, password_reset_expires = NULL,
+           token_version = ?, updated_at = NOW()
+       WHERE id = ?`,
+      [password_hash, nextTokenVersion, user.id]
+    );
+
+    const newToken = signUserToken({ ...user, token_version: nextTokenVersion });
+    setAuthCookie(res, newToken);
+
+    console.log(`[Auth] Password changed for ${user.role}: ${user.email}`);
+    res.json({
+      message: 'Password changed successfully. Other active sessions have been signed out.',
+      token: newToken,
+    });
+  } catch (err) {
+    return handleAuthError(err, res, 'Failed to change password');
+  }
+});
+
 // ── Resend Verification Email ────────────────────────────────────────────
 router.post('/resend-verification', async (req, res) => {
   try {
