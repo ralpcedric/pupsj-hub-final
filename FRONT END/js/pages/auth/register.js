@@ -154,6 +154,10 @@ export function renderRegister() {
     <div id="regFieldsContainer">
       ${renderRegisterFields('student')}
     </div>
+    <label class="auth-consent-row">
+      <input type="checkbox" id="regPrivacyConsent">
+      <span>I have read and agree to the <a href="#" onclick="event.preventDefault(); window._openLegalModal('privacy')">Privacy Policy (RA 10173)</a> and <a href="#" onclick="event.preventDefault(); window._openLegalModal('terms')">Terms of Use</a>.</span>
+    </label>
     <button class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> Create Account</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
       <p class="auth-switch" style="margin:0;">Already have an account? <a id="switchToLogin">Sign In</a></p>
@@ -206,6 +210,15 @@ export async function handleRegister(switchAuthModeCallback) {
   if (fields.password.length < 8) {
     if (errEl) {
       errEl.textContent = 'Password must be at least 8 characters';
+      errEl.classList.add('show');
+    }
+    return;
+  }
+
+  const consentBox = document.getElementById('regPrivacyConsent');
+  if (consentBox && !consentBox.checked) {
+    if (errEl) {
+      errEl.textContent = 'Please agree to the Privacy Policy and Terms of Use to create an account';
       errEl.classList.add('show');
     }
     return;

@@ -329,8 +329,13 @@ export function renderLandingPage() {
 
         <!-- FOOTER -->
         <footer class="landing-footer">
-          <div class="footer-container">
+          <div class="footer-container landing-footer-inner">
             <p>${escHtml(state.systemSettings?.landing_footer_text || '© 2026 PUPSJ HUB. All Rights Reserved. Dedicated to Academic Excellence.')}</p>
+            <div class="landing-footer-links">
+              <a href="#" onclick="event.preventDefault(); window._openLegalModal('privacy')">Privacy Policy (RA 10173)</a>
+              <span aria-hidden="true">·</span>
+              <a href="#" onclick="event.preventDefault(); window._openLegalModal('terms')">Terms of Use</a>
+            </div>
           </div>
         </footer>
       </div>

@@ -1,4 +1,5 @@
 import { openCampusKioskMap } from './core/campus_kiosk_map.js?v=20261113_v23';
+import { openLegalModal } from './pages/legal/legal.js';
 /* ============================================
    PUPSJ HUB - Single Page Application
    ============================================ */
