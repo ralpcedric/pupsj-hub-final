@@ -911,8 +911,8 @@ let notificationsPollTimer = null;
 
     const roleLabel = u.role === 'superadmin' ? 'Super Admin' : (u.role === 'admin' ? 'Admin' : u.role.charAt(0).toUpperCase() + u.role.slice(1));
     const roleBadgeHtml = u.role === 'superadmin'
-      ? `<div class="sidebar-user-role" style="color:#B8860B;font-weight:700;"><i class="fas fa-crown" style="color:#B8860B;margin-right:2px;"></i> ${roleLabel}${u.department ? ' · ' + u.department : ''}</div>`
-      : `<div class="sidebar-user-role">${roleLabel}${u.department ? ' · ' + u.department : ''}</div>`;
+      ? `<div class="sidebar-user-role" style="color:#B8860B;font-weight:700;"><i class="fas fa-crown" style="color:#B8860B;margin-right:2px;"></i> ${escHtml(roleLabel)}${u.department ? ' · ' + escHtml(u.department) : ''}</div>`
+      : `<div class="sidebar-user-role">${escHtml(roleLabel)}${u.department ? ' · ' + escHtml(u.department) : ''}</div>`;
 
     return `
     <div class="app-layout">
@@ -977,9 +977,9 @@ let notificationsPollTimer = null;
         </div>
         <div class="sidebar-footer">
           <div class="sidebar-user">
-            <div class="sidebar-avatar">${u.profile_image ? `<img src="${u.profile_image}" alt="avatar">` : getInitials(isAdmin ? u.first_name : u.first_name + ' ' + u.last_name)}</div>
+            <div class="sidebar-avatar">${u.profile_image ? `<img src="${escHtml(u.profile_image)}" alt="avatar">` : escHtml(getInitials(isAdmin ? u.first_name : u.first_name + ' ' + u.last_name))}</div>
             <div class="sidebar-user-info">
-              <div class="sidebar-user-name">${isAdmin ? u.first_name : u.first_name + ' ' + u.last_name}</div>
+              <div class="sidebar-user-name">${escHtml(isAdmin ? u.first_name : u.first_name + ' ' + u.last_name)}</div>
               ${roleBadgeHtml}
             </div>
             <i class="fas fa-sign-out-alt sidebar-logout" id="logoutBtn" title="Logout"></i>
@@ -1586,7 +1586,7 @@ let notificationsPollTimer = null;
       // Kick off real-time locator
       startLocatorPolling();
     } catch (err) {
-      pageArea.querySelector('.page-content').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Failed to load</h3><p>${err.message}</p></div>`;
+      pageArea.querySelector('.page-content').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Failed to load</h3><p>${escHtml(err.message)}</p></div>`;
     }
   }
 
@@ -3777,11 +3777,11 @@ let notificationsPollTimer = null;
       ? `<span class="page-rejected-badge"><i class="fas fa-times-circle"></i> Rejected</span>`
       : '';
     return `
-      <div class="page-card" onclick="window._openPageProfile('${p.id}')">
+      <div class="page-card" onclick="window._openPageProfile('${escHtml(p.id)}')">
         <div class="page-card-cover">
-          ${p.cover_image ? `<img src="${p.cover_image}" alt="">` : ''}
+          ${p.cover_image ? `<img src="${escHtml(p.cover_image)}" alt="">` : ''}
           <div class="page-card-logo" style="${p.logo_image ? '' : `background:${_c};`}">
-            ${p.logo_image ? `<img src="${p.logo_image}" alt="">` : (p.name ? p.name.charAt(0).toUpperCase() : 'P')}
+            ${p.logo_image ? `<img src="${escHtml(p.logo_image)}" alt="">` : escHtml(p.name ? p.name.charAt(0).toUpperCase() : 'P')}
           </div>
         </div>
         <div class="page-card-body">
@@ -3791,7 +3791,7 @@ let notificationsPollTimer = null;
         </div>
         <div class="page-card-footer">
           <div class="page-card-owner"><i class="fas fa-user"></i> ${escHtml(p.owner_name || 'Unknown')}</div>
-          <span>${p.owner_department || ''}</span>
+          <span>${escHtml(p.owner_department || '')}</span>
         </div>
       </div>`;
   }
@@ -10536,7 +10536,7 @@ let notificationsPollTimer = null;
       pageLoadedAt.documents = Date.now();
       renderDocumentsPage();
     } catch (err) {
-      pageArea.querySelector('.page-content').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Failed to load</h3><p>${err.message}</p></div>`;
+      pageArea.querySelector('.page-content').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Failed to load</h3><p>${escHtml(err.message)}</p></div>`;
     }
   }
 

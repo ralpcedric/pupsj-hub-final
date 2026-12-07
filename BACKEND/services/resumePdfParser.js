@@ -1,12 +1,10 @@
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const crypto = require('crypto');
-const { execFile } = require('child_process');
-const { promisify } = require('util');
-const { AI_SIDECAR_URL, getSidecarHeaders } = require('../utils/sidecarClient');
-
-const execFileAsync = promisify(execFile);
+const {
+  AI_SIDECAR_URL,
+  getSidecarHeaders,
+  assertValidPdfBuffer,
+  runLocalPythonPdfScript,
+  callGeminiStructuredJson,
+} = require('./pdfExtractHelper');
 
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const PORTFOLIO_KEYS = ['research', 'trainings', 'extension', 'awards'];
@@ -169,58 +167,13 @@ function normalizeResumeCredentials(raw) {
   return { normalized, fieldsFound, portfolioCount };
 }
 
-function getLocalPythonBin() {
-  const candidates = [
-    path.resolve(__dirname, '../../ai/.venv/Scripts/python.exe'),
-    path.resolve(__dirname, '../../ai/.venv/bin/python'),
-    'python',
-  ];
-  for (const bin of candidates) {
-    if (bin === 'python' || fs.existsSync(bin)) return bin;
-  }
-  return 'python';
-}
-
 async function extractRawTextWithLocalPython(pdfBuffer) {
-  const tmpPath = path.join(os.tmpdir(), `pupsj_resume_${crypto.randomBytes(6).toString('hex')}.pdf`);
-  const script = [
-    'import json, sys, fitz',
-    'doc = fitz.open(sys.argv[1])',
-    'pages, links, seen = [], [], set()',
-    'for i in range(min(len(doc), 15)):',
-    '  p = doc[i]',
-    '  t = (p.get_text("text") or "").strip()',
-    '  if t: pages.append(t)',
-    '  for l in p.get_links() or []:',
-    '    u = (l.get("uri") or "").strip()',
-    '    if u.lower().startswith(("http://", "https://")) and u not in seen:',
-    '      seen.add(u)',
-    '      a = ""',
-    '      try:',
-    '        r = l.get("from")',
-    '        if r: a = " ".join((p.get_textbox(r) or "").split())[:180]',
-    '      except Exception: pass',
-    '      links.append({"uri": u, "anchor": a})',
-    'doc.close()',
-    'full = "\\n\\n".join(pages)[:35000]',
-    'print(json.dumps({"has_text": bool(full.strip()), "text": full, "links": links[:50]}))',
-  ].join('\n');
-
-  try {
-    await fs.promises.writeFile(tmpPath, pdfBuffer);
-    const { stdout } = await execFileAsync(getLocalPythonBin(), ['-c', script, tmpPath], {
-      timeout: 10000,
-      maxBuffer: 2 * 1024 * 1024,
-    });
-    const parsed = JSON.parse(stdout || '{}');
-    return {
-      has_text: Boolean(parsed.has_text),
-      text: String(parsed.text || ''),
-      links: Array.isArray(parsed.links) ? parsed.links : [],
-    };
-  } finally {
-    fs.promises.unlink(tmpPath).catch(() => {});
-  }
+  const parsed = await runLocalPythonPdfScript(pdfBuffer, 'resume', 'pupsj_resume');
+  return {
+    has_text: Boolean(parsed.has_text),
+    text: String(parsed.text || ''),
+    links: Array.isArray(parsed.links) ? parsed.links : [],
+  };
 }
 
 async function extractPdfTextAndLinks(pdfBuffer, filename = 'resume.pdf') {

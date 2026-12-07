@@ -85,7 +85,7 @@ This document provides a comprehensive overview of the programming languages, AI
 * `joblib` (v1.4.2) — Model serialization and `.pkl` persistence.
 * `rank-bm25` (v0.2.2) — BM25 probabilistic relevance ranking.
 * `sentence-transformers` (>=2.7.0) — Deep learning dense vector embeddings.
-* `pymupdf` (v1.25.5) — PDF text and layout extraction from handbooks.
+* `pypdf` (>=5.1.0) & `pdfplumber` (>=0.11.4) — Permissively licensed (BSD-3-Clause / MIT) PDF text, hyperlink, and table extraction.
 * `Pillow` (>=10.4.0) — Image processing for vision inference.
 * `httpx` (v0.27.2) — Async HTTP client for external API communications.
 * `pydantic` (v2.10.3) — Strict type validation and JSON serialization.

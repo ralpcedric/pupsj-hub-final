@@ -18,6 +18,7 @@ const { FRONTEND_DIR, getUploadRoot } = require('./utils/uploadPaths');
 const { MAX_VIDEO_MB } = require('./middleware/upload');
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
@@ -385,9 +386,21 @@ const authIpBurstLimiter = rateLimit({
 });
 app.use('/api/auth/login', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/register', authLimiter, authIpBurstLimiter);
+app.use('/api/auth/verify-email', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/forgot-password', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/reset-password', authLimiter, authIpBurstLimiter);
 app.use('/api/auth/resend-verification', authLimiter, authIpBurstLimiter);
+
+const guestLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  keyGenerator: ipKey,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: skipLocalhost,
+  message: { error: 'Too many guest session requests — try again in 15 minutes.' },
+});
+app.use('/api/auth/guest-login', guestLoginLimiter);
 
 // Upload limiters — keyed per authenticated user
 const uploadLimiter = rateLimit({

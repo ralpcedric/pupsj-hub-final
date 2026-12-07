@@ -30,11 +30,12 @@ function assertValidPdfBuffer(pdfBuffer) {
   }
 }
 
-async function runLocalPythonPdfScript(pdfBuffer, scriptLines, tmpPrefix = 'pupsj_pdf') {
+async function runLocalPythonPdfScript(pdfBuffer, mode, tmpPrefix = 'pupsj_pdf') {
   const tmpPath = path.join(os.tmpdir(), `${tmpPrefix}_${crypto.randomBytes(6).toString('hex')}.pdf`);
+  const scriptPath = path.resolve(__dirname, '../../ai/pdf_utils.py');
   try {
     await fs.promises.writeFile(tmpPath, pdfBuffer);
-    const { stdout } = await execFileAsync(getLocalPythonBin(), ['-c', scriptLines.join('\n'), tmpPath], {
+    const { stdout } = await execFileAsync(getLocalPythonBin(), [scriptPath, mode, tmpPath], {
       timeout: 15000,
       maxBuffer: 4 * 1024 * 1024,
     });

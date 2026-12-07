@@ -166,7 +166,7 @@ router.post('/users/:id/reset-password', authenticateToken, requireRole('superad
     res.json({ message: `Password reset link sent to ${user.email}` });
   } catch (err) {
     console.error('Admin reset password error:', err);
-    res.status(500).json({ error: 'Failed to send password reset email: ' + err.message });
+    res.status(500).json({ error: process.env.NODE_ENV === 'production' ? 'Failed to send password reset email' : `Failed to send password reset email: ${err.message}` });
   }
 });
 
@@ -635,20 +635,29 @@ router.get('/system-settings', authenticateToken, requireRole('admin'), async (r
 
 router.post('/system-settings', authenticateToken, requireRole('admin'), async (req, res) => {
   const settings = req.body;
-  if (!settings || typeof settings !== 'object') {
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
     return res.status(400).json({ error: 'Settings object is required' });
+  }
+  const entries = Object.entries(settings);
+  if (entries.length === 0 || entries.length > 50) {
+    return res.status(400).json({ error: 'Invalid settings payload' });
+  }
+  for (const [key] of entries) {
+    if (!/^[a-z0-9_]{2,64}$/.test(key) || key === '__proto__' || key === 'constructor' || key === 'prototype') {
+      return res.status(400).json({ error: `Invalid setting key: ${key}` });
+    }
   }
 
   const client = await pool.getConnection();
   try {
     await client.beginTransaction();
-    for (const [key, value] of Object.entries(settings)) {
+    for (const [key, value] of entries) {
       await client.query(`
         INSERT INTO system_settings (\`key\`, value, updated_at)
         VALUES (?, ?, NOW())
         ON DUPLICATE KEY UPDATE
         value = VALUES(value), updated_at = NOW()
-      `, [key, String(value)]);
+      `, [key, String(value ?? '')]);
     }
     await client.commit();
     res.json({ message: 'System settings updated successfully' });

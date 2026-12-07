@@ -4,6 +4,7 @@
 
 import { state, yearLevels, sectionOptions, studentTypes, DEFAULT_PROGRAMS, setPrograms } from '../../core/state.js';
 import { api, showToast } from '../../core/api.js';
+import { escHtml } from '../../core/utils.js';
 
 export async function ensureFreshPrograms() {
   try {
@@ -14,7 +15,7 @@ export async function ensureFreshPrograms() {
       if (sel) {
         const cur = sel.value;
         const list = (state.programs && state.programs.length > 0) ? state.programs : DEFAULT_PROGRAMS;
-        sel.innerHTML = `<option value="">Select course</option>` + list.map(p => `<option value="${p}"${p === cur ? ' selected' : ''}>${p}</option>`).join('');
+        sel.innerHTML = `<option value="">Select course</option>` + list.map(p => `<option value="${escHtml(p)}"${p === cur ? ' selected' : ''}>${escHtml(p)}</option>`).join('');
       }
     }
   } catch (_) {}
@@ -25,7 +26,7 @@ export function updateSectionOptions(selectedYear) {
   if (!sectionEl) return;
   const yearPrefix = selectedYear ? selectedYear.charAt(0) : '';
   const filtered = sectionOptions.filter(s => yearPrefix ? s.startsWith(`${yearPrefix}-`) : false);
-  sectionEl.innerHTML = `<option value="">Select section</option>${filtered.map(s => `<option value="${s}">${s}</option>`).join('')}`;
+  sectionEl.innerHTML = `<option value="">Select section</option>${filtered.map(s => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join('')}`;
   sectionEl.disabled = !yearPrefix;
   if (yearPrefix && !filtered.includes(sectionEl.value)) {
     sectionEl.value = '';

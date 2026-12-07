@@ -3,10 +3,15 @@ const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
 const { authenticateToken } = require('../middleware/auth');
+const { isAllowedEmbedUrl } = require('../utils/embedUrl');
 
 // GET section schedules
 router.get('/', authenticateToken, async (req, res) => {
   try {
+    if (req.user.role === 'guest') {
+      return res.json([]);
+    }
+
     // ── STUDENT: only their own matching section schedule ────────
     if (req.user.role === 'student') {
       const [profileRows] = await pool.query(
@@ -58,6 +63,9 @@ router.get('/', authenticateToken, async (req, res) => {
     }
 
     // ── ADMIN: full list with optional filters ────────
+    if (!['admin', 'superadmin'].includes(req.user.role)) {
+      return res.status(403).json({ error: 'Access denied' });
+    }
     const { department, year_level, section } = req.query;
     let query = `
       SELECT ss.*, 
@@ -89,6 +97,11 @@ router.post('/', authenticateToken, async (req, res) => {
   }
   const { target_type, faculty_id, department, year_level, section, title, embed_url } = req.body;
   if (!embed_url || !title) return res.status(400).json({ error: 'Title and Embed URL are required' });
+  if (!isAllowedEmbedUrl(String(embed_url).trim())) {
+    return res.status(400).json({
+      error: 'Only Google (Docs/Sheets/Calendar/Drive), Canva, or Microsoft (OneDrive/Office/Sway) HTTPS links are allowed.'
+    });
+  }
 
   try {
     const newId = uuidv4();
@@ -96,7 +109,7 @@ router.post('/', authenticateToken, async (req, res) => {
       `INSERT INTO section_schedule_embeds 
        (id, target_type, faculty_id, department, year_level, section, title, embed_url, posted_by)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [newId, target_type || 'section', faculty_id || null, department || null, year_level || null, section || null, title, embed_url, req.user.id]
+      [newId, target_type || 'section', faculty_id || null, department || null, year_level || null, section || null, title, String(embed_url).trim(), req.user.id]
     );
     const [createdRows] = await pool.query('SELECT * FROM section_schedule_embeds WHERE id = ?', [newId]);
     res.status(201).json(createdRows[0]);

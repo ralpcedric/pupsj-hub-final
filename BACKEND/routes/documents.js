@@ -726,7 +726,8 @@ router.post('/chunk/complete', authenticateToken, requireRole('admin', 'faculty'
     if (assembledPath && fs.existsSync(assembledPath)) {
       try { fs.unlinkSync(assembledPath); } catch (_) {}
     }
-    res.status(err.status || 500).json({ error: err.message || 'Failed to finalize chunked upload.' });
+    const safeMsg = err.status ? err.message : (process.env.NODE_ENV === 'production' ? 'Failed to finalize chunked upload.' : (err.message || 'Failed to finalize chunked upload.'));
+    res.status(err.status || 500).json({ error: safeMsg });
   } finally {
     client.release();
     if (chunkDir && fs.existsSync(chunkDir)) {
@@ -754,7 +755,8 @@ router.post('/', authenticateToken, requireRole('admin', 'faculty'), uploadDocum
   } catch (err) {
     try { await client.rollback(); } catch (_) {}
     if (!err.status) console.error('Upload document error:', err);
-    res.status(err.status || 500).json({ error: err.message || 'Failed to upload document' });
+    const safeMsg = err.status ? err.message : (process.env.NODE_ENV === 'production' ? 'Failed to upload document' : (err.message || 'Failed to upload document'));
+    res.status(err.status || 500).json({ error: safeMsg });
   } finally {
     client.release();
   }
@@ -958,7 +960,19 @@ router.post('/:id/restore', authenticateToken, async (req, res) => {
 router.post('/:id/download', authenticateToken, async (req, res) => {
   try {
     const { id } = req.params;
-    await pool.query('UPDATE document_templates SET download_count = download_count + 1 WHERE id = ?', [id]);
+    const params = [id];
+    const visSql = getDocumentVisibilitySql(req.user, params, {
+      tableAlias: 'dt',
+      status: 'active',
+      placeholderStyle: 'qmark',
+    });
+    const [result] = await pool.query(
+      `UPDATE document_templates dt SET dt.download_count = dt.download_count + 1 WHERE dt.id = ? AND ${visSql}`,
+      params
+    );
+    if (!result.affectedRows) {
+      return res.status(404).json({ error: 'Document not found' });
+    }
     res.json({ message: 'Download tracked' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to track download' });

@@ -25,12 +25,13 @@ from dotenv import load_dotenv
 # Allow running as a script from the project root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ai.ml.retriever import HandbookRetriever  # noqa: E402
+from ai.pdf_utils import extract_pdf_plain_text  # noqa: E402
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 DB_URL = (
     f"postgresql://{os.getenv('DB_USER', 'postgres')}:"
-    f"{os.getenv('DB_PASSWORD', '1234567')}@"
+    f"{os.getenv('DB_PASSWORD', '')}@"
     f"{os.getenv('DB_HOST', 'localhost')}:"
     f"{os.getenv('DB_PORT', '5432')}/"
     f"{os.getenv('DB_NAME', 'pupsj_hub')}"
@@ -42,15 +43,8 @@ MIN_CHUNK_WORDS = 15  # skip near-empty slivers
 
 
 def extract_pdf(path: str) -> str:
-    try:
-        import pymupdf as fitz
-    except ImportError:
-        import fitz
-    doc = fitz.open(path)
-    pages = [page.get_text() for page in doc]
-    doc.close()
-    full_text = "\n".join(pages)
-    print(f"  Extracted {len(full_text):,} characters from {len(pages)} pages")
+    full_text, page_count = extract_pdf_plain_text(path)
+    print(f"  Extracted {len(full_text):,} characters from {page_count} pages")
     return full_text
 
 

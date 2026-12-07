@@ -371,7 +371,7 @@ router.post('/describe-image', authenticateToken, uploadLostFound.single('image'
     console.error('Lost & Found AI Vision error:', err);
     res.status(500).json({
       success: false,
-      error: err.message || 'Failed to analyze item image'
+      error: process.env.NODE_ENV === 'production' ? 'Failed to analyze item image' : (err.message || 'Failed to analyze item image')
     });
   }
 });

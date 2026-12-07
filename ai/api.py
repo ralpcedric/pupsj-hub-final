@@ -2004,12 +2004,8 @@ class ResumePdfRequest(BaseModel):
     filename: str = "resume.pdf"
 
 
-def _open_pdf_payload(req: ResumePdfRequest):
+def _decode_pdf_bytes(req: ResumePdfRequest) -> bytes:
     import base64
-    try:
-        import fitz
-    except ImportError as exc:
-        raise HTTPException(503, f"PyMuPDF (fitz) is not available: {exc}")
 
     try:
         pdf_bytes = base64.b64decode(req.pdf_base64, validate=True)
@@ -2019,94 +2015,31 @@ def _open_pdf_payload(req: ResumePdfRequest):
     if not pdf_bytes.startswith(b"%PDF-"):
         raise HTTPException(400, "Uploaded file is not a valid PDF document")
 
-    try:
-        return fitz.open(stream=pdf_bytes, filetype="pdf")
-    except Exception as exc:
-        raise HTTPException(422, f"Unable to open PDF: {exc}")
+    return pdf_bytes
 
 
 @app.post("/faculty/parse-resume-pdf", dependencies=[Depends(verify_sidecar_token)])
 async def parse_faculty_resume_pdf(req: ResumePdfRequest):
     """Extract raw text and embedded HTTP(S) hyperlinks from a faculty resume PDF."""
-    doc = _open_pdf_payload(req)
+    from ai.pdf_utils import parse_resume_pdf_source
 
-    pages_text = []
-    extracted_links = []
-    seen_uris = set()
-    page_count = len(doc)
+    pdf_bytes = _decode_pdf_bytes(req)
     try:
-        for page_idx in range(min(page_count, 15)):
-            page = doc[page_idx]
-            txt = (page.get_text("text") or "").strip()
-            if txt:
-                pages_text.append(txt)
-            for link in page.get_links() or []:
-                uri = (link.get("uri") or "").strip()
-                if not uri or not uri.lower().startswith(("http://", "https://")) or uri in seen_uris:
-                    continue
-                seen_uris.add(uri)
-                anchor = ""
-                try:
-                    rect = link.get("from")
-                    if rect:
-                        anchor = " ".join((page.get_textbox(rect) or "").split())[:180]
-                except Exception:
-                    anchor = ""
-                extracted_links.append({"uri": uri, "anchor": anchor})
-    finally:
-        doc.close()
-
-    full_text = "\n\n".join(pages_text)[:35000]
-    return {
-        "filename": req.filename,
-        "page_count": page_count,
-        "has_text": bool(full_text.strip()),
-        "text": full_text,
-        "links": extracted_links[:50],
-    }
+        return parse_resume_pdf_source(pdf_bytes, filename=req.filename)
+    except Exception as exc:
+        raise HTTPException(422, f"Unable to open PDF: {exc}")
 
 
 @app.post("/loading/parse-offerings-pdf", dependencies=[Depends(verify_sidecar_token)])
 async def parse_loading_offerings_pdf(req: ResumePdfRequest):
     """Extract sorted text and structured tables from an uploaded class offerings PDF."""
-    doc = _open_pdf_payload(req)
+    from ai.pdf_utils import parse_offerings_pdf_source
 
-    pages_text = []
-    tables = []
-    page_count = len(doc)
+    pdf_bytes = _decode_pdf_bytes(req)
     try:
-        for page_idx in range(min(page_count, 25)):
-            page = doc[page_idx]
-            txt = (page.get_text("text", sort=True) or "").strip()
-            if txt:
-                pages_text.append(txt)
-            try:
-                finder = page.find_tables()
-                for tbl in getattr(finder, "tables", []) or []:
-                    raw_rows = tbl.extract() or []
-                    clean_rows = [
-                        [
-                            " ".join(str(cell or "").split())
-                            for cell in row
-                        ]
-                        for row in raw_rows
-                        if isinstance(row, (list, tuple)) and any(str(c or "").strip() for c in row)
-                    ]
-                    if clean_rows:
-                        tables.append(clean_rows)
-            except Exception:
-                pass
-    finally:
-        doc.close()
-
-    full_text = "\n\n".join(pages_text)[:60000]
-    return {
-        "filename": req.filename,
-        "page_count": page_count,
-        "has_text": bool(full_text.strip()),
-        "text": full_text,
-        "tables": tables[:60],
-    }
+        return parse_offerings_pdf_source(pdf_bytes, filename=req.filename)
+    except Exception as exc:
+        raise HTTPException(422, f"Unable to open PDF: {exc}")
 
 
 

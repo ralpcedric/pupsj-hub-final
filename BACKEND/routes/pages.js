@@ -2,17 +2,24 @@ const express = require('express');
 const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/database');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken, requireRole, requirePermission } = require('../middleware/auth');
 const { uploadPages, uploadAnnouncementMedia } = require('../middleware/upload');
 const { buildDeepLink, notifyUser, notifyAdmins, notifyAudience, safeNotify } = require('../services/notifications');
 const { safeJsonParse, getActorName } = require('../utils/helpers');
+
+const requirePagesPermission = requirePermission('pages');
+const isPageAdmin = (user) => {
+  const actualRole = user?.actualRole || user?.role;
+  if (actualRole === 'superadmin') return true;
+  return actualRole === 'admin' && Array.isArray(user?.modules) && user.modules.includes('pages');
+};
 
 // ──────────────────────────────────────────────
 //  PAGE CRUD
 // ──────────────────────────────────────────────
 
-// Create page request (student = pending, superadmin = auto-approved)
-router.post('/', authenticateToken, uploadPages.fields([
+// Create page request (student/faculty = pending, superadmin = auto-approved)
+router.post('/', authenticateToken, requireRole('student', 'faculty', 'admin'), uploadPages.fields([
   { name: 'logo', maxCount: 1 },
   { name: 'cover', maxCount: 1 }
 ]), async (req, res) => {
@@ -20,7 +27,7 @@ router.post('/', authenticateToken, uploadPages.fields([
     const { name, description, category } = req.body;
     if (!name || !category) return res.status(400).json({ error: 'Page name and category are required' });
 
-    const isSuperAdmin = req.user.role === 'superadmin';
+    const isSuperAdmin = (req.user.actualRole || req.user.role) === 'superadmin';
     const status = isSuperAdmin ? 'approved' : 'pending';
 
     let logoImage = null;
@@ -94,12 +101,9 @@ router.get('/my-pages', authenticateToken, async (req, res) => {
   }
 });
 
-// Get pending page requests (admin/superadmin)
-router.get('/requests', authenticateToken, async (req, res) => {
+// Get pending page requests (admin with pages permission / superadmin)
+router.get('/requests', authenticateToken, requirePagesPermission, async (req, res) => {
   try {
-    if (req.user.role !== 'admin' && req.user.role !== 'superadmin') {
-      return res.status(403).json({ error: 'Forbidden' });
-    }
     const [rows] = await pool.query(`
       SELECT p.*, CONCAT(u.first_name, ' ', u.last_name) as owner_name, u.department as owner_department, u.email as owner_email
       FROM pages p
@@ -159,7 +163,7 @@ router.get('/:id', authenticateToken, async (req, res) => {
 
     const isOwner = !!(page.owner_id && req.user?.id && String(page.owner_id).toLowerCase().trim() === String(req.user.id).toLowerCase().trim());
     const isMember = (memberRows || []).some(m => m.user_id && String(m.user_id).toLowerCase().trim() === String(req.user.id).toLowerCase().trim());
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
 
     res.json({
       page,
@@ -177,11 +181,8 @@ router.get('/:id', authenticateToken, async (req, res) => {
 });
 
 // Approve page request
-router.post('/:id/approve', authenticateToken, async (req, res) => {
+router.post('/:id/approve', authenticateToken, requirePagesPermission, async (req, res) => {
   try {
-    if (req.user.role !== 'admin' && req.user.role !== 'superadmin') {
-      return res.status(403).json({ error: 'Forbidden' });
-    }
     const [checkRows] = await pool.query("SELECT * FROM pages WHERE id = ? AND status = 'pending'", [req.params.id]);
     if (!checkRows || checkRows.length === 0) return res.status(404).json({ error: 'Pending page not found' });
 
@@ -210,11 +211,8 @@ router.post('/:id/approve', authenticateToken, async (req, res) => {
 });
 
 // Reject page request
-router.post('/:id/reject', authenticateToken, async (req, res) => {
+router.post('/:id/reject', authenticateToken, requirePagesPermission, async (req, res) => {
   try {
-    if (req.user.role !== 'admin' && req.user.role !== 'superadmin') {
-      return res.status(403).json({ error: 'Forbidden' });
-    }
     const { reason } = req.body || {};
     const [checkRows] = await pool.query("SELECT * FROM pages WHERE id = ? AND status = 'pending'", [req.params.id]);
     if (!checkRows || checkRows.length === 0) return res.status(404).json({ error: 'Pending page not found' });
@@ -255,7 +253,7 @@ router.patch('/:id', authenticateToken, uploadPages.fields([
     if (!pageRows || pageRows.length === 0) return res.status(404).json({ error: 'Page not found' });
 
     const isOwner = !!(pageRows[0].owner_id && req.user?.id && String(pageRows[0].owner_id).toLowerCase().trim() === String(req.user.id).toLowerCase().trim());
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
     if (!isOwner && !isAdmin) {
       return res.status(403).json({ error: 'Only the page owner or administrators can edit this page' });
     }
@@ -292,7 +290,7 @@ router.delete('/:id', authenticateToken, async (req, res) => {
     if (!pageRows || pageRows.length === 0) return res.status(404).json({ error: 'Page not found' });
 
     const isOwner = !!(pageRows[0].owner_id && req.user?.id && String(pageRows[0].owner_id).toLowerCase().trim() === String(req.user.id).toLowerCase().trim());
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
     if (!isOwner && !isAdmin) {
       return res.status(403).json({ error: 'Only the page owner or administrators can delete this page' });
     }
@@ -318,7 +316,7 @@ router.post('/:id/members', authenticateToken, async (req, res) => {
     if (!pageRows || pageRows.length === 0) return res.status(404).json({ error: 'Page not found' });
 
     const isOwner = !!(pageRows[0].owner_id && req.user?.id && String(pageRows[0].owner_id).toLowerCase().trim() === String(req.user.id).toLowerCase().trim());
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
     if (!isOwner && !isAdmin) {
       return res.status(403).json({ error: 'Only the page owner or administrators can add members' });
     }
@@ -371,7 +369,7 @@ router.delete('/:id/members/:userId', authenticateToken, async (req, res) => {
     if (!pageRows || pageRows.length === 0) return res.status(404).json({ error: 'Page not found' });
 
     const isOwner = pageRows[0].owner_id === req.user.id;
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
     const isSelf = String(req.params.userId || '').toLowerCase().trim() === String(req.user.id || '').toLowerCase().trim();
     if (!isOwner && !isAdmin && !isSelf) {
       return res.status(403).json({ error: 'Not authorized to remove this member' });
@@ -430,7 +428,7 @@ router.post('/:id/announcements', authenticateToken, uploadAnnouncementMedia, as
       );
       isMember = memberCheck && memberCheck.length > 0;
     }
-    const isAdmin = ['admin', 'superadmin'].includes(req.user.actualRole || req.user.role);
+    const isAdmin = isPageAdmin(req.user);
     if (!isOwner && !isMember && !isAdmin) {
       return res.status(403).json({ error: 'You are not authorized to post on this page' });
     }
@@ -445,7 +443,7 @@ router.post('/:id/announcements', authenticateToken, uploadAnnouncementMedia, as
       scope = 'General';
     }
 
-    const isSuperAdmin = req.user.role === 'superadmin';
+    const isSuperAdmin = (req.user.actualRole || req.user.role) === 'superadmin';
     const status = isSuperAdmin ? 'active' : 'pending';
     const newAnnId = uuidv4();
 

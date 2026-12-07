@@ -9,6 +9,7 @@ const { authenticateToken, ALL_MODULES } = require('../middleware/auth');
 const { uploadProfile } = require('../middleware/upload');
 const { sendVerificationEmail, sendPasswordResetEmail } = require('../services/email');
 const { normalizeEmail, parseFacultyCredentials } = require('../utils/helpers');
+const { isAllowedEmbedUrl } = require('../utils/embedUrl');
 const { broadcastRealtime } = require('../services/realtime');
 
 const VALID_YEAR_LEVELS = ['1st', '2nd', '3rd', '4th'];
@@ -17,32 +18,12 @@ const VALID_EMPLOYMENT_TYPES = ['part_time', 'full_time'];
 const VALID_FACULTY_STATUSES = ['in_class', 'in_office', 'available', 'unavailable'];
 const FACULTY_NUMBER_REGEX = /^F-\d{4}$/;
 
-const EMBED_HOST_ALLOWLIST = [
-  /^(docs|sheets|calendar|drive)\.google\.com$/i,
-  /^(www\.)?canva\.com$/i,
-  /^onedrive\.live\.com$/i,
-  /^(view|embed|sway)\.office\.com$/i,
-  /^1drv\.ms$/i,
-  /^(www\.)?office\.com$/i,
-  /^(www\.)?sway\.cloud\.microsoft$/i,
-];
-
 function generateVerificationCode() {
   return String(crypto.randomInt(100000, 999999));
 }
 
 function generateToken() {
   return crypto.randomBytes(32).toString('hex');
-}
-
-function isAllowedEmbedUrl(raw) {
-  if (!raw) return true;
-  try {
-    const u = new URL(raw);
-    return u.protocol === 'https:' && EMBED_HOST_ALLOWLIST.some((rx) => rx.test(u.hostname));
-  } catch (_) {
-    return false;
-  }
 }
 
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -431,6 +412,9 @@ router.get('/me', authenticateToken, async (req, res) => {
 // ── Update profile ───────────────────────────────────────────────────────
 router.patch('/me', authenticateToken, async (req, res) => {
   try {
+    if (req.user.role === 'guest') {
+      return res.status(403).json({ error: 'Guest sessions cannot modify profile details' });
+    }
     let { first_name, middle_initial, last_name, department, section, phone, bio, position, faculty_credentials } = req.body;
     
     const [userRows] = await pool.query('SELECT role, first_name, middle_initial, last_name, department, section, phone, bio, position FROM users WHERE id = ?', [req.user.id]);
@@ -444,6 +428,10 @@ router.patch('/me', authenticateToken, async (req, res) => {
       section = user.section;
     } else if (user.role === 'admin' || user.role === 'superadmin') {
       department = null;
+    }
+    if (!['faculty', 'admin', 'superadmin'].includes(user.role)) {
+      position = user.position;
+      faculty_credentials = undefined;
     }
 
     if (!first_name || !last_name) {
@@ -681,6 +669,13 @@ router.all('/verify-email', async (req, res) => {
 // ── Forgot Password ──────────────────────────────────────────────────────
 router.post('/forgot-password', async (req, res) => {
   try {
+    const { verifyTurnstileToken } = require('../services/turnstile');
+    const turnstileToken = req.body['cf-turnstile-response'] || req.headers['cf-turnstile-response'];
+    const botCheck = await verifyTurnstileToken(turnstileToken, req.ip);
+    if (!botCheck.success) {
+      return res.status(400).json({ error: botCheck.error || 'Bot verification failed' });
+    }
+
     const rawIdentifier = (req.body.email || req.body.identifier || '').trim();
     if (!rawIdentifier) return res.status(400).json({ error: 'Email or ID number is required' });
 
@@ -747,6 +742,13 @@ router.post('/reset-password', async (req, res) => {
 // ── Resend Verification Email ────────────────────────────────────────────
 router.post('/resend-verification', async (req, res) => {
   try {
+    const { verifyTurnstileToken } = require('../services/turnstile');
+    const turnstileToken = req.body['cf-turnstile-response'] || req.headers['cf-turnstile-response'];
+    const botCheck = await verifyTurnstileToken(turnstileToken, req.ip);
+    if (!botCheck.success) {
+      return res.status(400).json({ error: botCheck.error || 'Bot verification failed' });
+    }
+
     const rawInput = (req.body.email || req.body.identifier || req.body.student_number || '').trim();
     if (!rawInput) return res.status(400).json({ error: 'Email or ID number is required' });
 

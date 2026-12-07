@@ -91,26 +91,8 @@ async function extractPdfTextAndTables(pdfBuffer, filename = 'offerings.pdf') {
     }
   } catch (_) {}
 
-  const scriptLines = [
-    'import json, sys, fitz',
-    'doc = fitz.open(sys.argv[1])',
-    'pages, tables = [], []',
-    'for i in range(min(len(doc), 25)):',
-    '  p = doc[i]',
-    '  t = (p.get_text("text", sort=True) or "").strip()',
-    '  if t: pages.append(t)',
-    '  try:',
-    '    for tbl in getattr(p.find_tables(), "tables", []) or []:',
-    '      rows = [[" ".join(str(c or "").split()) for c in r] for r in (tbl.extract() or []) if isinstance(r, (list, tuple)) and any(str(c or "").strip() for c in r)]',
-    '      if rows: tables.append(rows)',
-    '  except Exception: pass',
-    'doc.close()',
-    'full = "\\n\\n".join(pages)[:60000]',
-    'print(json.dumps({"has_text": bool(full.strip()), "text": full, "tables": tables[:60]}))',
-  ];
-
   try {
-    const parsed = await runLocalPythonPdfScript(pdfBuffer, scriptLines, 'pupsj_offerings');
+    const parsed = await runLocalPythonPdfScript(pdfBuffer, 'offerings', 'pupsj_offerings');
     return {
       has_text: Boolean(parsed.has_text),
       text: String(parsed.text || ''),

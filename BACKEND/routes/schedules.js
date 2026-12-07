@@ -5,6 +5,7 @@ const pool = require('../config/database');
 const { authenticateToken, requireRole } = require('../middleware/auth');
 const { uploadCsv } = require('../middleware/upload');
 const { parseCsv, normalizeDay, normalizeTime, parseAmPmTime, normalizeSection, normalizeYearLevel } = require('../utils/csv');
+const { isAllowedEmbedUrl, resolveSafeGoogleSheetCsvUrl } = require('../utils/embedUrl');
 
 const PUP_DAY_MAP = {
   SUN: 'Sunday', TH: 'Thursday', MON: 'Monday', M: 'Monday',
@@ -136,12 +137,17 @@ router.post('/embeds', authenticateToken, async (req, res) => {
   try {
     const { title, department, year_level, section, embed_url, target_type, faculty_id } = req.body;
     if (!title || !embed_url) return res.status(400).json({ error: 'Title and URL are required' });
+    if (!isAllowedEmbedUrl(String(embed_url).trim())) {
+      return res.status(400).json({
+        error: 'Only Google (Docs/Sheets/Calendar/Drive), Canva, or Microsoft (OneDrive/Office/Sway) HTTPS links are allowed.'
+      });
+    }
 
     const newId = uuidv4();
     await pool.query(
       `INSERT INTO section_schedule_embeds (id, title, department, year_level, section, embed_url, target_type, faculty_id, posted_by)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [newId, title, target_type === 'faculty' ? null : department, target_type === 'faculty' ? null : year_level, target_type === 'faculty' ? null : section, embed_url, target_type || 'section', target_type === 'faculty' ? faculty_id : null, req.user.id]
+      [newId, title, target_type === 'faculty' ? null : department, target_type === 'faculty' ? null : year_level, target_type === 'faculty' ? null : section, String(embed_url).trim(), target_type || 'section', target_type === 'faculty' ? faculty_id : null, req.user.id]
     );
     const [createdRows] = await pool.query('SELECT * FROM section_schedule_embeds WHERE id = ?', [newId]);
     res.status(201).json(createdRows[0]);
@@ -156,11 +162,17 @@ router.patch('/embeds/:id', authenticateToken, async (req, res) => {
   if (req.user.role !== 'admin' && req.user.role !== 'superadmin') return res.status(403).json({ error: 'Access denied' });
   try {
     const { title, department, year_level, section, embed_url, target_type, faculty_id } = req.body;
+    if (!title || !embed_url) return res.status(400).json({ error: 'Title and URL are required' });
+    if (!isAllowedEmbedUrl(String(embed_url).trim())) {
+      return res.status(400).json({
+        error: 'Only Google (Docs/Sheets/Calendar/Drive), Canva, or Microsoft (OneDrive/Office/Sway) HTTPS links are allowed.'
+      });
+    }
     await pool.query(
       `UPDATE section_schedule_embeds
        SET title = ?, department = ?, year_level = ?, section = ?, embed_url = ?, target_type = ?, faculty_id = ?, updated_at = NOW()
        WHERE id = ?`,
-      [title, target_type === 'faculty' ? null : department, target_type === 'faculty' ? null : year_level, target_type === 'faculty' ? null : section, embed_url, target_type || 'section', target_type === 'faculty' ? faculty_id : null, req.params.id]
+      [title, target_type === 'faculty' ? null : department, target_type === 'faculty' ? null : year_level, target_type === 'faculty' ? null : section, String(embed_url).trim(), target_type || 'section', target_type === 'faculty' ? faculty_id : null, req.params.id]
     );
     const [updatedRows] = await pool.query('SELECT * FROM section_schedule_embeds WHERE id = ?', [req.params.id]);
     if (!updatedRows?.length) return res.status(404).json({ error: 'Embed not found' });
@@ -205,16 +217,25 @@ router.get('/fetch-sheet', authenticateToken, async (req, res) => {
   const { url } = req.query;
   if (!url) return res.status(400).json({ error: 'URL is required' });
 
-  try {
-    let fetchUrl = url;
-    if (url.includes('docs.google.com/spreadsheets')) {
-      const match = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
-      if (match) fetchUrl = `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv`;
-    }
+  const fetchUrl = resolveSafeGoogleSheetCsvUrl(url);
+  if (!fetchUrl) {
+    return res.status(400).json({ error: 'Only HTTPS Google Sheets links are supported for sheet fetching.' });
+  }
 
-    const response = await fetch(fetchUrl);
+  try {
+    const response = await fetch(fetchUrl, {
+      redirect: 'follow',
+      signal: AbortSignal.timeout(10000),
+    });
     if (!response.ok) throw new Error('Failed to fetch external sheet');
+    const finalUrl = response.url ? new URL(response.url) : null;
+    if (finalUrl && finalUrl.protocol !== 'https:') {
+      return res.status(400).json({ error: 'External sheet redirected to an insecure URL.' });
+    }
     const csvData = await response.text();
+    if (csvData.length > 5 * 1024 * 1024) {
+      return res.status(413).json({ error: 'Fetched sheet exceeds 5MB limit.' });
+    }
     const rows = parseCsv(csvData);
     res.json({ rows });
   } catch (err) {

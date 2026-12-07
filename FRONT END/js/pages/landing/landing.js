@@ -76,13 +76,16 @@ export function getLandingFeatures() {
 
 export function renderFeatureCards() {
   const features = getLandingFeatures();
-  return features.map((f) => `
+  return features.map((f) => {
+    const safeIcon = String(f.icon || 'fas fa-star').replace(/[^a-zA-Z0-9\s-]/g, '');
+    return `
     <div class="feature-card">
-      <div class="feature-icon"><i class="${f.icon || 'fas fa-star'}"></i></div>
+      <div class="feature-icon"><i class="${safeIcon}"></i></div>
       <h3 class="feature-name">${escHtml(f.title || '')}</h3>
       <p class="feature-desc">${escHtml(f.desc || '')}</p>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 export function updateCarousel() {
@@ -159,7 +162,7 @@ export function renderCarousel() {
       <div class="carousel-track" style="display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); transform: translateX(-${currentIdx * 100}%);">
         ${slides.map(slide => `
           <div class="carousel-slide" style="min-width: 100%; box-sizing: border-box; position: relative;">
-            <img src="${slide.image}" alt="${escHtml(slide.title)}" style="width: 100%; display: block; object-fit: cover;">
+            <img src="${escHtml(slide.image)}" alt="${escHtml(slide.title)}" style="width: 100%; display: block; object-fit: cover;">
             <div class="carousel-caption">
               <h4>${escHtml(slide.title)}</h4>
               <p>${escHtml(slide.subtitle)}</p>

@@ -156,13 +156,19 @@ function requirePermission(module) {
   };
 }
 
-function optionalAuth(req, res, next) {
-  const token = req.cookies?.token || req.headers['authorization']?.split(' ')[1];
+async function optionalAuth(req, res, next) {
+  const authHeader = req.headers['authorization'];
+  const bearerToken = (authHeader && authHeader.startsWith('Bearer ')) ? authHeader.split(' ')[1] : null;
+  const token = req.cookies?.token || bearerToken;
   if (token) {
     try {
-      req.user = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const [rows] = await pool.query('SELECT id, role, department, is_active FROM users WHERE id = ?', [decoded.id]);
+      if (rows && rows[0] && rows[0].is_active) {
+        req.user = rows[0];
+      }
     } catch (e) {
-      // Token invalid, continue without user
+      // Token invalid or DB unavailable, continue without user
     }
   }
   next();

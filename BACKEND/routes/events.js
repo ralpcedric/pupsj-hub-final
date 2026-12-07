@@ -732,7 +732,7 @@ Use the following sections exactly:
     res.json({ markdown: responseText });
   } catch (err) {
     console.error('Generate event feedback AI analysis error:', err);
-    res.status(500).json({ error: err.message || 'Failed to generate AI analysis' });
+    res.status(500).json({ error: process.env.NODE_ENV === 'production' ? 'Failed to generate AI analysis' : (err.message || 'Failed to generate AI analysis') });
   }
 });
 
