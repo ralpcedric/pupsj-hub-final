@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /queue-monitor/
+Disallow: /queue-display/
+
+Sitemap: https://pupsjcias.com/sitemap.xml

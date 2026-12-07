@@ -488,6 +488,8 @@ app.use(
       } else if (
         filePath.endsWith('index.html') ||
         filePath.endsWith('manifest.json') ||
+        filePath.endsWith('robots.txt') ||
+        filePath.endsWith('sitemap.xml') ||
         filePath.endsWith('.js') ||
         filePath.endsWith('.css')
       ) {
