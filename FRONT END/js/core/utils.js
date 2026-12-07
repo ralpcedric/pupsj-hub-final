@@ -103,7 +103,7 @@ export function applyTheme(mode) {
     ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     : mode;
   document.documentElement.setAttribute('data-theme', resolved);
-  document.querySelectorAll('.landing-theme-btn i, .theme-toggle-btn i').forEach(icon => {
+  document.querySelectorAll('.landing-theme-btn i, .theme-toggle-btn i, .landing-drawer-theme-btn i').forEach(icon => {
     icon.className = resolved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   });
 }

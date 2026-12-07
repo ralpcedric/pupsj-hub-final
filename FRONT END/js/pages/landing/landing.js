@@ -216,7 +216,7 @@ export function renderLandingPage() {
             <button type="button" class="btn btn-primary" onclick="window._toggleLandingMenu(true); window._openAuthView('login')">Log In</button>
             <button type="button" class="btn btn-outlined" onclick="window._toggleLandingMenu(true); window._openAuthView('register')">Sign Up</button>
             <button type="button" class="btn btn-outlined" onclick="window._toggleLandingMenu(true); window._guestLogin()">Guest Access</button>
-            <button type="button" class="btn btn-outlined" onclick="window._toggleTheme(); window._toggleLandingMenu(true)">
+            <button type="button" class="btn btn-outlined landing-drawer-theme-btn" onclick="window._toggleTheme(); window._toggleLandingMenu(true)">
               <i class="${document.documentElement.getAttribute('data-theme') === 'dark' ? 'fas fa-sun' : 'fas fa-moon'}"></i> Switch Theme
             </button>
           </div>
